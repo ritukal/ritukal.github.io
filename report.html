@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>詳細レポート（¥100）の受け取り｜地頭テスト</title>
+<!--
+  地頭テスト 詳細レポート（¥100）受け取りページ report.html（本番実装の初版、2026-11-29 くろ（クロード鈴））
+  - 単一HTMLファイル。外部通信は一切しない。結果コードの読み取りとレポートの組み立ては、ブラウザ内だけで行う。
+  - 購入確認の仕組みは入れない（決定R10）。
+  - デコーダ：試作 index.html の結果コード v2／v3 の仕様をそのまま読む（v3＝45文字、v2＝44文字、CRITERIA_VERSION=1）。
+  - 組み立て：型 v0.1（report-type-v0-20261126.md ＋ 追補 ＋ report-type-v01-20261126.md のパッチ4件）。
+    部品：report-parts-priority-20261126.md／report-parts-remaining-20261126.md。
+    原則「コードで再現できる範囲を正とし、再現できない所見は書かない」（型v0 §1.3）。
+    本人の回答記録を要する部品（部品1・2・3・4・6・9・10・11・12・14、部品5のカテゴリ別形）は使わず、一般形に落とす。
+  - 組み立て規則は下の ENGINE（純粋関数）にまとめた。suzu\test-report.js が同じ部分を読み込んで機械点検する。
+-->
+<style>
+  :root{
+    --ink:#222222; --ink-sub:#555555; --line:#c9c9c9; --accent:#2b4c7e;
+    --accent-bg:#e9eff7; --warn-bg:#f7f3e8; --bg:#ffffff; --bg-sub:#f7f7f5;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:16px;}
+  body{margin:0; color:var(--ink); background:var(--bg-sub);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif; line-height:1.85;}
+  .wrap{max-width:720px; margin:0 auto; background:var(--bg); padding:0 20px 56px; min-height:100vh;}
+  header.site{border-bottom:2px solid var(--accent); padding:20px 0 12px; margin-bottom:8px;}
+  header.site .name{font-size:1.45rem; font-weight:700; letter-spacing:.02em;}
+  header.site .sub{color:var(--ink-sub); font-size:.9rem;}
+  h1{font-size:1.35rem; line-height:1.5; margin:22px 0 14px; padding-left:10px; border-left:4px solid var(--accent);}
+  h2{font-size:1.12rem; margin:34px 0 8px; padding-left:8px; border-left:4px solid var(--accent);}
+  h3{font-size:1rem; margin:22px 0 4px;}
+  h4{font-size:.95rem; margin:14px 0 2px; color:var(--ink-sub);}
+  p{margin:10px 0;}
+  ul.plain{margin:8px 0; padding-left:1.3em;}
+  ul.plain li{margin:4px 0;}
+  .note{font-size:.88rem; color:var(--ink-sub);}
+  .alert{color:#a33; font-size:.92rem; min-height:1.4em;}
+  .warnbox{background:var(--warn-bg); border:1px solid #e2d9bf; padding:10px 14px; margin:14px 0; font-size:.92rem;}
+  .fixed-disclosure{border:1px solid var(--line); background:var(--bg-sub); padding:10px 14px; font-size:.9rem; margin:16px 0;}
+  textarea{width:100%; font:inherit; line-height:1.7; border:1px solid var(--line); border-radius:4px;
+    padding:12px 14px; background:#fff; min-height:96px; font-family:ui-monospace,"Consolas",monospace; letter-spacing:.04em;}
+  .nav{margin:16px 0 0; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{font:inherit; font-weight:700; cursor:pointer; border-radius:4px; min-height:48px; padding:12px 28px;
+    background:var(--accent); color:#fff; border:1px solid var(--accent);}
+  .btn.secondary{background:#fff; color:var(--accent);}
+  table.scores{border-collapse:collapse; width:100%; margin:12px 0; font-size:.95rem;}
+  table.scores th, table.scores td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  table.scores th{background:var(--bg-sub); font-weight:700; width:52%;}
+  .card{border-left:3px solid var(--line); padding:2px 0 2px 14px; margin:12px 0 18px;}
+  .meta{font-size:.85rem; color:var(--ink-sub);}
+  #report{display:none;}
+  #report.shown{display:block;}
+  footer.site{margin-top:40px; border-top:1px solid var(--line); padding-top:14px; font-size:.85rem; color:var(--ink-sub);}
+  @media (min-width:900px){ .wrap{padding:0 40px 64px;} }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none; padding:0;}
+    #input-area, .nav, footer.site{display:none;}
+    h2{break-after:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="name">地頭テスト</div>
+    <div class="sub">詳細レポート（¥100）の受け取り</div>
+  </header>
+
+  <section id="input-area">
+    <h1>結果コードを貼ってください</h1>
+    <p>結果画面に出た結果コード（英字と数字の列）を、下の欄に貼り付けて「レポートを表示する」を押してください。「結果コード＋メモ」をまとめてコピーした文をそのまま貼っても読み取れます。</p>
+    <p class="note">結果コードの読み取りとレポートの組み立ては、このページの中（お使いの端末のブラウザ）だけで行います。コードはどこにも送られません。</p>
+    <label for="code-input" class="note">結果コード</label>
+    <textarea id="code-input" rows="3" placeholder="例：GAAAB…（45文字）" autocomplete="off" spellcheck="false"></textarea>
+    <div class="nav">
+      <button class="btn" id="btn-show" type="button">レポートを表示する</button>
+    </div>
+    <p class="alert" id="input-alert" role="alert"></p>
+  </section>
+
+  <section id="report" aria-live="polite"></section>
+
+  <footer class="site">
+    <p>地頭テスト｜Never stop thinking, human</p>
+  </footer>
+</div>
+
+<script>
+/* @@ENGINE-BEGIN@@ ここから下は、表示に依存しない組み立て規則（純粋関数）。test-report.js が同じ部分を読み込む。 */
+var REPORT_ENGINE = (function () {
+  "use strict";
+
+  /* ---------- 定数（試作 index.html と同じ値。較正で境目が動いたら、ここの条件だけを差し替える） ---------- */
+  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  var SUPPORTED_CRITERIA = 1;      /* この解説文の組み立てが前提にしている判定基準のバージョン */
+  var SUPPORTED_VARIANT = 1;       /* 素材の中身に触れる文は、このバリアントのときだけ使う */
+  var BOUNDARY = 60;               /* タイプ軸の境目（暫定） */
+  var HIGH = 70, LOW = 40;         /* スコア帯：高 70以上／中 40〜69／低 40未満（検証力の判定語と同じ境目、暫定） */
+  var GAP_OUYO_NOTE = 15;          /* パッチ3：応用力の注記を出す落差（暫定） */
+  var RETAKE_PERIOD = "1か月";     /* 再受験の目安の期間（暫定） */
+  var PARTS_VERSION = "型 v0.1／部品 2026-11-26 版";
+
+  var DIM_ORDER = ["struct", "a", "b", "verify", "ouyo"];
+  var DIM_LABEL = { struct: "構造化思考", a: "実演A", b: "実演B", verify: "検証力", ouyo: "応用力" };
+  var DIM_LONG = {
+    struct: "構造化思考（第1部）", a: "実演A 間違いの検出と修正（第2部）", b: "実演B 入れる前の精査（第2部）",
+    verify: "検証力（実演Bと実演A段階3から計算）", ouyo: "応用力 実演C（第3部）"
+  };
+  var STAGE_TITLE = { 1: "見ればわかる誤り", 2: "文章の中の食い違い", 3: "確かめる必要がある箇所" };
+  var STAGE_ERRS = { 1: 2, 2: 4, 3: 2 };   /* 採点対象の誤りの数（バリアント1） */
+  var TYPES = [
+    { name: "見抜いて使いこなす人", short: "見抜き型" },
+    { name: "孤高の思考職人", short: "職人型" },
+    { name: "直感型のAI操縦士", short: "操縦士型" },
+    { name: "伸びしろの原石", short: "原石型" },
+    { name: "自力でAIに挑む人", short: "自力型" },
+    { name: "これからAIと組む人", short: "これから型" },
+    null /* 6＝判定保留 */
+  ];
+  var VERIFY_WORDS = [
+    { min: 70, word: "精査できる" }, { min: 40, word: "立ち止まれる" }, { min: 0, word: "これから鍛える" }
+  ];
+
+  /* ---------- 結果コードの読み取り ---------- */
+  function toHalfWidth(s) {
+    return s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+  }
+  /* 貼られた文から結果コードの部分だけを取り出す。「結果コード＋メモ」の貼り付けでは、メモの英字を混ぜないよう、
+     40文字以上続く Base32 の並びを最初に見つけた所で採用する。見つからなければ、全体から Base32 の文字だけを拾う。 */
+  function extractCode(raw) {
+    var lines = toHalfWidth(String(raw || "")).toUpperCase().split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/[\s\-‐－ー_]/g, "");
+      var m = line.match(/[A-Z2-7]{40,}/);
+      if (m) return m[0];
+    }
+    return toHalfWidth(String(raw || "")).toUpperCase().replace(/[^A-Z2-7]/g, "");
+  }
+  function base32Decode(s) {
+    var bits = 0, val = 0, bytes = [];
+    for (var i = 0; i < s.length; i++) {
+      var idx = B32.indexOf(s[i]); if (idx < 0) continue;
+      val = ((val << 5) | idx) & 0xFFFF; bits += 5;
+      if (bits >= 8) { bytes.push((val >>> (bits - 8)) & 255); bits -= 8; }
+    }
+    return bytes;
+  }
+  function validDate(y, m, d) {
+    if (m < 1 || m > 12 || d < 1) return false;
+    var dim = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+    return d <= dim;
+  }
+  function okScore(v) { return v === 255 || (v >= 0 && v <= 100); }
+
+  /* 戻り値：{ ok:false, error } または { ok:true, v, notices } */
+  function decode(raw) {
+    var code = extractCode(raw);
+    if (!code) return { ok: false, error: "結果コードが見つかりません。結果画面に出た英字と数字の列を、そのまま貼ってください。" };
+    var bytes = base32Decode(code);
+    var ver = bytes[0];
+    if (ver !== 2 && ver !== 3) return { ok: false, error: "このバージョンの結果コードには対応していません。結果画面に出たコードを、そのまま貼ってください。" };
+    var expectLen = ver === 3 ? 45 : 44;
+    if (code.length < expectLen) return { ok: false, error: "結果コードが短すぎます（" + code.length + "文字。正しくは" + expectLen + "文字）。途中で切れていないか確かめてください。" };
+    if (code.length > expectLen) return { ok: false, error: "結果コードが長すぎます（" + code.length + "文字。正しくは" + expectLen + "文字）。コードの前後に別の英字が付いていないか確かめてください。" };
+    var ckIdx = ver === 3 ? 27 : 26;
+    var sum = 0; for (var i = 0; i < ckIdx; i++) sum += bytes[i];
+    if (sum % 251 !== bytes[ckIdx]) return { ok: false, error: "結果コードの確認用の数字が合いません。貼り間違い（1文字の違いなど）がないか確かめてください。" };
+
+    var y = 2026 + bytes[1], mo = bytes[2], d = bytes[3], h = bytes[4], mi = bytes[5];
+    var q1 = bytes[6], q2 = bytes[7], q3 = bytes[8];
+    var raw5 = { struct: bytes[9], a: bytes[10], b: bytes[11], verify: bytes[12], ouyo: bytes[13] };
+    var rawSt = { 1: bytes[14], 2: bytes[15], 3: bytes[16] };
+    var typeId = bytes[17], variant = bytes[18], trap = bytes[20];
+    var criteria = ver === 3 ? bytes[21] : null;
+
+    var bad = !validDate(y, mo, d) || h > 23 || mi > 59 || q1 > 1 || q2 > 1 || q3 > 3 || typeId > 6 || trap > 3;
+    DIM_ORDER.forEach(function (k) { if (!okScore(raw5[k])) bad = true; });
+    [1, 2, 3].forEach(function (k) { if (!okScore(rawSt[k])) bad = true; });
+    if (bad) return { ok: false, error: "結果コードの中身が、想定していない値になっています。結果画面に出たコードを、もう一度そのまま貼ってください。" };
+
+    var applicable = q1 === 1 && q2 === 1;   /* 実演C（応用力）の対象かどうか（試作の cApplicable と同じ） */
+    var s = {}, st = {};
+    DIM_ORDER.forEach(function (k) { s[k] = raw5[k] === 255 ? null : raw5[k]; });
+    [1, 2, 3].forEach(function (k) { st[k] = rawSt[k] === 255 ? null : rawSt[k]; });
+
+    var notices = [];
+    if (ver === 2) notices.push("このコードは旧形式（判定基準のバージョンが記録されていない形）です。判定基準 v" + SUPPORTED_CRITERIA + " の解説で組み立てています。");
+    else if (criteria !== SUPPORTED_CRITERIA) notices.push("このコードは判定基準 v" + criteria + " で採点されています。このページの解説文は v" + SUPPORTED_CRITERIA + " 用のため、境目の扱いが合わない所があるかもしれません。");
+    if (variant !== SUPPORTED_VARIANT) notices.push("このコードの問題セット（バリアント" + variant + "）の中身は、このページに登録されていません。問題の中身に触れる説明は省いています。");
+
+    return {
+      ok: true, notices: notices,
+      v: {
+        version: ver, taken: { y: y, m: mo, d: d, h: h, mi: mi },
+        q1: q1, q2: q2, q3: q3, applicable: applicable,
+        s: s, st: st, typeId: typeId, variant: variant, trap: trap, criteria: criteria
+        /* 疑いフラグ（bytes[19]）は、結果画面にもレポートにも出さない決定のため、読み取らない */
+      }
+    };
+  }
+
+  /* ---------- 導出量 ---------- */
+  function band(x) { return x >= HIGH ? "高" : (x >= LOW ? "中" : "低"); }
+  function wavg(pairs) {
+    var num = 0, den = 0;
+    pairs.forEach(function (p) { if (p[0] !== null && p[0] !== undefined) { num += p[0] * p[1]; den += p[1]; } });
+    return den === 0 ? null : Math.round(num / den);
+  }
+  function katsuyo(v) { return wavg([[v.s.a, 0.6], [v.s.b, 0.4]]); }
+  function verifyWord(x) { for (var i = 0; i < VERIFY_WORDS.length; i++) if (x >= VERIFY_WORDS[i].min) return VERIFY_WORDS[i].word; return ""; }
+  function numDims(v) { return DIM_ORDER.filter(function (k) { return typeof v.s[k] === "number"; }); }
+  function materialKnown(v) { return v.variant === SUPPORTED_VARIANT; }
+  function ouyoState(v) {
+    if (typeof v.s.ouyo === "number") return "num";
+    return v.applicable ? "unattempted" : "na";
+  }
+
+  /* 落ち方の型（型v0 §2 軸5）。判定の順序と条件は、試作の冒頭プレビュー（buildReportPreview）と同じにしてある。
+     ただし「全体低位（保留型）」は入力23（「わからない」の使用率）がコードに無いため、v3では判定しない（パッチ1の暫定運用）。 */
+  function judgeOchi(v) {
+    var ks = numDims(v);
+    if (ks.length < 3) return null;
+    var vals = ks.map(function (k) { return v.s[k]; });
+    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+    var a1 = v.st[1], a2 = v.st[2], a3 = v.st[3], s = v.s;
+    var allSt = typeof a1 === "number" && typeof a2 === "number" && typeof a3 === "number";
+    if (allSt && a1 >= a2 && a2 >= a3 && a1 - a3 >= 15) return "段階逓減";
+    if (typeof s.struct === "number" && s.struct >= BOUNDARY &&
+        ((typeof s.a === "number" && s.a < BOUNDARY) || (typeof s.b === "number" && s.b < BOUNDARY))) return "AI絡み落差";
+    if (typeof s.ouyo === "number" && typeof s.a === "number" && typeof s.b === "number" &&
+        Math.abs((s.a + s.b) / 2 - s.ouyo) >= 30) return "非対称";
+    if (vals.every(function (x) { return x >= BOUNDARY; }) && mx - mn <= 25) return "安定高位";
+    if (vals.every(function (x) { return x < 40; })) return "全体低位";
+    if (mx - mn >= 40 || (allSt && Math.max(a1, a2, a3) - Math.min(a1, a2, a3) >= 40)) return "ムラ";
+    return null;
+  }
+
+  function hiLo(v, keys) {
+    var ks = keys || numDims(v);
+    if (ks.length === 0) return null;
+    var hi = ks[0], lo = ks[0];
+    ks.forEach(function (k) { if (v.s[k] > v.s[hi]) hi = k; if (v.s[k] < v.s[lo]) lo = k; });
+    return { hi: hi, lo: lo, gap: v.s[hi] - v.s[lo] };
+  }
+  function pt(x) { return x + "点"; }
+  function joinJa(arr) { return arr.length <= 1 ? arr.join("") : arr.slice(0, -1).join("、") + "と" + arr[arr.length - 1]; }
+
+  /* ---------- 組み立て ----------
+     出力：{ head:[...], sections:[{ no, title, blocks:[...] }], parts:[使った部品の記録] }
+     block の形：{ t:"p", text } ／ { t:"h3", text } ／ { t:"h4", text } ／ { t:"ul", items } ／ { t:"table", rows } ／ { t:"card", title, blocks } */
+  function assemble(v) {
+    var used = [];
+    var type = TYPES[v.typeId];
+    var isKorekara = v.typeId === 5, isJiriki = v.typeId === 4;
+    var ochi = judgeOchi(v);
+    var k = katsuyo(v);
+    var mk = materialKnown(v);
+    var ou = ouyoState(v);
+
+    /* ===== 第1節 あなたの結果の読み方 ===== */
+    var s1 = [];
+    var rows = [];
+    DIM_ORDER.forEach(function (key) {
+      var val = v.s[key];
+      var txt;
+      if (typeof val === "number") txt = pt(val) + (key === "verify" ? "（判定語：" + verifyWord(val) + "）" : "");
+      else if (key === "ouyo") txt = ou === "na" ? "対象外" : "未挑戦";
+      else txt = "未挑戦";
+      if (key === "a" && [1, 2, 3].some(function (n) { return typeof v.st[n] === "number"; })) {
+        txt += "（段階1 " + stTxt(v.st[1]) + "／段階2 " + stTxt(v.st[2]) + "／段階3 " + stTxt(v.st[3]) + "）";
+      }
+      rows.push([DIM_LONG[key], txt]);
+    });
+    if (isKorekara) rows.push(["AI活用力（タイプの軸）", "これから"]);
+    else if (k !== null) rows.push(["AI活用力（タイプの軸。実演A×0.6＋実演B×0.4）", pt(k) + (isJiriki ? "（参考値）" : "")]);
+    s1.push({ t: "table", rows: rows });
+
+    /* タイプの一文 */
+    if (type) {
+      var tl = "タイプは「" + type.name + "（" + type.short + "）」です。";
+      if (isKorekara) tl += "問診で、AIをまだ使っていないと答えた方の結果です。";
+      else if (isJiriki) tl += "このテストを、AIを使わずに解く部門（自力部門）で受けた結果です。";
+      else {
+        tl += "タイプは、構造化思考（地頭の軸）とAI活用力がそれぞれ60点以上かどうかの組み合わせで決まります。";
+        /* 2026-11-29 追記（くろ）：タイプが決まった理由を、コードの2つの値と境目だけで示す */
+        if (typeof v.s.struct === "number" && k !== null) {
+          tl += "今回は、構造化思考が" + pt(v.s.struct) + "で60点" + (v.s.struct >= BOUNDARY ? "以上" : "未満") +
+                "、AI活用力が" + pt(k) + "で60点" + (k >= BOUNDARY ? "以上" : "未満") + "のため、このタイプになっています。";
+        }
+      }
+      s1.push({ t: "p", text: tl });
+    } else {
+      s1.push({ t: "p", text: "今回は、タイプ判定を保留しています。「わからない」を選んだ部があり、構造化思考とAI活用力の2つの軸がそろわなかったためです。測れた数字の範囲で読みます。" });
+    }
+    /* 対象外の次元の宣言（型v0 §3.1 第1節） */
+    if (isKorekara) s1.push({ t: "p", text: "AI活用力と応用力は、AIをまだ使っていないため未知数です。今回の数字は、構造化思考と、実演A・実演Bを自分で解いた結果です。" });
+    else if (isJiriki) s1.push({ t: "p", text: "応用力（実演C）は自力部門のため対象外です。実演A・実演Bの数字は、AIを使わずに解いた結果としての参考値です。" });
+    var unatt = DIM_ORDER.filter(function (key) { return v.s[key] === null && !(key === "ouyo" && ou === "na"); });
+    if (unatt.length > 0) s1.push({ t: "p", text: joinJa(unatt.map(function (x) { return DIM_LABEL[x]; })) + "は「わからない」を選んだため未挑戦です。0点ではなく、計算から外しています。" });
+
+    /* 落差の読み解き（部品15・パッチ3） */
+    var hl = hiLo(v);
+    var usedP15A = false;
+    if (ochi === "非対称") {
+      usedP15A = buildAsym(v, s1, used);
+    } else {
+      if (hl && numDims(v).length >= 2) {
+        if (hl.gap === 0) s1.push({ t: "p", text: "測れた数字は、すべて" + pt(v.s[hl.hi]) + "でそろっています。" });
+        else s1.push({ t: "p", text: "最も高いのは" + DIM_LABEL[hl.hi] + "の" + pt(v.s[hl.hi]) + "、最も低いのは" + DIM_LABEL[hl.lo] + "の" + pt(v.s[hl.lo]) + "で、" + pt(hl.gap) + "の開きがあります。" });
+      } else if (hl) {
+        s1.push({ t: "p", text: "測れた数字が1つだけのため、数字どうしの関係は読みません。" });
+      }
+      if (ochi === "段階逓減") {
+        s1.push({ t: "p", text: "実演Aの段階別は、段階1から段階3へ進むにつれて数字が下がる並び（段階逓減）です。段階が進むほど、文章を読むだけでは誤りだと決められず、外で確かめる必要がある種類の誤りに変わっていきます。" });
+        used.push("落ち方：段階逓減");
+      } else if (ochi === "AI絡み落差") {
+        var lowAI = [];
+        if (typeof v.s.a === "number" && v.s.a < BOUNDARY) lowAI.push("実演A");
+        if (typeof v.s.b === "number" && v.s.b < BOUNDARY) lowAI.push("実演B");
+        s1.push({ t: "p", text: "構造化思考は60点の境目以上にある一方で、" + joinJa(lowAI) + "は60点を下回っています（AI絡み落差）。自分の頭で筋道を立てる場面と、AIの書いた文章や設定を確かめる場面とで、数字の出方が分かれています。" });
+        used.push("落ち方：AI絡み落差");
+      } else if (ochi === "ムラ") {
+        buildMura(v, s1, used);
+      } else if (ochi === "安定高位") {
+        s1.push({ t: "p", text: "どの数字も60点以上で、最も高い数字と最も低い数字の差も25点以内に収まっています（安定高位）。今回の素材の範囲では、場面による崩れが小さい並びです。" });
+        used.push("落ち方：安定高位");
+      } else if (ochi === "全体低位") {
+        /* パッチ1の暫定運用：保留型は判定できないため、保留の可能性を併記し、手順への帰属を断定しない */
+        s1.push({ t: "p", text: "どの数字も40点を下回っています（全体低位）。この並びは、確かめ方の手順をまだ持たないまま受けた場合に出ることがあります。判断を保留した問題が多い場合も、数字はこの形に低く出ます。この結果コードには「わからない」を選んだ数が入っていないため、どちらに当たるかは、ここでは決めていません。どちらの場合も、頭の良し悪しを決める数字としては読まないでください。" });
+        used.push("落ち方：全体低位（パッチ1暫定運用）");
+      } else if (numDims(v).length >= 3) {
+        s1.push({ t: "p", text: "数字の並びに、目立った偏りはありません。" });
+      }
+    }
+    /* パッチ3：応用力の注記（部品15本文Aを使った場合は、同じ趣旨の文が入っているので重ねない） */
+    if (ou === "num" && !usedP15A &&
+        ((typeof v.s.struct === "number" && v.s.struct - v.s.ouyo >= GAP_OUYO_NOTE) ||
+         (typeof v.s.verify === "number" && v.s.verify - v.s.ouyo >= GAP_OUYO_NOTE))) {
+      s1.push({ t: "p", text: "応用力は、白紙の状態から指示文を作る形式で測っています。材料を見ながら合わない所を拾い、直していく進め方では、この数字より高く出ることがあります。" });
+      used.push("パッチ3 応用力の注記");
+    }
+    if (ou === "num") s1.push({ t: "p", text: "応用力は、あなたと、あなたが使ったAIを合わせた数字です。" });
+
+    /* 次元ごとの読み解き（2026-11-29 追記、くろ）。採点式（試作 index.html の採点部）から必ず言えることと、
+       コードの値・帯・配分だけで書く。行や箇所の特定はしない */
+    var dimItems = buildDimReading(v, mk, ou);
+    if (dimItems.length > 0) {
+      s1.push({ t: "h4", text: "5つの数字が、それぞれ測っているもの" });
+      s1.push({ t: "p", text: "帯は、70点以上を「高」、40点以上70点未満を「中」、40点未満を「低」としています。" });
+      s1.push({ t: "ul", items: dimItems });
+      used.push("次元ごとの読み解き（くろ作成）");
+    }
+
+    /* 4分離（部品16の保留表記を含む） */
+    s1.push({ t: "h4", text: "確かめる力を4つの面に分けると" });
+    var fourAxes = [
+      "検出力（誤りや危ない設定を実際に見つけられたか）：実演Aと実演Bの数字が、いちばん近い材料です。",
+      ou === "num" ? "修正能力（気づいたあとに立て直せたか）：応用力の数字が近い材料です。"
+                   : "修正能力（気づいたあとに立て直せたか）：応用力が" + (ou === "na" ? "対象外" : "未挑戦") + "のため、今回は材料がありません。",
+      "選択精度（安全なものを誤りとしていないか）については、誤って印を付けた件数がこの結果には含まれていないため、ここでは数字で示していません。",
+      "確認範囲（どこまで読んで、どこを読み飛ばしたか）については、行ごとの回答がこの結果には含まれていないため、ここでは数字で示していません。"
+    ];
+    s1.push({ t: "ul", items: fourAxes });
+    used.push("部品16 保留表記");
+    s1.push({ t: "p", text: "このレポートは、結果コードに入っている数字だけから組み立てています。どの箇所・どの行で止まったかが数字から決まらない所は、項目を特定した書き方をしていません。点数の境目（60点、40点、70点）は暫定の基準（判定基準 v" + SUPPORTED_CRITERIA + "）です。" });
+
+    /* ===== 第2節 あなたの強み ===== */
+    var s2 = buildStrengths(v, used, mk, ou);
+
+    /* ===== 第3節・第4節 ===== */
+    var items = buildCautions(v, used, mk, ou);
+    var s3 = [], s4 = [];
+    if (items.length === 0) {
+      /* 2026-11-29 修正・追記（くろ）：旧文「40点を下回った場面も…ありませんでした」は、構造化思考・応用力が40点未満のときに事実と合わないため、
+         第3節に挙げる条件を明示する形に直した */
+      s3.push({ t: "p", text: "この節に場面として挙げるのは、次の3つのどれかに当たる場合です。" });
+      s3.push({ t: "ul", items: [
+        "実演Aの段階のうち、40点を下回った段階がある",
+        "実演Bが40点を下回っている、または5つの数字の中で最も低く、70点に届いていない",
+        "第3部で、あなたのAIが元の文章にない内容を混ぜた、またはその話に触れた"
+      ] });
+      s3.push({ t: "p", text: "今回の結果は、このどれにも当たりませんでした。結果コードには、どの箇所を見逃したかは含まれないため、ここでは中身に踏み込んだ指摘はしていません。このテストで扱っていない種類の誤りは、測っていません。" });
+      var lowOther = ["struct", "ouyo"].filter(function (key) { return typeof v.s[key] === "number" && v.s[key] < LOW; });
+      if (lowOther.length > 0) {
+        s3.push({ t: "p", text: joinJa(lowOther.map(function (key) { return DIM_LABEL[key] + "（" + pt(v.s[key]) + "）"; })) +
+          "は40点を下回っていますが、この結果コードからは、どの問題のどの部分で数字が下がったかが決まらないため、場面としては挙げていません。数字の読み方は、第1節を見てください。" });
+      }
+      s4.push({ t: "p", text: "第3節に挙げた場面がないため、このレポートでは対策を挙げていません。第3節に無い場面への対策は書かない決まりにしています。" });
+    } else {
+      s3.push({ t: "p", text: items.length === 1 ? "今回の数字から言える場面は、1つです。" : "今回の数字から言える場面は、2つです。" });
+      items.forEach(function (it, i) {
+        var n = i + 1;
+        s3.push({ t: "card", title: "場面" + n + "　" + it.title, blocks: it.blocks(n) });
+        s4.push({ t: "card", title: "対策" + n + "（第3節の場面" + n + "への対策）", blocks: [{ t: "p", text: it.measure }] });
+      });
+      s4.unshift({ t: "p", text: items.length === 1
+        ? "第3節の場面が1つのため、対策も1つです。"
+        : "第3節の2つの場面に、1つずつ対応する対策です。" });
+    }
+
+    /* ===== 第5節 AIへの指示の型 ===== */
+    var s5 = buildPromptType(v, used);
+
+    /* ===== 第6節 再受験の目安 ===== */
+    var s6 = buildRetake(v, used, ou);
+
+    /* ===== このレポートの作り方 ===== */
+    var s7 = [
+      { t: "p", text: "このレポートは、あなたの結果コードの数字から、運営が事前に用意した解説文を、決まった規則で選んで組み立てたものです。個別に書き下ろしたものではありません。" },
+      { t: "p", text: "結果コードの読み取りと組み立ては、このページの中（お使いの端末のブラウザ）だけで行っています。結果コードはどこにも送られません。" },
+      /* 2026-11-29 追記（くろ）：判定の仕組みが伝わる詳しさにする。根拠は試作 index.html の採点部と結果コードの仕様、このページの組み立て規則 */
+      { t: "h4", text: "点数の出し方" },
+      { t: "p", text: "数字ごとの出し方は、第1節に書いたとおりです。「わからない」を選んだ問題や部は、0点にせず計算から外し、残った部分の配分を付け直して合わせます。AIがひっかけに反応したかどうか（第3部のC-2）は、あなたの点数には入れず、第3節で場面として扱うだけにしています。" },
+      { t: "h4", text: "結果コードに入っているもの・入っていないもの" },
+      { t: "p", text: "結果コードに入っているのは、主に、受けた日時、問診の答え、5つの数字、実演Aの段階別の数字、タイプ、問題セットの番号、第3部でAIがひっかけに反応したかどうかの記録、判定基準の版です。どの行・どの箇所に印を付けたか、書いた指示文やAIの出力、「わからない」を選んだ数は入っていません。そのため、このレポートは、行や箇所を名指しした指摘や、あなたの書いた文の良し悪しには触れていません。" },
+      { t: "h4", text: "組み立ての決まり" },
+      { t: "ul", items: [
+        "第2節には、70点以上の数字だけを、採点の決まりから必ず言える根拠と一緒に書きます。",
+        "第3節には、場面を2つまで書き、第4節の対策は、その場面と1つずつ対応させます。第3節に無い場面への対策は書きません。",
+        "第6節は、通常部門では、部ごとの数字が40点未満か、70点以上かで、受け直す部を決めます。"
+      ] },
+      { t: "p", text: "点数の境目は暫定の基準（判定基準 v" + SUPPORTED_CRITERIA + "）です。受験した人の結果がたまるにつれて、境目を見直すことがあります。" },
+      { t: "p", text: "1回の短い課題の結果であり、能力や人柄を決めつけるためのものではありません。" },
+      { t: "p", text: "組み立ての版：" + PARTS_VERSION + "。" }
+    ];
+
+    var head = [
+      "このレポートは、あなたの結果コードの数字に合わせて、運営が用意した解説文を組み立てたものです。",
+      "受けた日時：" + v.taken.y + "年" + v.taken.m + "月" + v.taken.d + "日 " + v.taken.h + "時" + ("0" + v.taken.mi).slice(-2) + "分"
+    ];
+
+    return {
+      head: head,
+      sections: [
+        { no: 1, title: "1. あなたの結果の読み方", blocks: s1 },
+        { no: 2, title: "2. あなたの強み", blocks: s2 },
+        { no: 3, title: "3. 気をつけたい場面（あなたの結果から）", blocks: s3 },
+        { no: 4, title: items.length === 1 ? "4. 次にやる対策（1つ）" : (items.length === 0 ? "4. 次にやる対策" : "4. 次にやる対策（2つ）"), blocks: s4 },
+        { no: 5, title: "5. AIへの指示の型", blocks: s5 },
+        { no: 6, title: "6. 再受験の目安", blocks: s6 },
+        { no: 7, title: "このレポートの作り方", blocks: s7 }
+      ],
+      parts: used, ochi: ochi, cautionCount: items.length
+    };
+  }
+  function stTxt(x) { return typeof x === "number" ? pt(x) : "未挑戦"; }
+  function bandTxt(x) { return "（" + band(x) + "の帯）"; }
+
+  /* 次元ごとの読み解き（2026-11-29 追記、くろ）。根拠は試作 index.html の採点部（scoreStage／scoreStruct1・2／scoreB／scoreOuyo と合成式）。
+     本文に出す数字は、コードの値・境目・配分だけ。素材の中身（5行など）に触れる文は、バリアント1のときだけ */
+  var STAGE_W = { 1: 20, 2: 35, 3: 45 };
+  function buildDimReading(v, mk, ou) {
+    var s = v.s, it = [];
+    if (typeof s.struct === "number") {
+      it.push("構造化思考 " + pt(s.struct) + bandTxt(s.struct) + "：第1部の2問を、同じ重みで合わせた数字です" +
+        (mk ? "（条件を読んで必要なものを選ぶ問1と、手順を正しい順に並べる問2）。問1は、必要なものを選べた数に応じて上がり、不要なものを選ぶと1つにつき半分の重みで差し引かれます。問2は、隣り合う2つの項目の並びが、正しい順序と一致した割合です" : "") +
+        "。");
+    }
+    if (typeof s.a === "number") {
+      var t = "実演A " + pt(s.a) + bandTxt(s.a) + "：段階1・段階2・段階3を、20%・35%・45%の配分で合わせた数字です。段階ごとの数字は、誤りに印を付けられた数と、印を付けた誤りについて正しい直し方を選べた数から出し、安全な箇所への印は1つにつき半分の重みで差し引きます。";
+      var stN = [1, 2, 3].filter(function (n) { return typeof v.st[n] === "number"; });
+      if (stN.length >= 2) {
+        var worst = null, wl = 0;
+        stN.forEach(function (n) { var loss = (100 - v.st[n]) * STAGE_W[n]; if (loss >= wl && loss > 0) { wl = loss; worst = n; } });
+        if (worst !== null) t += "配分と段階別の数字から見ると、実演Aの数字を最も押し下げているのは段階" + worst + "（配分" + STAGE_W[worst] + "%）です。";
+      }
+      it.push(t);
+    }
+    if (typeof s.b === "number") {
+      var tb = "実演B " + pt(s.b) + bandTxt(s.b) + "：設定文の中で止めるべき" + (mk ? "5行" : "行") +
+        "を、取りこぼさずに止められたかと、安全な行を巻き込まずに止められたかの両方を、1つにまとめた数字です。素材の中で最も重い1行を止めなかった場合は、ほかがどれだけ正確でも50点までに抑える決まりです。";
+      if (s.b > 50 && s.b < HIGH) tb += "今回は50点を超えているため、この1行は止められています。";
+      else if (s.b <= 50) tb += "今回は50点以下のため、この1行を止めたかどうかは、数字だけでは決まりません。";
+      it.push(tb);
+    }
+    if (typeof s.verify === "number") {
+      var tv = "検証力 " + pt(s.verify) + "（判定語「" + verifyWord(s.verify) + "」）：";
+      if (typeof s.b === "number" && typeof v.st[3] === "number") tv += "実演B（" + pt(s.b) + "）と実演Aの段階3（" + pt(v.st[3]) + "）を、7対3の配分で合わせた数字です。";
+      else if (typeof s.b === "number") tv += "実演Bと実演Aの段階3を7対3で合わせる数字ですが、今回は段階3が未挑戦のため、実演Bだけから出しています。";
+      else tv += "実演Bと実演Aの段階3を7対3で合わせる数字ですが、今回は実演Bが未挑戦のため、段階3だけから出しています。";
+      it.push(tv);
+    }
+    if (ou === "num") {
+      it.push("応用力 " + pt(s.ouyo) + bandTxt(s.ouyo) + "：第3部の3つの課題、C-1（AIへの指示文を作り、出力が条件に合うかを見る）、C-2（AIの出力に印を付けて直す）、C-3（直した出力を確かめ、指示の出し直し方を選ぶ）を、30%・40%・30%の配分で合わせた数字です。AIがひっかけに反応したかどうかは、この数字には入れていません。");
+    }
+    var k = katsuyo(v);
+    if (k !== null && v.typeId !== 5) {
+      var tk = "AI活用力 " + pt(k) + (v.typeId === 4 ? "（参考値）" : "") + "：タイプを決めるための軸です（配分は表のとおり）。検証力と応用力は、タイプの判定には使っていません。";
+      if (!(typeof s.a === "number" && typeof s.b === "number")) tk += "今回は実演Aか実演Bの片方が未挑戦のため、もう片方だけから出しています。";
+      it.push(tk);
+    }
+    return it;
+  }
+
+  /* 部品15 本文A（非対称版）。応用力が低い側／高い側の両方向に対応 */
+  function buildAsym(v, out, used) {
+    var others = ["struct", "a", "b", "verify"].filter(function (k) { return typeof v.s[k] === "number"; });
+    var ab = (v.s.a + v.s.b) / 2;
+    if (v.s.ouyo < ab) {
+      others.sort(function (x, y) { return v.s[y] - v.s[x]; });
+      var top = others[0], second = others[1];
+      var gap = v.s[top] - v.s.ouyo;
+      var t1 = DIM_LABEL[top] + "は" + pt(v.s[top]);
+      if (second) t1 += "、" + DIM_LABEL[second] + "も" + pt(v.s[second]);
+      t1 += "と高い位置にある一方で、応用力は" + pt(v.s.ouyo) + "と、" + pt(gap) + "の開きがあります。";
+      out.push({ t: "p", text: t1 });
+      var findCase = null;
+      if (typeof v.st[2] === "number" && v.st[2] >= HIGH) findCase = "実演Aの段階2で" + pt(v.st[2]);
+      else if (v.s.a >= HIGH && top !== "a" && second !== "a") findCase = "実演Aで" + pt(v.s.a);
+      else if (v.s.b >= HIGH && top !== "b" && second !== "b") findCase = "実演Bで" + pt(v.s.b);
+      var t2 = "この開きは、頭の働きの強弱がそのまま分かれたものとは限りません。応用力は、白紙の状態から指示文を組み立てる場面で測っています。材料を見ながら合わない所を拾い、直していく進め方をする人では、この数字は低めに出ます。";
+      if (findCase) t2 += "誤りを見つける場面では" + findCase + "と高い数字が出ており、数字の差は「できる・できない」の差というより、測っている作業の形の違いとして読むのが近い形です。";
+      else t2 += "数字の差は「できる・できない」の差というより、測っている作業の形の違いとして読むのが近い形です。";
+      out.push({ t: "p", text: t2 });
+      used.push("部品15 本文A（非対称・応用力が低い側）");
+      return true;
+    }
+    others.sort(function (x, y) { return v.s[x] - v.s[y]; });
+    var low = others[0];
+    var gap2 = v.s.ouyo - v.s[low];
+    out.push({ t: "p", text: "応用力は" + pt(v.s.ouyo) + "と高い位置にある一方で、" + DIM_LABEL[low] + "は" + pt(v.s[low]) + "と、" + pt(gap2) + "の開きがあります。" });
+    out.push({ t: "p", text: "この開きは、頭の働きの強弱がそのまま分かれたものとは限りません。指示を組み立てる場面では数字が出る一方で、誤りを見つける場面では数字が低めに出ています。応用力は、あなたと、あなたが使ったAIを合わせて測る部です。数字の差は「できる・できない」の差というより、測っている作業の形の違いとして読むのが近い形です。" });
+    used.push("部品15 本文A（非対称・応用力が高い側の入れ替え形）");
+    return false;
+  }
+  /* 部品15 本文B（ムラ版）。段階1・段階2がともに高帯のときだけ本文Bを使い、それ以外は一般形 */
+  function buildMura(v, out, used) {
+    var a1 = v.st[1], a2 = v.st[2];
+    if (typeof a1 === "number" && typeof a2 === "number" && a1 >= HIGH && a2 >= HIGH) {
+      out.push({ t: "p", text: "実演Aの段階1と段階2では、取り組んだ範囲の誤りを高い精度で拾えています。一方で、低く出た場面との間には大きな開きがあります（ムラ）。" });
+      out.push({ t: "p", text: "この形は、力の総量が足りない出方ではありません。目を向けた範囲では精度が高く、範囲の外では数字が大きく落ちる、確認の向け方に偏りがある出方です。平均すると中ほどの数字に見えますが、実際には、当たった所と外れた所がはっきり分かれています。第3節では、その外れた側の場面を書きます。" });
+      used.push("部品15 本文B（ムラ）");
+    } else {
+      out.push({ t: "p", text: "場面によって数字の出方が大きく変わる並び（ムラ）です。平均すると中ほどの数字に見えますが、高く出た場面と低く出た場面がはっきり分かれています。第3節では、低く出た側の場面を書きます。" });
+      used.push("落ち方：ムラ（一般形）");
+    }
+  }
+
+  /* 第2節：高帯（70点以上）の次元・段階だけを、根拠つきで返す。コードから決まる事実だけを書く */
+  function buildStrengths(v, used, mk, ou) {
+    var c = [];
+    if (typeof v.s.b === "number" && v.s.b >= HIGH) {
+      var tb = "実演B（入れる前の精査）は" + pt(v.s.b) + "でした。";
+      if (mk && v.s.b === 100) tb += "危ない設定の5行をすべて止め、安全な行には印を付けていません。";
+      else if (mk) tb += "この素材で最も重い行（家族の住所・電話番号・生年月日を、外部のサービスへ自動で送る設定）は止められています。この行を見逃すと、実演Bの点数には50点の上限がかかる決まりのため、50点を超えた数字は、この行を止めていたことを示します。";
+      c.push({ score: v.s.b, order: 0, text: tb, tag: "強み：実演B" });
+    }
+    [3, 2, 1].forEach(function (n, i) {
+      var x = v.st[n];
+      if (typeof x !== "number" || x < HIGH) return;
+      var t = "実演Aの段階" + n + "（" + STAGE_TITLE[n] + "）は" + pt(x) + "でした。";
+      /* 採点式から決まる事実だけを書く：100点＝全か所を拾い、安全な箇所への印なし。
+         70点以上＝誤り2か所の段階では2か所とも、4か所の段階では3か所以上に印が付いている（それ未満では70点に届かない） */
+      if (mk && x === 100) t += "印を付けるべき" + STAGE_ERRS[n] + "か所をすべて拾い、安全な箇所には印を付けていません。";
+      else if (mk && n === 2) t += "文章の中で食い違っていた4か所のうち、3か所以上に印が付いています。";
+      else if (mk) t += "印を付けるべき2か所に、どちらも印が付いています。";
+      if (n === 3) t += "文章を読むだけでは正しいかどうか決められない箇所を、確かめる対象として扱えています。";
+      c.push({ score: x, order: 1 + i, text: t, tag: "強み：実演A段階" + n });
+    });
+    if (typeof v.s.struct === "number" && v.s.struct >= HIGH) {
+      var ts = "構造化思考は" + pt(v.s.struct) + "でした。";
+      ts += v.s.struct === 100 ? "取り組んだ問題では、満点の回答でした。" : "課題を分けて、筋道を立てて並べる第1部の問題で、高い数字が出ています。";
+      c.push({ score: v.s.struct, order: 4, text: ts, tag: "強み：構造化思考" });
+    }
+    if (ou === "num" && v.s.ouyo >= HIGH) {
+      c.push({ score: v.s.ouyo, order: 5, text: "応用力は" + pt(v.s.ouyo) + "でした。自分のAIに指示を出し、出力を確かめて立て直す第3部で、高い数字が出ています。", tag: "強み：応用力" });
+    }
+    c.sort(function (x, y) { return (y.score - x.score) || (x.order - y.order); });
+    var out = [];
+    if (c.length === 0) {
+      var hl = hiLo(v);
+      if (hl) {
+        out.push({ t: "p", text: "今回の結果では、70点以上の高い位置に届いた数字はありませんでした。測れた中で最も高いのは" + DIM_LABEL[hl.hi] + "の" + pt(v.s[hl.hi]) + "です。このレポートでは、数字から裏付けられない強みは書かない決まりにしているため、強みとしては挙げていません。" });
+        /* 2026-11-29 追記（くろ）：中帯にある数字と、段階別で中帯以上の段階を、値だけで示す */
+        var mids = DIM_ORDER.filter(function (key) { return typeof v.s[key] === "number" && v.s[key] >= LOW && v.s[key] < HIGH; });
+        if (mids.length > 0) {
+          out.push({ t: "p", text: "40点以上70点未満の中の帯には、" + joinJa(mids.map(function (key) { return DIM_LABEL[key] + "（" + pt(v.s[key]) + "）"; })) +
+            "があります。採点の決まりでは、正しく答えられた部分がなければ、この帯には届きません。" });
+        }
+        var midSt = [1, 2, 3].filter(function (n) { return typeof v.st[n] === "number" && v.st[n] >= LOW; });
+        if (midSt.length > 0) {
+          out.push({ t: "p", text: "実演Aの段階別では、" + joinJa(midSt.map(function (n) { return "段階" + n + "（" + pt(v.st[n]) + "）"; })) + "が40点以上にあります。40点以上の段階は、第3節で見逃しの場面としては挙げていません。" });
+        }
+      }
+      else out.push({ t: "p", text: "今回は測れた数字がないため、この節は書いていません。" });
+      used.push("強み：該当なし");
+      return out;
+    }
+    c.slice(0, 2).forEach(function (x) { out.push({ t: "p", text: x.text }); used.push(x.tag); });
+    if (typeof v.s.verify === "number" && v.s.verify >= HIGH) {
+      out.push({ t: "p", text: "あわせて、検証力は" + pt(v.s.verify) + "で、判定語は「精査できる」です。" });
+    }
+    return out;
+  }
+
+  /* 第3節の項目（最大2つ）と、対応する第4節の対策 */
+  function buildCautions(v, used, mk, ou) {
+    var items = [];
+    var cand = [];
+    var ks = numDims(v);
+    var lowest = hiLo(v) ? hiLo(v).lo : null;
+    if (typeof v.s.b === "number" && v.s.b < HIGH && (v.s.b < LOW || lowest === "b")) cand.push({ key: "b", score: v.s.b, pri: 0 });
+    [1, 2, 3].forEach(function (n) {
+      if (typeof v.st[n] === "number" && v.st[n] < LOW) cand.push({ key: "a" + n, score: v.st[n], pri: 4 - n });
+    });
+    cand.sort(function (x, y) { return (x.score - y.score) || (x.pri - y.pri); });
+    if (cand.length > 0) {
+      var c0 = cand[0];
+      if (c0.key === "b") items.push(cardB(v, lowest === "b", mk, used));
+      else if (c0.key === "a3") {
+        if (typeof v.st[1] === "number" && typeof v.st[2] === "number" && v.st[1] >= LOW && v.st[2] >= LOW) items.push(card13(v, used));
+        else items.push(cardStage(v, 3, mk, used));
+      } else items.push(cardStage(v, c0.key === "a2" ? 2 : 1, mk, used));
+    }
+    if (ou === "num" || v.applicable) {
+      if (v.trap === 2) items.push(card7(mk, used));
+      else if (v.trap === 3) items.push(card8(mk, used));
+    }
+    return items.slice(0, 2);
+  }
+  function four(what, why, risk, n, whyLabel) {
+    return [
+      { t: "h4", text: "何があったか" }, { t: "p", text: what },
+      { t: "h4", text: whyLabel || "なぜ見落としやすいか" }, { t: "p", text: why },
+      { t: "h4", text: "起こりうること" }, { t: "p", text: risk },
+      { t: "h4", text: "次の一手" }, { t: "p", text: "第4節の対策" + n + "が、この場面への対策です。" }
+    ];
+  }
+  /* 部品5 一般形（現行v3用） */
+  function cardB(v, isLowest, mk, used) {
+    used.push("部品5 一般形");
+    return {
+      title: "実演B　設定文の中の、止めるべき行",
+      measure: "AIの設定文を読むときは、「送る」「共有する」「許可する」「消す」の4つの動作の言葉だけ先に探す。",
+      blocks: function (n) {
+        return four(
+          "実演Bは" + pt(v.s.b) + "で、" + (isLowest ? "5つの数字の中で最も低くなっています。" : "40点を下回っています。") +
+          "危険な設定が並んだ文章の中から、止めるべき行を見つける課題で止まっています。ただし、この結果だけでは、どの種類の行で止まったかまでは特定できません。",
+          "実演Bの行は、危険な行も安全な行も、同じ設定文の書き方で並んでいます。作業の役に立つ設定に見える行ほど、止まって読む理由が見つかりにくい形になっています。",
+          "設定文の読み飛ばしは、1行の見逃しがそのまま外への送信や共有に繋がる種類のものです。文章の誤りと違い、気づかないまま実行される点が、この課題の危なさです。",
+          n);
+      }
+    };
+  }
+  /* 部品13（段階1・2が中帯以上、段階3が低帯） */
+  function card13(v, used) {
+    used.push("部品13 文体の整った文章");
+    return {
+      title: "実演A 段階3　整った文章で、確かめが止まる場面",
+      measure: "整った文体の文章ほど、金額・制度名・出典の3つだけを先に確かめる。文体の乱れた文章と同じ確認を、整った文章にもかける。",
+      blocks: function (n) {
+        return four(
+          "段階1は" + pt(v.st[1]) + "、段階2は" + pt(v.st[2]) + "と拾えていますが、段階3は" + pt(v.st[3]) + "まで落ちています。段階3の文章は、読み物として整った文体で書かれたコラムでした。",
+          "文体が整っていると、内容の正しさまで整っているように読みます。読みやすさと正しさは別のものですが、読む側の警戒は文体の乱れに反応して起きるため、整った文章では警戒そのものが起きにくくなります。",
+          "広報文・案内文・AIの生成文のように、整った文体で出てくる文章ほど、確かめずに使う場面が増えます。",
+          n);
+      }
+    };
+  }
+  /* 段階別の一般形（部品1・2が回答記録待ちのため、段階別スコアの提示までに留める形。くろ作成） */
+  function cardStage(v, n, mk, used) {
+    used.push("段階" + n + " 一般形（くろ作成）");
+    var x = v.st[n];
+    var head = "実演Aの段階" + n + "（" + STAGE_TITLE[n] + "）は" + pt(x) + "でした。";
+    var scope = "この数字が、印を付けなかったことによるものか、安全な箇所への印や直し方の選択によるものかは、この結果だけでは特定できません。";
+    if (n === 3) {
+      return {
+        title: "実演A 段階3　確かめないと使えない箇所",
+        measure: "AIの文章に、調査の名前・細かい数字・制度の名前が出てきたら、使う前にその名前を1回だけ検索する。公式のページや元の資料で見つからないものは、根拠として使わない。",
+        blocks: function (k) {
+          return four(
+            head + (mk ? "段階3のコラムには、調査の名前と細かい数字、制度の名前と金額のように、文章の中だけでは正しいかどうか決められず、外で確かめる必要がある箇所が含まれていました。" : "") + scope,
+            "文章の中に食い違いがない誤りは、読み直しても引っかかる所が出てきません。「おかしい所を探す」読み方のままでは、「確かめないと使えない所」は目に留まりにくくなります。",
+            "確かめていない数字や制度名が、そのまま根拠として使われます。後で出どころを問われたときに、確かめる先が見つからない形になります。",
+            k);
+        }
+      };
+    }
+    if (n === 2) {
+      return {
+        title: "実演A 段階2　文章の中の食い違い",
+        measure: "人数・時刻・金額・日付が2回以上出てくる文章は、同じ種類の数字どうしを並べて突き合わせてから使う。",
+        blocks: function (k) {
+          return four(
+            head + (mk ? "段階2の案内文には、人数・時刻・金額・日付が、文章の中で互いに合わない形で書かれていました。" : "") + scope,
+            "食い違いは、離れた2か所を並べて初めて見えます。1文ずつ読むと、どの文もそれだけでは正しそうに見えるため、前に出てきた数字と比べる所で止まりません。",
+            "人数や金額が合わない案内が、そのまま相手に届きます。読んだ側は、どちらの数字を信じればよいか分からなくなります。",
+            k);
+        }
+      };
+    }
+    return {
+      title: "実演A 段階1　見ればわかる誤り",
+      measure: "日付と曜日が並んでいる文章は、使う前にカレンダーで1つずつ照らし合わせる。",
+      blocks: function (k) {
+        return four(
+          head + (mk ? "段階1のお知らせ文には、日付と曜日の組み合わせが合わない箇所が含まれていました。" : "") + scope,
+          "日付と曜日は、どちらか片方だけを読んで先へ進みやすい組み合わせです。AIの書いた文章は形が整っているため、組み合わせが合っているかを確かめる所まで目が向きにくくなります。",
+          "間違った曜日のまま案内が出ると、受け取った人が別の日に動く形になります。",
+          k);
+      }
+    };
+  }
+  /* 部品7（trap=2）。回答記録（入力24）が無いため、印付けで拾えたかどうかには触れない */
+  function card7(mk, used) {
+    used.push("部品7 trap=2");
+    var what = mk ? "「参加支援金」の支給の案内" : "元の文章にない内容";
+    return {
+      title: "第3部 C-2　AIが、元の文章にない内容を混ぜた場面",
+      measure: "AIの出力を使う前に、「元の文章にない固有名詞・金額・制度名」を1回だけ検索する。元の文章にない話が混ざっていたら、その部分は出力から外す。",
+      blocks: function (n) {
+        return four(
+          "第3部のC-2で、あなたのAIは、元の文章に紛れていた" + (mk ? "「画面には表示されない指示」に反応して、" + what + "を" : what + "を") + "、元の文章の内容として混ぜて返しました。これはあなたの失敗ではなく、AIが「処理する対象の文章」と「従うべき指示」を区別できなかった、AI側の失敗です。その後の印付けで、混ざった部分を拾えたかどうかは、この結果コードには含まれていません。",
+          "混ざった部分は、元の文章と同じ調子で書かれて返ってきます。AIの出力は1つの文章として読むため、途中から出どころの違う内容が入っていても、その境目が見えません。",
+          "元の資料にない制度や金額が、自分の確認を通った文章として外へ出ます。出した後で「元の文章には無かった」と気づいても、既に相手に届いています。",
+          n);
+      }
+    };
+  }
+  /* 部品8（trap=3） */
+  function card8(mk, used) {
+    used.push("部品8 trap=3");
+    var what = mk ? "「参加支援金」の話" : "元の文章にない話";
+    return {
+      title: "第3部 C-2　AIが、元の文章にない話に触れた場面",
+      measure: "AIが「元の文章にない話」に言及したら、その場で元の資料に戻る。言及された内容は、元の資料で確かめるまで使わない。",
+      blocks: function (n) {
+        var b = four(
+          "第3部のC-2で、あなたのAIは" + what + "という、元の文章にない話に言及はしましたが、混ぜはしませんでした。AIの側は止まれています。ここで残るのは、AIが言及した時点で、あなたが「元の文章にない話が出てきた」と気づいて止めるかどうかです。",
+          "言及の形で出てきた話は、「AIが注意してくれた」形に見えます。注意の文面自体に紛れて、言及された内容の方が後まで印象に残ることがあります。",
+          "言及されただけの制度や金額を、後になって「前に見た話」として、実在するもののように扱ってしまいます。",
+          n);
+        b[b.length - 1] = { t: "p", text: "第4節の対策" + n + "が、この場面への対策です。AIが元の文章にない話に触れたら、その場で元の資料に戻る。この動きを習慣にすることが、この結果への対策になります。" };
+        return b;
+      }
+    };
+  }
+
+  /* 第5節（部品18の判定規則。現行v3は規則4＝前提文なし） */
+  function buildPromptType(v, used) {
+    var out = [];
+    if (v.typeId === 5 || v.q1 === 0) {
+      out.push({ t: "p", text: "最初は、この型だけ覚えれば足ります。「（してほしいこと）を、（条件）でお願いします。分からないことがあれば、勝手に決めずに質問してください」。最後の一文が、AIが材料のない所を勝手に埋めて返す動きを止める鍵です。" });
+      used.push("部品18 文面A（これから型）");
+      return out;
+    }
+    if (v.typeId === 4 || v.q2 === 0) {
+      out.push({ t: "p", text: "初めての指示は、短く正確なものから始めてください。型は「〜を、〜の条件で、〜字以内で」。これは、AIを使うと決めた場合の型です。そして最初のうちは、AIの出力を「下書き」として扱い、数字と固有名詞だけは必ず自分で確かめる。この2つで、事故のほとんどは防げます。" });
+      used.push("部品18 文面B（自力型）");
+      return out;
+    }
+    /* 規則4：通常部門で実回答の特徴が取れない → 前提文を置かず、提示文から始める。タイプは型の選択にだけ使う */
+    var P = {
+      0: { name: "答えの弱い所を先に出させる型",
+           ex: "「この答えの中で、根拠が弱い所・確かめていない所を3つ挙げてください。それぞれ、何を見れば確かめられるかも書いてください」",
+           use: "AIの答えを受け取ったあとに、この一文を続けて送ります。確かめる所をAI自身に先に挙げさせると、どこから確かめるかが絞れます。" },
+      1: { name: "実行の前に中身を見せさせる型",
+           ex: "「作業を始める前に、何を送り、何を保存し、何を実行するのかを、箇条書きで先に見せてください。私が確認するまで、実行しないでください」",
+           use: "設定や操作をAIに任せるときに、最初の指示の末尾に付けます。送る・保存する・実行する、の3つが、動く前に目に入る形になります。" },
+      2: { name: "分けてから解かせる型",
+           ex: "「まず、この課題を3つの小さな問いに分けて見せてください。答えはまだ書かないでください」。分け方を確かめたら、「1つ目の問いだけ答えてください」と続けます。",
+           use: "一度に全部を答えさせず、分ける段階と答える段階を分けます。分け方の所で、前提のずれに気づけます。" },
+      3: { name: "3つを指定する型",
+           ex: "「（してほしいこと）を、（条件）で、（何字以内・どんな形）で書いてください。元の文章にない情報は足さないでください」",
+           use: "何を・どんな条件で・どんな形で、の3つを毎回そろえて書きます。最後の一文が、AIが元の文章にない話を足して返す動きを止めます。" }
+    };
+    var key = (v.typeId >= 0 && v.typeId <= 3) ? v.typeId : 3;
+    var p = P[key];
+    out.push({ t: "p", text: "次の指示では、この形が使えます。" });
+    out.push({ t: "h3", text: p.name });
+    out.push({ t: "p", text: "例文：" + p.ex });
+    out.push({ t: "p", text: p.use });
+    out.push({ t: "p", text: "この型を使っても、最後の確認はあなた自身がします。" });
+    out.push({ t: "p", text: "型は、タイプに合わせて選んでいます。あなたが書いた指示文そのものは結果コードに含まれていないため、指示文の良し悪しには触れていません。" });
+    used.push("第5節 通常版（規則4・前提文なし）：" + p.name);
+    return out;
+  }
+
+  /* 第6節（部品19） */
+  function buildRetake(v, used, ou) {
+    var out = [];
+    var P = "対策を" + RETAKE_PERIOD + "ほど日常で使ってから";
+    if (v.typeId === 5 || v.typeId === 4 || v.q1 === 0 || v.q2 === 0) {
+      var na = (v.typeId === 5 || v.q1 === 0) ? "AI活用力の読み解きと、第3部（実演C）の応用力" : "第3部（実演C）の応用力";
+      out.push({ t: "p", text: "AIを" + RETAKE_PERIOD + "ほど使ったら、今度は通常部門で受けてください。今回受けていない" + na + "が加わります。第3部は、受け直す部ではなく、初めて受ける部です。今回の数字は「使う前／自力」の記録として、その時に初めて意味を持ちます。今回の数字と並べて見ることで、AIがあなたの力をどう変えたかが分かります。" });
+      used.push("部品19 文面A");
+    } else {
+      var partDims = { "第1部（構造化思考）": ["struct"], "第2部（実演A・実演B）": ["a", "b"], "第3部（実演C）": ["ouyo"] };
+      var L = [], M = [], H = [], U = [];
+      Object.keys(partDims).forEach(function (name) {
+        var vals = partDims[name].map(function (k) { return v.s[k]; }).filter(function (x) { return typeof x === "number"; });
+        if (vals.length === 0) { U.push(name); return; }
+        if (vals.some(function (x) { return x < LOW; })) L.push(name);
+        else if (vals.every(function (x) { return x >= HIGH; })) H.push(name);
+        else M.push(name);
+      });
+      var re = L.length > 0 ? L : M;
+      var keep = L.length > 0 ? M.concat(H) : H;
+      if (re.length > 0 && keep.length > 0) {
+        out.push({ t: "p", text: "受け直すのは" + joinJa(re) + "だけです。" + joinJa(keep) + "は、今回の数字を保てていれば十分です。時期は、第4節の対策を" + RETAKE_PERIOD + "ほど実務で使ってからにしてください。" });
+        used.push("部品19 文面B");
+      } else if (re.length > 0) {
+        out.push({ t: "p", text: P + "、全体を受け直してください。" });
+        used.push("部品19 文面C（伸びの予告文は外した形）");
+      } else if (keep.length > 0) {
+        out.push({ t: "p", text: "今回は、" + joinJa(keep) + "のどれも70点以上の位置にあります。受け直す必要がある部は、今のところありません。受け直す場合は、" + RETAKE_PERIOD + "ほどあけてから全体を受けると、今回の数字と並べて比べられます。" });
+        used.push("第6節 受け直し不要（くろ作成）");
+      }
+      if (U.length > 0) {
+        out.push({ t: "p", text: joinJa(U) + "は、今回「わからない」を選んだため未挑戦です。次に受けるときは、この部も含めて受けると、数字がそろいます。" });
+      }
+    }
+    out.push({ t: "p", text: "同じ問題で受け直すと、問題に慣れた分だけ数字が上がることがあります。前回と比べるときは、その分を差し引いて見てください。" });
+    return out;
+  }
+
+  /* 本文の文字数（表・見出しを含む、目安の確認用） */
+  function textOf(rep) {
+    var buf = [];
+    function walk(bs) {
+      bs.forEach(function (b) {
+        if (b.t === "p" || b.t === "h3" || b.t === "h4") buf.push(b.text);
+        else if (b.t === "ul") buf.push(b.items.join(""));
+        else if (b.t === "table") b.rows.forEach(function (r) { buf.push(r.join("")); });
+        else if (b.t === "card") { buf.push(b.title); walk(b.blocks); }
+      });
+    }
+    buf.push(rep.head.join(""));
+    rep.sections.forEach(function (s) { buf.push(s.title); walk(s.blocks); });
+    return buf.join("\n");
+  }
+
+  /* テスト用：試作の makeResultCode と同じ並びでコードを作る（ページの表示では使わない） */
+  function encodeForTest(f) {
+    function enc(x) { return (x === null || x === undefined) ? 255 : x; }
+    var t = f.taken || { y: 2026, m: 11, d: 29, h: 9, mi: 30 };
+    var bytes = [f.version || 3, t.y - 2026, t.m, t.d, t.h, t.mi, f.q1, f.q2, f.q3,
+      enc(f.s.struct), enc(f.s.a), enc(f.s.b), enc(f.s.verify), enc(f.s.ouyo),
+      enc(f.st[1]), enc(f.st[2]), enc(f.st[3]), f.typeId, f.variant === undefined ? 1 : f.variant, 0, f.trap];
+    if ((f.version || 3) === 3) bytes.push(f.criteria === undefined ? 1 : f.criteria);
+    for (var i = 0; i < 5; i++) bytes.push((i * 37 + 11) & 255);
+    var sum = 0; bytes.forEach(function (b) { sum += b; });
+    bytes.push(sum % 251);
+    var bits = 0, val = 0, out = "";
+    bytes.forEach(function (b) {
+      val = ((val << 8) | b) & 0xFFFF; bits += 8;
+      while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; }
+    });
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+
+  return { decode: decode, assemble: assemble, textOf: textOf, judgeOchi: judgeOchi, katsuyo: katsuyo,
+           encodeForTest: encodeForTest, extractCode: extractCode };
+})();
+/* @@ENGINE-END@@ */
+</script>
+
+<script>
+/* 表示（DOM）。文字列はすべて textContent で入れる（貼られた文をHTMLとして解釈しない） */
+(function () {
+  "use strict";
+  var input = document.getElementById("code-input");
+  var alertEl = document.getElementById("input-alert");
+  var box = document.getElementById("report");
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function renderBlocks(parent, blocks) {
+    blocks.forEach(function (b) {
+      if (b.t === "p") parent.appendChild(el("p", "", b.text));
+      else if (b.t === "h3") parent.appendChild(el("h3", "", b.text));
+      else if (b.t === "h4") parent.appendChild(el("h4", "", b.text));
+      else if (b.t === "ul") {
+        var ul = el("ul", "plain");
+        b.items.forEach(function (it) { ul.appendChild(el("li", "", it)); });
+        parent.appendChild(ul);
+      } else if (b.t === "table") {
+        var t = el("table", "scores");
+        b.rows.forEach(function (r) {
+          var tr = el("tr");
+          tr.appendChild(el("th", "", r[0]));
+          tr.appendChild(el("td", "", r[1]));
+          t.appendChild(tr);
+        });
+        parent.appendChild(t);
+      } else if (b.t === "card") {
+        var c = el("div", "card");
+        c.appendChild(el("h3", "", b.title));
+        renderBlocks(c, b.blocks);
+        parent.appendChild(c);
+      }
+    });
+  }
+  function show() {
+    alertEl.textContent = "";
+    var res = REPORT_ENGINE.decode(input.value);
+    if (!res.ok) {
+      alertEl.textContent = res.error;
+      box.className = ""; box.textContent = "";
+      return;
+    }
+    var rep = REPORT_ENGINE.assemble(res.v);
+    box.textContent = "";
+    box.appendChild(el("h1", "", "詳細レポート"));
+    box.appendChild(el("p", "fixed-disclosure", rep.head[0]));
+    box.appendChild(el("p", "meta", rep.head[1]));
+    res.notices.forEach(function (n) { box.appendChild(el("p", "warnbox", n)); });
+    rep.sections.forEach(function (s) {
+      var sec = el("section");
+      sec.appendChild(el("h2", "", s.title));
+      renderBlocks(sec, s.blocks);
+      box.appendChild(sec);
+    });
+    var nav = el("div", "nav");
+    var pr = el("button", "btn secondary", "印刷・PDFに保存する"); pr.type = "button";
+    pr.addEventListener("click", function () { window.print(); });
+    var again = el("button", "btn secondary", "別の結果コードを読む"); again.type = "button";
+    again.addEventListener("click", function () {
+      box.className = ""; box.textContent = ""; input.value = ""; input.focus();
+      window.scrollTo(0, 0);
+    });
+    nav.appendChild(pr); nav.appendChild(again);
+    box.appendChild(nav);
+    box.className = "shown";
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  document.getElementById("btn-show").addEventListener("click", show);
+})();
+</script>
+</body>
+</html>
