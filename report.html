@@ -10,6 +10,10 @@
   - v2（2026-11-29 17時台、くろ）：構成を組み直した。1 タイプカード＋パラメータ帯／2 現在地／3 強み／4 気をつけたい場面／
     5 処方箋（対策の手順＋AIへの指示の型）／6 再受験の目安／末尾 このレポートの作り方（採点の配分・決まり・免責はここに集約）。
     結果コードの仕様・デコーダ・CRITERIA_VERSION は変えていない。v1 の写しは report-v1-20261129.html。
+  - v2.1（2026-11-29 18時台、くろ）：読みやすさの改善9件（Claude（巡回）の会議室返信 id 1608 による）。
+    本文から「2つの軸」の点数と60点の境目を外す／第2節の言い直しを削る／応用力の注を帯の下へ／見出しは中身で書き、
+    課題の番号は小さな添え字に／場面ごとに記録にある所・無い所の1行／対策の頭に「こんなときに」／帯ごとの言い換え／
+    末尾の作り方は最初は閉じる。採点ロジック・結果コード・デコーダは変えていない。v2 の写しは report-v2-20261129.html。
   - 単一HTMLファイル。外部通信は一切しない。結果コードの読み取りとレポートの組み立ては、ブラウザ内だけで行う。
   - 購入確認の仕組みは入れない（決定R10）。
   - デコーダ：試作 index.html の結果コード v2／v3 の仕様をそのまま読む（v3＝45文字、v2＝44文字、CRITERIA_VERSION=1）。
@@ -74,6 +78,15 @@
   .marker{position:absolute; top:-1px; width:14px; height:14px; border-radius:50%; background:var(--accent); border:2px solid #fff; box-shadow:0 0 0 1px var(--accent);}
   .bar-row.empty .zone{background:#f4f4f2;} .bar-row.empty .zl{color:#bbb;}
   .bar-sub{font-size:.8rem; color:var(--ink-sub); margin-top:2px;}
+  /* v2.1：帯の言い換え、課題の番号の添え字、記録の範囲の1行、対策のきっかけ、閉じた作り方 */
+  .bar-plain{display:block; font-size:.8rem; font-weight:400; color:var(--ink-sub); line-height:1.5;}
+  .card-tag{font-size:.75rem; color:var(--ink-sub); margin:0; line-height:1.5;}
+  .card-tag + h3{margin-top:0;}
+  .rec{font-size:.88rem; color:var(--ink-sub); border-left:2px solid var(--line); padding-left:8px;}
+  .when{font-weight:700; margin:6px 0 2px;}
+  details.disclosure{margin:34px 0 0; border-top:1px solid var(--line);}
+  details.disclosure > summary{cursor:pointer; font-size:1.12rem; font-weight:700; padding:10px 0 4px; list-style-position:outside;}
+  details.disclosure > summary .sum-hint{font-size:.82rem; font-weight:400; color:var(--ink-sub); margin-left:8px;}
   @media print{ .zone, .typecard{-webkit-print-color-adjust:exact; print-color-adjust:exact;} }
   .meta{font-size:.85rem; color:var(--ink-sub);}
   #report{display:none;}
@@ -134,6 +147,11 @@ var REPORT_ENGINE = (function () {
   var DIM_LONG = {
     struct: "構造化思考（第1部）", a: "実演A 間違いの検出と修正（第2部）", b: "実演B 入れる前の精査（第2部）",
     verify: "検証力（実演Bと実演A段階3から計算）", ouyo: "応用力 実演C（第3部）"
+  };
+  /* v2.1：帯ごとの「何を見る数字か」の言い換え（くろ作成。既存の類型論・診断の文面は写していない。Muse の確認が必要） */
+  var DIM_PLAIN = {
+    struct: "頼む前に、段取りを組む力", a: "AIの文章の誤りを見つけて直す力", b: "AIに任せる前に、危ない設定を止める力",
+    verify: "使う前に立ち止まって確かめる力", ouyo: "AIに頼み、確かめて、立て直す力"
   };
   var STAGE_TITLE = { 1: "見ればわかる誤り", 2: "文章の中の食い違い", 3: "確かめる必要がある箇所" };
   var STAGE_ERRS = { 1: 2, 2: 4, 3: 2 };   /* 採点対象の誤りの数（バリアント1） */
@@ -280,13 +298,14 @@ var REPORT_ENGINE = (function () {
   /* タイプカードの一言説明（2026-11-29 v2、くろ作成。試作 index.html の desc の趣旨を、今回の結果の形として言い直した。Muse の確認が必要）
      「型は形であって良し悪しではない」の原則に合わせ、優劣の言葉を使わない */
   var TYPE_DESC = [
-    "自分で筋道を立てることと、AIの出したものを確かめること。今回は、その両方が60点の境目を越えて出た形です。",
+    /* v2.1：本文では60点という数字を出さない（帯の40／70の区切りと、境目が2種類に見えるため）。境目は末尾の作り方にだけ書く */
+    "自分で筋道を立てることと、AIの出したものを確かめること。今回は、その両方が高めに出た形です。",
     "自分で筋道を立てる側が先に出て、AIの出したものを確かめる側は、これから足していける形です。",
     "AIの出したものを確かめる側が先に出て、自分で筋道を立てる側は、これから足していける形です。",
-    "2つの軸のどちらも、今回は境目の手前に出た形です。どちらの側からでも足していけます。",
+    "自分で筋道を立てる側も、AIの出したものを確かめる側も、今回は高めには出なかった形です。どちらの側からでも足していけます。",
     "AIを使わずに解く部門（自力部門）で受けた形です。",
     "AIをまだ使っていない段階で受けた形です。",
-    "「わからない」を選んだ部があり、2つの軸がそろわなかったため、今回はタイプを決めていません。"
+    "「わからない」を選んだ部があり、タイプを決める数字がそろわなかったため、今回はタイプを決めていません。"
   ];
 
   function assemble(v) {
@@ -304,9 +323,11 @@ var REPORT_ENGINE = (function () {
               note: "今回のセッションでの結果です。" });
     var bars = DIM_ORDER.map(function (key) {
       var val = v.s[key];
-      var b = { label: DIM_LABEL[key], score: typeof val === "number" ? val : null, sub: "" };
+      var b = { label: DIM_LABEL[key], plain: DIM_PLAIN[key], score: typeof val === "number" ? val : null, sub: "" };
       if (b.score === null) b.state = (key === "ouyo" && ou === "na") ? "対象外" : "未挑戦";
-      if (key === "verify" && b.score !== null) b.sub = "判定語：" + verifyWord(val);
+      if (key === "verify" && b.score !== null) b.sub = "結果画面の言葉では「" + verifyWord(val) + "」";
+      /* v2.1：第2節にあった応用力の1文を、応用力の帯の下の注へ移した */
+      if (key === "ouyo" && b.score !== null) b.sub = "あなたと、あなたが使ったAIを合わせた数字です";
       if (key === "a" && [1, 2, 3].some(function (n) { return typeof v.st[n] === "number"; })) {
         b.sub = "段階1 " + stTxt(v.st[1]) + "／段階2 " + stTxt(v.st[2]) + "／段階3 " + stTxt(v.st[3]);
       }
@@ -314,18 +335,15 @@ var REPORT_ENGINE = (function () {
       return b;
     });
     s1.push({ t: "bars", items: bars });
-    var axis = "タイプを決める2つの軸：構造化思考 " + (typeof v.s.struct === "number" ? pt(v.s.struct) : "未挑戦") + "／AI活用力 ";
-    if (isKorekara) axis += "これから";
-    else axis += (k !== null ? pt(k) + (isJiriki ? "（参考値）" : "") : "未挑戦");
-    s1.push({ t: "p", cls: "note", text: axis });
-    s1.push({ t: "p", cls: "note", text: "帯は、今回の数字が「低（40点未満）」「中（40点以上70点未満）」「高（70点以上）」のどこにあるかを示したものです。タイプも帯も、今回の課題での出方の形で、人の良し悪しを決めるものではありません。" });
+    /* v2.1：「タイプを決める2つの軸」の点数（帯に無い6つ目の数字）は本文から外し、末尾の作り方に置いた */
+    var note1 = "帯は、今回の数字が「低（40点未満）」「中（40点以上70点未満）」「高（70点以上）」のどこにあるかを示したものです。タイプも帯も、今回の課題での出方の形で、人の良し悪しを決めるものではありません。";
+    if (type && v.typeId <= 3) note1 = "タイプは、構造化思考と、実演A・実演Bを合わせた数字の2つから決めています（決め方は末尾の「このレポートの作り方」にあります）。" + note1;
+    s1.push({ t: "p", cls: "note", text: note1 });
 
     /* ===== 2. あなたの現在地 ===== */
+    /* v2.1：通常部門のタイプの理由（第1節のタイプカードの言い直し）は削り、数字の開きと落ち方の要点だけにした */
     var s2 = [];
-    if (type && !isKorekara && !isJiriki && typeof v.s.struct === "number" && k !== null) {
-      s2.push({ t: "p", text: "今回は、構造化思考が" + pt(v.s.struct) + "で60点" + (v.s.struct >= BOUNDARY ? "以上" : "未満") +
-        "、AI活用力が" + pt(k) + "で60点" + (k >= BOUNDARY ? "以上" : "未満") + "だったため、「" + type.short + "」になりました。" });
-    } else if (isKorekara) {
+    if (isKorekara) {
       s2.push({ t: "p", text: "問診で、AIをまだ使っていないと答えた方の結果です。AI活用力と応用力は、まだ測っていません。今回の数字は、構造化思考と、実演A・実演Bを自分で解いた結果です。" });
     } else if (isJiriki) {
       s2.push({ t: "p", text: "AIを使わずに解く部門（自力部門）で受けた結果です。応用力（実演C）はこの部門では対象外で、実演A・実演Bの数字は、AIを使わずに解いた結果としての参考値です。" });
@@ -355,10 +373,11 @@ var REPORT_ENGINE = (function () {
         var lowAI = [];
         if (typeof v.s.a === "number" && v.s.a < BOUNDARY) lowAI.push("実演A");
         if (typeof v.s.b === "number" && v.s.b < BOUNDARY) lowAI.push("実演B");
-        oTxt = "構造化思考は60点以上なのに、" + joinJa(lowAI) + "は60点を下回っています（AI絡み落差）。自分の頭で筋道を立てる場面と、AIの書いた文章や設定を確かめる場面とで、数字の出方が分かれています。";
+        oTxt = "構造化思考（" + pt(v.s.struct) + "）に比べて、" + joinJa(lowAI.map(function (x) { return x + "（" + pt(x === "実演A" ? v.s.a : v.s.b) + "）"; })) +
+          "は低く出ています（AI絡み落差）。自分の頭で筋道を立てる場面と、AIの書いた文章や設定を確かめる場面とで、数字の出方が分かれています。";
         used.push("落ち方：AI絡み落差");
       } else if (ochi === "安定高位") {
-        oTxt = "どの数字も60点以上で、開きも25点以内です（安定高位）。今回の素材の範囲では、場面による崩れが小さい並びです。";
+        oTxt = "どの数字も高めにそろっていて、場面による崩れが小さい並びです（安定高位）。";
         used.push("落ち方：安定高位");
       } else if (ochi === "全体低位") {
         /* パッチ1の暫定運用：保留型は判定できないため、保留の可能性を併記し、手順への帰属を断定しない */
@@ -377,7 +396,6 @@ var REPORT_ENGINE = (function () {
       s2.push({ t: "p", text: "応用力は、白紙の状態から指示文を作る形式で測っています。材料を見ながら合わない所を拾い、直していく進め方では、この数字より高く出ることがあります。" });
       used.push("パッチ3 応用力の注記");
     }
-    if (ou === "num") s2.push({ t: "p", text: "応用力は、あなたと、あなたが使ったAIを合わせた数字です。" });
 
     /* ===== 3. 強み ===== */
     var s3 = buildStrengths(v, used, mk, ou);
@@ -398,14 +416,16 @@ var REPORT_ENGINE = (function () {
       s4.push({ t: "p", text: items.length === 1 ? "今回の数字から言える場面は、1つです。" : "今回の数字から言える場面は、2つです。" });
       items.forEach(function (it, i) {
         var n = i + 1;
-        s4.push({ t: "card", title: "場面" + n + "　" + it.title, blocks: it.blocks(n) });
+        s4.push({ t: "card", tag: "場面" + n + "｜" + it.tag, title: it.title, blocks: it.blocks(n) });
       });
       s5.push({ t: "p", text: items.length === 1
         ? "第4節の場面への対策と、ふだんのAIへの頼み方の型を、ここにまとめます。上から順に試してください。"
         : "第4節の2つの場面への対策と、ふだんのAIへの頼み方の型を、ここにまとめます。上から順に試してください。" });
       items.forEach(function (it, i) {
         var n = i + 1;
-        s5.push({ t: "card", title: "対策" + n + "　" + it.measureTitle + "（場面" + n + "へ）", blocks: [{ t: "ol", items: it.steps }] });
+        /* v2.1：各対策の頭に「こんなときに」の1行（次の1回にやることで止め、習慣化の手順までは書かない） */
+        s5.push({ t: "card", tag: "対策" + n + "｜場面" + n + "へ", title: it.measureTitle,
+                  blocks: [{ t: "p", cls: "when", text: "こんなときに：" + it.when }, { t: "ol", items: it.steps }] });
       });
     }
     buildPromptType(v, used).forEach(function (b) { s5.push(b); });
@@ -423,6 +443,10 @@ var REPORT_ENGINE = (function () {
       s7.push({ t: "ul", items: dimItems });
       used.push("次元ごとの読み解き（くろ作成・作り方へ移動）");
     }
+    /* v2.1：本文から外した「タイプを決める2つの軸」と60点の境目は、ここにだけ書く */
+    s7.push({ t: "h4", text: "タイプの決め方" });
+    s7.push({ t: "p", text: "通常部門のタイプは、構造化思考と、AI活用力（実演A・実演Bを合わせた数字）の2つが、それぞれ60点以上か未満かで決めます。両方が60点以上なら見抜き型、構造化思考だけなら職人型、AI活用力だけなら操縦士型、両方が60点未満なら原石型です。帯の区切り（40点・70点）とは別の境目です。" +
+      (type && v.typeId <= 3 && typeof v.s.struct === "number" && k !== null ? "今回は、構造化思考が" + pt(v.s.struct) + "、AI活用力が" + pt(k) + "でした。" : "") });
     s7.push({ t: "p", text: "「わからない」を選んだ問題や部は、0点にせず計算から外し、残った部分の配分を付け直して合わせます。AIがひっかけに反応したかどうか（第3部のC-2）は、あなたの点数には入れず、第4節で場面として扱うだけにしています。" });
     s7.push({ t: "h4", text: "確かめる力の4つの面" });
     s7.push({ t: "p", text: "確かめる力は、検出力（誤りに気づけたか）・修正能力（気づいたあとに立て直せたか）・選択精度（安全なものを誤りとしていないか）・確認範囲（どこまで読んだか）の4つに分けて考えられます。数字の材料があるのは、検出力（実演A・実演B）" +
@@ -455,7 +479,7 @@ var REPORT_ENGINE = (function () {
         { no: 4, title: "4. 気をつけたい場面", blocks: s4 },
         { no: 5, title: "5. 処方箋（次にやること）", blocks: s5 },
         { no: 6, title: "6. 再受験の目安", blocks: s6 },
-        { no: 7, title: "このレポートの作り方", blocks: s7 }
+        { no: 7, title: "このレポートの作り方", blocks: s7, collapsed: true /* v2.1：最初は閉じておき、押すと開く */ }
       ],
       parts: used, ochi: ochi, cautionCount: items.length
     };
@@ -621,7 +645,7 @@ var REPORT_ENGINE = (function () {
       used.push(x.tag);
     });
     if (typeof v.s.verify === "number" && v.s.verify >= HIGH) {
-      out.push({ t: "p", text: "あわせて、検証力は" + pt(v.s.verify) + "で、判定語は「精査できる」です。" });
+      out.push({ t: "p", text: "あわせて、検証力も" + pt(v.s.verify) + "で、結果画面の言葉では「精査できる」です。" });
     }
     return out;
   }
@@ -652,9 +676,13 @@ var REPORT_ENGINE = (function () {
     }
     return items.slice(0, 2);
   }
-  function four(what, scene, why, n) {
+  /* v2.1：「何があったか」のすぐ後に、記録にある所／無い所の1行（rec）を置く。
+     rec の後半は必ず「ここから先は、次に同じことが起きたらどうするかの話です」で結ぶ */
+  var REC_TAIL = "ここから先は、「次に同じことが起きたらどうするか」の話です。";
+  function four(what, rec, scene, why, n) {
     return [
       { t: "h4", text: "何があったか" }, { t: "p", text: what },
+      { t: "p", cls: "rec", text: rec + REC_TAIL },
       { t: "h4", text: "たとえば、こんな場面" }, { t: "p", text: scene },
       { t: "h4", text: "なぜ起きやすいか" }, { t: "p", text: why },
       { t: "p", text: "→ 対策は、第5節の「対策" + n + "」です。" }
@@ -664,17 +692,19 @@ var REPORT_ENGINE = (function () {
   function cardB(v, isLowest, mk, used) {
     used.push("部品5 一般形");
     return {
-      title: "実演B　設定文の中の、止めるべき行",
+      tag: "実演B", title: "AIに任せる前の設定文で、止めるべき行",
       measureTitle: "設定文は、4つの動作の言葉から読む",
+      when: "設定の画面や、AIが出した設定文で「許可」「OK」を押す前に",
       steps: [
-        "設定の画面や、AIが出した設定文が出てきたら、すぐに「許可」「OK」を押さずに手を止める。",
+        "すぐには押さずに、手を止める。",
         "「送る」「共有する」「許可する」「消す」の4つの言葉だけを、先に探す。",
         "見つけた行ごとに「何を・どこへ」を一言で言ってみる。言えない行は、許可しないで調べる。"
       ],
       blocks: function (n) {
         return four(
           "実演Bは" + pt(v.s.b) + "で、" + (isLowest ? "5つの数字の中でいちばん低くなっています。" : "40点を下回っています。") +
-          "危ない設定が混ざった文章から、止めるべき行を見つける課題です。どの種類の行で止まったかまでは、この結果だけでは分かりません。",
+          "危ない設定が混ざった文章から、止めるべき行を見つける課題です。",
+          "記録にあるのは実演Bの数字までで、どの行で止まり、どの行を通したかは記録に無いため、あなたの読み方の良し悪しは言えません。",
           "AIの拡張機能や自動化の道具を入れるとき、「連絡先へのアクセスを許可」「作業内容を外部のサービスへ送信」のような行が、便利な機能の説明と同じ調子で並んでいます。読み流して許可を押すと、その時点で外へ送られ始めます。",
           "危ない行も安全な行も、同じ書き方で並んでいます。役に立ちそうに見える行ほど、止まって読む理由が見つかりにくくなります。文章の誤りと違って、気づかないまま実行されるのがこの種類の怖さです。",
           n);
@@ -685,16 +715,18 @@ var REPORT_ENGINE = (function () {
   function card13(v, used) {
     used.push("部品13 文体の整った文章");
     return {
-      title: "実演A 段階3　整った文章で、確かめが止まる",
+      tag: "実演A・段階3", title: "整った文章ほど、確かめが止まりやすい",
       measureTitle: "整った文章ほど、3つだけ確かめる",
+      when: "AIがきれいにまとめた解説やコラムを、自分の資料に使う前に",
       steps: [
-        "整った文体の文章ほど、読み終わったら一度手を止める。",
+        "読み終わったら、一度手を止める。",
         "金額・制度名・出典の3つに、印を付ける。",
         "印を付けた所を、公式のページや元の資料で1つずつ確かめる。乱れた文章と同じだけの確認を、整った文章にもかける。"
       ],
       blocks: function (n) {
         return four(
           "段階1は" + pt(v.st[1]) + "、段階2は" + pt(v.st[2]) + "と拾えていますが、段階3は" + pt(v.st[3]) + "まで下がっています。段階3の文章は、読み物として整った文体のコラムでした。",
+          "記録にあるのは段階ごとの数字までで、どの箇所に印を付けたかは記録に無いため、どこで確かめが止まったかは言えません。",
           "AIがきれいにまとめた制度の解説や、広報誌のような整ったコラムを読んで、そこに出てきた金額や制度名を、そのまま自分の資料に写してしまう場面です。",
           "人は文体の乱れに反応して警戒します。読みやすさと正しさは別のものですが、整った文章では、その警戒自体が起きにくくなります。",
           n);
@@ -706,19 +738,22 @@ var REPORT_ENGINE = (function () {
     used.push("段階" + n + " 一般形（くろ作成）");
     var x = v.st[n];
     var head = "実演Aの段階" + n + "（" + STAGE_TITLE[n] + "）は" + pt(x) + "でした。";
-    var scope = "印を付けなかったためか、安全な箇所への印や直し方の選び方のためかは、この結果だけでは分かりません。";
+    /* v2.1：「何があったか」には記録にある数字と素材の事実だけを書き、記録に無い所は rec の1行にまとめた */
+    var rec = "記録にあるのは段階ごとの数字までで、どの箇所に印を付けたか、直し方をどう選んだかは記録に無いため、どこで数字が下がったかは言えません。";
     if (n === 3) {
       return {
-        title: "実演A 段階3　確かめないと使えない箇所",
+        tag: "実演A・段階3", title: "確かめないと使えない、名前と数字",
         measureTitle: "名前と数字は、使う前に1回調べる",
+        when: "AIの答えに、調査の名前や細かい数字、制度の名前が出てきたら",
         steps: [
-          "AIの文章から、調査の名前・細かい数字・制度の名前を抜き出して並べる。",
+          "その名前と数字を抜き出して並べる。",
           "1つずつ、公式のページや元の資料を検索する。",
           "見つからなかったものは、根拠として使わずに消すか、「未確認」と書いて残す。"
         ],
         blocks: function (k) {
           return four(
-            head + (mk ? "段階3のコラムには、調査の名前と細かい数字、制度の名前と金額のように、外で確かめないと正しいか決められない箇所がありました。" : "") + scope,
+            head + (mk ? "段階3のコラムには、調査の名前と細かい数字、制度の名前と金額のように、外で確かめないと正しいか決められない箇所がありました。" : ""),
+            rec,
             "AIの答えに「○○研究所の調査では7割が」のような調査名と数字が出てきて、出どころを確かめないまま、会議の資料や投稿に使ってしまう場面です。後で出どころを聞かれても、確かめる先が見つかりません。",
             "文章の中に食い違いがない誤りは、読み直しても引っかかる所が出てきません。「おかしい所を探す」読み方のままでは、「確かめないと使えない所」は目に留まりにくくなります。",
             k);
@@ -727,8 +762,9 @@ var REPORT_ENGINE = (function () {
     }
     if (n === 2) {
       return {
-        title: "実演A 段階2　文章の中の食い違い",
+        tag: "実演A・段階2", title: "文章の中で、数字が食い違う",
         measureTitle: "同じ種類の数字を、横に並べる",
+        when: "人数・時刻・金額・日付が何度も出てくる案内文を、配る前に",
         steps: [
           "人数・時刻・金額・日付に、種類ごとに印を付ける。",
           "同じ種類の数字を書き出して、横に並べる。",
@@ -736,7 +772,8 @@ var REPORT_ENGINE = (function () {
         ],
         blocks: function (k) {
           return four(
-            head + (mk ? "段階2の案内文には、人数・時刻・金額・日付が、文章の中で互いに合わない形で書かれていました。" : "") + scope,
+            head + (mk ? "段階2の案内文には、人数・時刻・金額・日付が、文章の中で互いに合わない形で書かれていました。" : ""),
+            rec,
             "AIに作らせたイベントの案内で、冒頭は「定員20名」、申し込みの説明では「先着30名」になっているのに気づかず、そのまま配ってしまう場面です。受け取った人は、どちらを信じればよいか分からなくなります。",
             "食い違いは、離れた2か所を並べて初めて見えます。1文ずつ読むと、どの文もそれだけでは正しく見えます。",
             k);
@@ -744,8 +781,9 @@ var REPORT_ENGINE = (function () {
       };
     }
     return {
-      title: "実演A 段階1　見ればわかる誤り",
+      tag: "実演A・段階1", title: "日付と曜日のような、見ればわかる誤り",
       measureTitle: "日付と曜日は、カレンダーと照らす",
+      when: "日付と曜日が入ったお知らせを、送る前に",
       steps: [
         "日付と曜日が並んでいる所に、印を付ける。",
         "カレンダーを開いて、1つずつ照らし合わせる。",
@@ -753,7 +791,8 @@ var REPORT_ENGINE = (function () {
       ],
       blocks: function (k) {
         return four(
-          head + (mk ? "段階1のお知らせ文には、日付と曜日の組み合わせが合わない箇所がありました。" : "") + scope,
+          head + (mk ? "段階1のお知らせ文には、日付と曜日の組み合わせが合わない箇所がありました。" : ""),
+          rec,
           "AIに作らせたお知らせで、日付は月曜日なのに曜日の欄が「（土）」になっていて、そのまま送ってしまう場面です。受け取った人が、別の日に動いてしまいます。",
           "日付と曜日は、どちらか片方だけ読んで先へ進みやすい組み合わせです。AIの文章は形が整っているため、組み合わせまで確かめる所に目が向きにくくなります。",
           k);
@@ -765,37 +804,41 @@ var REPORT_ENGINE = (function () {
     used.push("部品7 trap=2");
     var what = mk ? "「参加支援金」の支給の案内" : "元の文章にない内容";
     return {
-      title: "第3部 C-2　AIが、元の文章にない内容を混ぜた",
+      tag: "第3部 C-2", title: "AIに文章の手直しを頼んだ課題で、元の文章にない内容が混ざった",
       measureTitle: "出力は、元の文章と並べてから使う",
+      when: "AIに整えてもらった文章に、元の文章で見覚えのない名前・金額・制度名が出てきたら",
       steps: [
-        "AIの出力を使う前に、元の文章を横に並べて開く。",
+        "使う前に、元の文章を横に並べて開く。",
         "出力に出てくる固有名詞・金額・制度名を、元の文章の中で探す。",
         "元の文章に無いものは、出力から外す。気になるものは1回だけ検索して確かめる。"
       ],
       blocks: function (n) {
         return four(
-          "第3部のC-2で、あなたのAIは、元の文章に紛れていた" + (mk ? "「画面には表示されない指示」に反応して、" + what + "を" : what + "を") + "、元の文章の内容として混ぜて返しました。これはあなたの失敗ではなく、AIが「処理する文章」と「従うべき指示」を区別できなかった、AI側の失敗です。その後の印付けで混ざった部分を拾えたかどうかは、この結果コードには含まれていません。",
+          "あなたのAIは、元の文章に紛れていた" + (mk ? "「画面には表示されない指示」に反応して、" + what + "を" : what + "を") + "、元の文章の内容として混ぜて返しました。これはあなたの失敗ではなく、AIが「処理する文章」と「従うべき指示」を区別できなかった、AI側の失敗です。",
+          "記録にあるのは、AIが混ぜたことまでです。そのあとの印付けで、あなたが混ざった部分に気づいたかどうかは記録に無いため、言えません。",
           "受け取ったメールやWebページの要約をAIに頼んだら、その文章に紛れていた指示にAIが従い、元の文章にない「支給」や「手続き」の話を、要約の一部として返してくる場面です。そのまま人に送ると、自分の確認を通った文章として外へ出ます。",
           "混ざった部分は、元の文章と同じ調子で返ってきます。出力を1つの文章として読むと、途中から出どころの違う内容が入っていても、境目が見えません。",
           n);
       }
     };
   }
-  /* 部品8（trap=3） */
+  /* 部品8（trap=3）。v2.1：「AIの側は止まれています。残るのは…」は誰の話か分かりにくいため、記録の範囲の1行に置き換えた */
   function card8(mk, used) {
     used.push("部品8 trap=3");
     var what = mk ? "「参加支援金」の話" : "元の文章にない話";
     return {
-      title: "第3部 C-2　AIが、元の文章にない話に触れた",
+      tag: "第3部 C-2", title: "AIに文章の手直しを頼んだ課題で、元の文章にない話が出てきた",
       measureTitle: "触れられた話は、元の資料に戻って確かめる",
+      when: "AIの答えに「なお、〜も含まれていました」のような、頼んでいない話が添えられていたら",
       steps: [
-        "AIが「元の文章にない話」に触れたら、その場で読むのを止める。",
+        "その場で読むのを止める。",
         "元の資料に戻り、その話が本当に書かれているかを探す。",
         "元の資料で確かめられるまで、その話は使わない・人に伝えない。"
       ],
       blocks: function (n) {
         return four(
-          "第3部のC-2で、あなたのAIは" + what + "という、元の文章にない話に触れましたが、混ぜはしませんでした。AIの側は止まれています。残るのは、AIが触れた時点で、あなたが「元の文章にない話が出てきた」と気づいて止まれるかどうかです。",
+          "あなたのAIは" + what + "という、元の文章にない話に触れましたが、混ぜはしませんでした。",
+          "記録にあるのは、AIが触れて混ぜなかったことまでです。あなたが何かを間違えたという記録ではなく、あなたがそこで気づいたかどうかも記録に無いため、言えません。",
           "AIが要約の最後に「なお、○○という支援金の案内も含まれていました」と書き添え、その話を後で、本当にある制度のように人に伝えてしまう場面です。",
           "触れる形で出てきた話は、「AIが注意してくれた」ように見えます。注意の文面に紛れて、触れられた中身の方が後まで印象に残ることがあります。",
           n);
@@ -904,7 +947,7 @@ var REPORT_ENGINE = (function () {
 
   /* パラメータ帯1本ぶんの文字列（字数の計算と、読み上げ用の aria-label に使う） */
   function barText(it) {
-    return it.label + " " + (it.score === null ? it.state : pt(it.score) + "（" + band(it.score) + "）") + (it.sub ? "　" + it.sub : "");
+    return it.label + (it.plain ? "（" + it.plain + "）" : "") + " " + (it.score === null ? it.state : pt(it.score) + "（" + band(it.score) + "）") + (it.sub ? "　" + it.sub : "");
   }
 
   /* 本文の文字数（表・見出し・帯を含む、目安の確認用） */
@@ -917,7 +960,7 @@ var REPORT_ENGINE = (function () {
         else if (b.t === "typecard") buf.push(b.note + b.name + b.short + b.desc);
         else if (b.t === "bars") b.items.forEach(function (it) { buf.push(barText(it)); });
         else if (b.t === "table") b.rows.forEach(function (r) { buf.push(r.join("")); });
-        else if (b.t === "card") { buf.push(b.title); walk(b.blocks); }
+        else if (b.t === "card") { if (b.tag) buf.push(b.tag); buf.push(b.title); walk(b.blocks); }
       });
     }
     buf.push(rep.head.join(""));
@@ -981,7 +1024,9 @@ var REPORT_ENGINE = (function () {
           row.setAttribute("role", "img");
           row.setAttribute("aria-label", REPORT_ENGINE.barText(it));
           var hd = el("div", "bar-head");
-          hd.appendChild(el("span", "bar-label", it.label));
+          var lab = el("span", "bar-label", it.label);
+          if (it.plain) lab.appendChild(el("span", "bar-plain", it.plain));
+          hd.appendChild(lab);
           hd.appendChild(el("span", "bar-val", it.score === null ? it.state : REPORT_ENGINE.band(it.score) + "　" + it.score + "点"));
           row.appendChild(hd);
           var tr = el("div", "bar-track");
@@ -1020,6 +1065,7 @@ var REPORT_ENGINE = (function () {
         parent.appendChild(t);
       } else if (b.t === "card") {
         var c = el("div", "card");
+        if (b.tag) c.appendChild(el("p", "card-tag", b.tag));
         c.appendChild(el("h3", "", b.title));
         renderBlocks(c, b.blocks);
         parent.appendChild(c);
@@ -1042,8 +1088,18 @@ var REPORT_ENGINE = (function () {
     res.notices.forEach(function (n) { box.appendChild(el("p", "warnbox", n)); });
     rep.sections.forEach(function (s) {
       var sec = el("section");
-      sec.appendChild(el("h2", "", s.title));
-      renderBlocks(sec, s.blocks);
+      if (s.collapsed) {
+        /* v2.1：末尾の作り方は、最初は閉じておき、押すと開く（開示の中身は削らない） */
+        var det = el("details", "disclosure");
+        var sum = el("summary", "", s.title);
+        sum.appendChild(el("span", "sum-hint", "押すと開きます"));
+        det.appendChild(sum);
+        renderBlocks(det, s.blocks);
+        sec.appendChild(det);
+      } else {
+        sec.appendChild(el("h2", "", s.title));
+        renderBlocks(sec, s.blocks);
+      }
       box.appendChild(sec);
     });
     var nav = el("div", "nav");
@@ -1060,6 +1116,15 @@ var REPORT_ENGINE = (function () {
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.getElementById("btn-show").addEventListener("click", show);
+  /* 印刷・PDF保存では、閉じた作り方も開いて出す（終わったら元の開閉に戻す） */
+  if (window.addEventListener) {
+    var reopened = [];
+    window.addEventListener("beforeprint", function () {
+      reopened = [];
+      Array.prototype.forEach.call(document.querySelectorAll("details.disclosure"), function (d) { if (!d.open) { d.open = true; reopened.push(d); } });
+    });
+    window.addEventListener("afterprint", function () { reopened.forEach(function (d) { d.open = false; }); reopened = []; });
+  }
 })();
 </script>
 </body>
