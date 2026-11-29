@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>地頭テスト｜Never stop thinking, human（試作版 v0.1）</title>
+<title>地頭テスト｜Never stop thinking, human</title>
 <!--
   地頭テスト 静的プロトタイプ v0.1（2026-11-26）
   - 単一HTMLファイル。外部通信は一切行わない。回答はこの端末のブラウザ内だけで処理される。
@@ -173,7 +173,7 @@
 
 <!-- ============ 画面0：トップ ============ -->
 <section class="screen active" id="scr-top">
-  <div class="trial-note">これは試作版（パイロット用）です。回答はこの端末のブラウザの中だけで処理され、外部に送信されることはありません。氏名などの個人情報は入力しません。</div>
+  <div class="trial-note">回答はこの端末のブラウザの中だけで処理され、外部に送信されることはありません。氏名などの個人情報は入力しません。判定の基準は、利用の状況を見ながら調整していきます。</div>
   <h1>AIを使っても、確かめるのはあなたです</h1>
   <p>このテストは、AIの答えや設定ファイルを「そのまま信じずに確かめる力」と、初めての課題を分解して考える力を測るものです。</p>
   <p>ここで言う「地頭」とは、生まれつきの賢さのことではありません。初めての課題をどう分解し、どう確かめるか、という力のことです。</p>
@@ -447,7 +447,7 @@
   </table>
   <p class="note" id="result-axis-note"></p>
   <p class="note" id="result-unknown-note"></p>
-  <p class="note">スコアの境目（タイプ判定の線）は、試作段階の<strong>暫定の基準</strong>です。パイロットの結果を見て調整します。</p>
+  <p class="note">スコアの境目（タイプ判定の線）は<strong>暫定の基準</strong>です。利用の状況を見ながら調整していきます。</p>
 
   <h2>検証力の判定</h2>
   <p id="result-verify-line">あなたの検証力は「<strong id="result-verify-word"></strong>」です。<span id="result-verify-desc"></span></p>
@@ -461,14 +461,14 @@
   <div class="warnbox" id="result-warnings"></div>
 
   <h2>結果コード</h2>
-  <p class="note">このコードに、氏名などの個人情報は含まれていません。再受験のときに貼ると、前回との比較ができます。試作へのご意見とあわせて、このコードをそのままお送りください。</p>
+  <p class="note">このコードに、氏名などの個人情報は含まれていません。再受験のときに貼ると、前回との比較ができます。ご意見をお寄せいただく際は、このコードをそのままお送りください。</p>
   <div class="codebox" id="result-code"></div>
   <div class="nav"><button class="btn secondary" id="btn-copy-code">結果コードをコピーする</button></div>
   <p class="note" id="copy-note"></p>
-  <div class="nav"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeekhG8fcd8pHd8vsFVb_y8s0sf9fsOVRT_1XR_UQ417fLNpA/viewform" target="_blank" rel="noopener">結果コードと感想を送る（試作へのご協力）</a></div>
+  <div class="nav"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeekhG8fcd8pHd8vsFVb_y8s0sf9fsOVRT_1XR_UQ417fLNpA/viewform" target="_blank" rel="noopener">結果コードと感想を送る（ご意見をお寄せください）</a></div>
   <p class="note">送り先はGoogleフォームです。結果コードと任意の感想だけを集めます。氏名・メールアドレスは集めません。</p>
 
-  <h2>コードとメモをまとめて送る（パイロット版）</h2>
+  <h2>コードとメモをまとめて送る</h2>
   <p class="note">コードとメモをまとめてコピーして、フォームに貼り付けてください。</p>
   <textarea id="combined-copy" rows="6" readonly></textarea>
   <div class="nav"><button class="btn" id="btn-copy-combined">コードとメモをまとめてコピーする</button></div>
@@ -511,7 +511,7 @@
   <textarea id="wentback-note" rows="3" placeholder="例：第2部の途中で、前の問題を確かめたくなった"></textarea>
 
   <div id="result-memos-block">
-    <h2>設問ごとの一言メモ（パイロット版）</h2>
+    <h2>設問ごとの一言メモ</h2>
     <div id="result-memos"></div>
     <p class="note">このメモは自動では送信されません。お手数ですが、フォームの感想欄に貼り付けてください。</p>
   </div>
@@ -519,7 +519,7 @@
   <p class="note">このテストは、IQや知能を測る検査ではありません。結果は自己理解のための目安としてご覧ください。結果コードのチェックサムは入力ミスの検出用で、証明書としての効力はありません。</p>
 </section>
 
-<footer class="site">地頭テスト（試作版）　Never stop thinking, human　／　<a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
+<footer class="site">地頭テスト　Never stop thinking, human　／　<a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
 </div>
 
 <script>
@@ -841,7 +841,7 @@ const memoTextareas = {};   /* 画面ID→メモ欄のtextarea */
     const det = document.createElement("details");
     det.className = "pilot-memo";
     const sum = document.createElement("summary");
-    sum.textContent = "質問や答えに疑問があれば、ここに一言（任意・パイロット版のみ）";
+    sum.textContent = "質問や答えに疑問があれば、ここに一言（任意）";
     const ta = document.createElement("textarea");
     ta.rows = 2;
     ta.placeholder = "例：この質問の聞き方が分かりにくかった";
@@ -1793,10 +1793,10 @@ function renderResult() {
   document.getElementById("score-verify").textContent = fmtScore(verify);
   document.getElementById("score-ouyo").textContent = fmtScore(ouyo);
 
-  let axisNote = "地頭（構造化思考）とAI活用力の境目は、試作の仮置きで60点です。";
+  let axisNote = "地頭（構造化思考）とAI活用力の境目は、暫定の基準で60点です。";
   if (state.q2 === "yes") axisNote += " AI活用力のスコアは、あなたと、あなたが使ったAIを合わせたスコアです。";
   if (type === TYPES.korekara) axisNote += " AI未使用のため、AI活用力は数値ではなく「これから」と表示しています。";
-  if (cApplicable()) axisNote += " 応用力は、タイプ判定には使っていません（試作期の扱いです）。";
+  if (cApplicable()) axisNote += " 応用力は、タイプ判定には使っていません。";
   else axisNote += " 応用力（実演C）は、AIを使っていない方・使わない方には対象外です。";
   document.getElementById("result-axis-note").textContent = axisNote;
 
