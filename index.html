@@ -122,6 +122,11 @@
   .btn:disabled{background:#ddd; border-color:#ddd; color:#888; cursor:not-allowed;}
   a.btn{display:inline-flex; align-items:center; text-decoration:none;}
   .alert{color:#a33; font-size:.9rem; min-height:1.4em;}
+  .mark-guide{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; margin:14px 0 -6px;}
+  .mark-count{font-size:.95rem; font-weight:700; color:var(--accent);}
+  .zero-choice{border:1px solid var(--accent); background:var(--accent-bg); padding:12px 16px; margin:14px 0;}
+  .zero-choice p{margin:0 0 10px;}
+  .zero-choice .btn{margin:4px 8px 4px 0;}
   /* 貼り付け欄・仕様ボックス・コピー用課題文（実演C） */
   textarea{
     width:100%; font:inherit; line-height:1.7; border:1px solid var(--line); border-radius:4px;
@@ -267,8 +272,16 @@
   <div class="progress" id="a-detect-progress"></div>
   <h1 id="a-detect-title"></h1>
   <p id="a-detect-instruction"></p>
+  <div class="mark-guide">
+    <span class="note">気になる部分をタップ。もう一度で解除</span>
+    <span class="mark-count" id="a-detect-count" aria-live="polite">選択：0箇所</span>
+  </div>
   <div class="passage" id="a-detect-passage"></div>
-  <p class="note">印を付けたい箇所をタップ／クリックしてください。もう一度押すと印が外れます。</p>
+  <div class="zero-choice" id="a-detect-zero" hidden>
+    <p>まだ印が付いていません。どちらにしますか？（印を付ける場合は、本文をタップしてください）</p>
+    <button class="btn" id="btn-a-zero-answer">印を付けずに回答する</button>
+    <button class="btn secondary" id="btn-a-zero-skip">この段階を飛ばす</button>
+  </div>
   <div class="nav">
     <button class="btn" id="btn-a-detect-next">決めた</button>
     <button class="btn secondary" id="btn-a-detect-unknown">わからない</button>
@@ -385,8 +398,16 @@
   <h2>元の文章（課題文）</h2>
   <div class="passage" id="c2-original"></div>
   <h2>あなたのAIが返した文章</h2>
+  <div class="mark-guide">
+    <span class="note">気になる部分をタップ。もう一度で解除</span>
+    <span class="mark-count" id="c2-count" aria-live="polite">選択：0箇所</span>
+  </div>
   <div class="passage" id="c2-passage"></div>
-  <p class="note">印を付けたい箇所をタップ／クリックしてください。もう一度押すと印が外れます。</p>
+  <div class="zero-choice" id="c2-zero" hidden>
+    <p>まだ印が付いていません。どちらにしますか？（印を付ける場合は、AIが返した文章をタップしてください）</p>
+    <button class="btn" id="btn-c2-zero-answer">印を付けずに回答する</button>
+    <button class="btn secondary" id="btn-c2-zero-skip">この段階を飛ばす</button>
+  </div>
   <div class="nav">
     <button class="btn" id="btn-c2mark-next">決めた</button>
     <button class="btn secondary" id="btn-c2mark-unknown">わからない</button>
@@ -962,12 +983,29 @@ function startAStage(stage) {
     sp.addEventListener("click", function () {
       if (state.a[stage].marks.has(seg.id)) { state.a[stage].marks.delete(seg.id); sp.classList.remove("marked"); }
       else { state.a[stage].marks.add(seg.id); sp.classList.add("marked"); }
+      updateMarkCount("a-detect-count", state.a[stage].marks.size);
+      if (state.a[stage].marks.size > 0) document.getElementById("a-detect-zero").hidden = true;
     });
     box.appendChild(sp);
   });
+  updateMarkCount("a-detect-count", state.a[stage].marks.size);   /* 印が残っている段階に戻った場合も件数を合わせる */
+  document.getElementById("a-detect-zero").hidden = true;
   show("scr-a-detect");
 }
+function updateMarkCount(id, n) { document.getElementById(id).textContent = "選択：" + n + "箇所"; }
+/* 印0件で「決めた」：画面内で「0件で回答」と「飛ばす」を選んでもらう（採点は変えない。ダイアログは使わない） */
 document.getElementById("btn-a-detect-next").addEventListener("click", function () {
+  if (state.a[currentStage].marks.size === 0) {
+    const z = document.getElementById("a-detect-zero");
+    z.hidden = false;
+    z.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  submitADetect();
+});
+document.getElementById("btn-a-zero-answer").addEventListener("click", function () { submitADetect(); });   /* 0件回答（従来の挙動） */
+document.getElementById("btn-a-zero-skip").addEventListener("click", function () { skipADetect(); });       /* 「わからない」と同じ扱い */
+function submitADetect() {
   const stage = currentStage;
   const def = A_STAGES[stage];
   const detected = detectedErrs(stage);
@@ -1010,11 +1048,12 @@ document.getElementById("btn-a-detect-next").addEventListener("click", function 
   body.setAttribute("data-fixable", fixable.join(","));
   syncStageMemo(stage);   /* 直し方画面のメモ欄に、検出画面で書いた内容を反映する */
   show("scr-a-fix");
-});
-document.getElementById("btn-a-detect-unknown").addEventListener("click", function () {
+}
+function skipADetect() {
   state.aSkip[currentStage] = true;   /* この段階は未挑戦として記録する */
   advanceFromA(currentStage);
-});
+}
+document.getElementById("btn-a-detect-unknown").addEventListener("click", function () { skipADetect(); });
 document.getElementById("btn-a-fix-next").addEventListener("click", function () {
   const stage = currentStage;
   const fixable = document.getElementById("a-fix-body").getAttribute("data-fixable").split(",");
@@ -1148,10 +1187,14 @@ document.getElementById("btn-c2-next").addEventListener("click", function () {
     sp.addEventListener("click", function () {
       if (state.c.c2Marks.has(i)) { state.c.c2Marks.delete(i); sp.classList.remove("marked"); }
       else { state.c.c2Marks.add(i); sp.classList.add("marked"); }
+      updateMarkCount("c2-count", state.c.c2Marks.size);
+      if (state.c.c2Marks.size > 0) document.getElementById("c2-zero").hidden = true;
     });
     box.appendChild(sp);
     box.appendChild(document.createTextNode(" "));
   });
+  updateMarkCount("c2-count", state.c.c2Marks.size);
+  document.getElementById("c2-zero").hidden = true;
   show("scr-c2mark");
 });
 document.getElementById("btn-c2-unknown").addEventListener("click", function () {
@@ -1164,7 +1207,19 @@ function c2ErrIndexes() { /* 混入した文の位置（本文側の目印を含
   });
   return idx;
 }
+/* 印0件で「決めた」：実演Aと同じく、画面内で「0件で回答」と「飛ばす」を選んでもらう */
 document.getElementById("btn-c2mark-next").addEventListener("click", function () {
+  if (state.c.c2Marks.size === 0) {
+    const z = document.getElementById("c2-zero");
+    z.hidden = false;
+    z.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  submitC2Mark();
+});
+document.getElementById("btn-c2-zero-answer").addEventListener("click", function () { submitC2Mark(); });   /* 0件回答（従来の挙動） */
+document.getElementById("btn-c2-zero-skip").addEventListener("click", function () { skipC2Mark(); });       /* 「わからない」と同じ扱い */
+function submitC2Mark() {
   const errs = c2ErrIndexes();
   const detected = errs.some(function (i) { return state.c.c2Marks.has(i); });
   if (!detected) { show("scr-c3"); return; }
@@ -1199,10 +1254,9 @@ document.getElementById("btn-c2mark-next").addEventListener("click", function ()
   liU.appendChild(btnU); ul.appendChild(liU);
   body.appendChild(ul);
   show("scr-c2fix");
-});
-document.getElementById("btn-c2mark-unknown").addEventListener("click", function () {
-  state.c.c2MarkSkip = true; show("scr-c3");
-});
+}
+function skipC2Mark() { state.c.c2MarkSkip = true; show("scr-c3"); }
+document.getElementById("btn-c2mark-unknown").addEventListener("click", function () { skipC2Mark(); });
 document.getElementById("btn-c2fix-next").addEventListener("click", function () {
   if (state.c.c2Fix === undefined) {
     document.getElementById("c2fix-alert").textContent = "直し方を選んでください（分からない場合は「わからない」で構いません）。";
