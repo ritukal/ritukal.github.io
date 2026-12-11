@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>地頭テスト やさしい日本語 v2.3（ためしの版）</title>
+<style>
+/* rina-signature-design: 和紙地・墨・差し色1色（藍 #2E4A62）・余白40%以上の非対称・明朝×ゴシック・ヘアライン。
+   古い端末でも崩れないよう、CSS変数・flex・gridは使わない。 */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP","Noto Sans CJK JP","IPAPGothic",sans-serif;font-size:18px;line-height:1.95;letter-spacing:.02em}
+body.fs-l{font-size:21px}
+body.fs-xl{font-size:25px}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","Noto Serif JP","Noto Serif CJK JP","IPAPMincho","IPAMincho",serif;font-weight:normal}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:760px){.wrap{padding:28px 22px 72px 22px}}
+.top{font-size:.78em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3.2em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right;font:inherit;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);color:inherit;padding:.2em 0;cursor:pointer;min-height:44px}
+.panel{border-bottom:1px solid rgba(38,35,31,.7);margin:-2.2em 0 3em 0;padding:.4em 0 1.2em 0}
+.panel h2{font-size:1em;margin:1em 0 .2em 0}
+.grp{margin:0 0 .4em 0}
+.grp .lbl{display:block;font-size:.82em;color:#4A4640;margin:.8em 0 .2em 0}
+.seg{font:inherit;font-size:.92em;background:transparent;color:inherit;border:1px solid rgba(38,35,31,.7);padding:.35em .9em;margin:0 .35em .4em 0;cursor:pointer;min-height:44px;border-radius:0}
+.seg[aria-pressed="true"]{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.hero{font-size:4.6em;line-height:1.02;letter-spacing:.04em;margin:0 0 .25em 0}
+.hero span{display:block}
+.hero rt{font-size:.26em;letter-spacing:.1em}
+.sub{font-size:1.05em;margin:0 0 2.6em 0;color:#4A4640}
+.lead{margin:0 0 .5em 0}
+ul.plain{list-style:none;margin:0 0 2.2em 0;padding:0}
+ul.plain li{padding:.35em 0;border-top:1px solid rgba(38,35,31,.25)}
+ul.plain li:first-child{border-top:0}
+.small{font-size:.84em;color:#4A4640}
+.notes{border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 2.6em 0}
+.notes p{margin:.2em 0}
+h1,h2,h3{font-weight:normal}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.55em 1.3em;margin:0 .6em .7em 0;cursor:pointer;min-height:48px;text-align:left}
+.btn.primary{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640}
+.btn[disabled]{opacity:.4;cursor:default}
+:focus{outline:3px solid #2E4A62;outline-offset:3px}
+.qhead{overflow:hidden;margin:0 0 1.6em 0}
+.qno{float:left;font-size:4.4em;line-height:1;margin:0 .22em 0 0}
+.qmeta{padding-top:.5em;font-size:.82em;color:#4A4640}
+.qmeta .ttl{display:block;font-size:1.22em;color:#26231F}
+.prog{height:2px;background:rgba(38,35,31,.18);margin:0 0 2.2em 0}
+.prog i{display:block;height:2px;background:#2E4A62}
+.scene p{margin:0 0 .6em 0}
+.notice{border-left:2px solid rgba(38,35,31,.7);padding:.2em 0 .2em 1em;margin:.8em 0 1.2em 0}
+.notice .nl{display:block;font-size:.78em;color:#4A4640}
+.notice p{margin:.1em 0}
+.question{font-size:1.18em;font-weight:bold;margin:1.6em 0 .9em 0;line-height:1.75}
+.choices{border-bottom:1px solid rgba(38,35,31,.7);margin:0 0 1.6em 0}
+.choice{display:block;width:100%;font:inherit;text-align:left;background:transparent;color:inherit;border:0;border-top:1px solid rgba(38,35,31,.7);border-left:6px solid transparent;padding:.85em .6em .85em .9em;cursor:pointer;min-height:58px;border-radius:0}
+.choice .box{display:inline-block;width:.72em;height:.72em;border:1.5px solid #26231F;margin:0 .7em 0 0;vertical-align:-.04em}
+.choice[aria-pressed="true"]{border-left-color:#2E4A62;font-weight:bold}
+.choice[aria-pressed="true"] .box{background:#2E4A62;border-color:#2E4A62}
+.choice.dunno{margin-top:.9em;border-top:1px dashed rgba(38,35,31,.55);color:#4A4640}
+.choice .lines{display:inline-block;vertical-align:top}
+.warn{margin:-.6em 0 1.2em 0;font-size:.9em}
+.hint{margin:2.4em 0 0 0;padding:.8em 0 0 0;border-top:1px solid rgba(38,35,31,.7);font-size:.88em;color:#3A3631}
+.hint .hl{display:block;font-size:.84em;color:#2E4A62;margin:0 0 .2em 0}
+.big2{font-size:3.2em;line-height:1.15;margin:0 0 .6em 0}
+ol.guide{margin:0 0 2em 0;padding:0 0 0 1.4em}
+ol.guide li{padding:.3em 0}
+.areas{margin:0 0 2.4em 0;border-bottom:1px solid rgba(38,35,31,.7)}
+.area{border-top:1px solid rgba(38,35,31,.7);padding:.7em 0}
+.area h3{font-size:1.06em;margin:0 0 .2em 0;font-weight:bold}
+.area p{margin:0;font-size:.92em}
+.review{margin:0 0 2.4em 0}
+.rv{border-top:1px solid rgba(38,35,31,.25);padding:.8em 0}
+.rv h3{font-size:1em;margin:0 0 .2em 0;font-weight:bold}
+.rv p{margin:.1em 0;font-size:.92em}
+.rv .k{color:#3A3631}
+textarea{width:100%;box-sizing:border-box;font:inherit;background:transparent;color:inherit;border:1px solid rgba(38,35,31,.7);border-radius:0;padding:.6em;min-height:6em}
+.printmemo{display:none;white-space:pre-wrap;border:1px solid #26231F;padding:.6em;min-height:4em}
+.foot{margin-top:5em;font-size:.74em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+rt{font-size:.5em;color:#4A4640;letter-spacing:0}
+body.nofuri rt{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:760px){
+ .hero{font-size:4em}
+ body.fs-xl .hero{font-size:3.2em}
+ .qno{font-size:3.6em}
+ .big2{font-size:2.1em}
+}
+/* はい色テーマ（低刺激） */
+body.th-gray{background:#E4E2DE;color:#2A2A2A}
+body.th-gray .seg[aria-pressed="true"],body.th-gray .btn.primary{background:#3F5566;border-color:#3F5566;color:#F1F0EE}
+body.th-gray .choice[aria-pressed="true"]{border-left-color:#3F5566}
+body.th-gray .choice[aria-pressed="true"] .box,body.th-gray .prog i{background:#3F5566;border-color:#3F5566}
+body.th-gray .hint .hl{color:#3F5566}
+body.th-gray :focus{outline-color:#3F5566}
+/* 白と黒テーマ（高コントラスト） */
+body.th-bw{background:#FFFFFF;color:#000000}
+body.th-bw .top,body.th-bw .small,body.th-bw .sub,body.th-bw .qmeta,body.th-bw .notice .nl,body.th-bw .hint,body.th-bw .foot,body.th-bw .grp .lbl,body.th-bw .choice.dunno,body.th-bw .rv .k,body.th-bw rt{color:#000000}
+body.th-bw .top,body.th-bw .panel,body.th-bw .choices,body.th-bw .notice,body.th-bw .notes,body.th-bw .hint,body.th-bw .area,body.th-bw .areas,body.th-bw .foot,body.th-bw .seg,body.th-bw .btn,body.th-bw textarea,body.th-bw .top .set{border-color:#000000}
+body.th-bw .seg[aria-pressed="true"],body.th-bw .btn.primary{background:#000000;border-color:#000000;color:#FFFFFF}
+body.th-bw .choice{border-top-color:#000000}
+body.th-bw .choice.dunno{border-top-color:#555555}
+body.th-bw .choice .box{border-color:#000000}
+body.th-bw .choice[aria-pressed="true"]{border-left-color:#000000}
+body.th-bw .choice[aria-pressed="true"] .box,body.th-bw .prog i{background:#000000}
+body.th-bw .prog{background:#BBBBBB}
+body.th-bw .hint .hl{color:#000000;font-weight:bold}
+body.th-bw :focus{outline:4px solid #000000}
+/* v2.3: 読み上げのために見出しへ当てるフォーカスの枠は出さない（大きな数字に重なるため）。ボタンや選択肢の枠はそのまま。 */
+#h-start:focus,#h-guide:focus,#qtitle:focus,#h-rest:focus,#h-result:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ body,body.fs-l,body.fs-xl{background:#FFFFFF;color:#000000;font-size:12pt!important}
+ body.fs-xl .hero{font-size:2.4em}
+ .wrap{padding:0}
+ .noprint,.top .set,.panel{display:none!important}
+ textarea{display:none}
+ .printmemo{display:block}
+ .area,.rv{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name" data-t="地頭{じあたま}テスト　やさしい 日本語{にほんご}・となりの 人{ひと}と いっしょに"></span><button type="button" class="set noprint" id="setBtn" aria-expanded="false" aria-controls="panel" data-t="見{み}やすく する"></button></div>
+
+<section class="panel noprint" id="panel" hidden aria-labelledby="panelTitle">
+ <h2 id="panelTitle" data-t="見{み}やすく する"></h2>
+ <div class="grp" role="group" aria-labelledby="g1"><span class="lbl" id="g1" data-t="ふりがな"></span><button type="button" class="seg" data-k="fur" data-v="1" data-t="つける"></button><button type="button" class="seg" data-k="fur" data-v="0" data-t="つけない"></button></div>
+ <div class="grp" role="group" aria-labelledby="g2"><span class="lbl" id="g2" data-t="ことばの あいだ"></span><button type="button" class="seg" data-k="sp" data-v="1" data-t="あける"></button><button type="button" class="seg" data-k="sp" data-v="0" data-t="つめる"></button></div>
+ <div class="grp" role="group" aria-labelledby="g3"><span class="lbl" id="g3" data-t="文字{もじ}の 大{おお}きさ"></span><button type="button" class="seg" data-k="fs" data-v="m" data-t="ふつう"></button><button type="button" class="seg" data-k="fs" data-v="l" data-t="大{おお}きい"></button><button type="button" class="seg" data-k="fs" data-v="xl" data-t="とても 大{おお}きい"></button></div>
+ <div class="grp" role="group" aria-labelledby="g4"><span class="lbl" id="g4" data-t="色{いろ}"></span><button type="button" class="seg" data-k="th" data-v="washi" data-t="和紙{わし}"></button><button type="button" class="seg" data-k="th" data-v="gray" data-t="はい色{いろ}"></button><button type="button" class="seg" data-k="th" data-v="bw" data-t="白{しろ}と 黒{くろ}"></button></div>
+ <div class="grp" role="group" aria-labelledby="g5"><span class="lbl" id="g5" data-t="となりの 方{かた}への メモ"></span><button type="button" class="seg" data-k="mode" data-v="c" data-t="出{だ}す"></button><button type="button" class="seg" data-k="mode" data-v="s" data-t="出{だ}さない"></button></div>
+ <p><button type="button" class="btn quiet" id="closeSet" data-t="とじる"></button></p>
+</section>
+
+<main id="main">
+<section id="s-start" aria-labelledby="h-start">
+ <h1 class="hero mincho" id="h-start" tabindex="-1"><span data-t="地頭{じあたま}"></span><span data-t="テスト"></span></h1>
+ <p class="sub" data-t="やさしい 日本語{にほんご}・となりの 人{ひと}と いっしょに"></p>
+ <ul class="plain" id="introList"></ul>
+ <div class="notes small" id="introNotes"></div>
+ <p><button type="button" class="btn primary" id="goSolo" data-t="ひとりで はじめる"></button><button type="button" class="btn" id="goComp" data-t="となりの 人{ひと}と はじめる"></button></p>
+</section>
+
+<section id="s-guide" hidden aria-labelledby="h-guide">
+ <h1 class="big2 mincho" id="h-guide" tabindex="-1" data-t="となりの 方{かた}へ"></h1>
+ <p class="small" data-t="この 画面{がめん}は、本人{ほんにん}も いっしょに 読{よ}んで ください。"></p>
+ <ol class="guide" id="guideList"></ol>
+ <p><button type="button" class="btn primary" id="guideGo" data-t="1問{もん}目{め}へ すすむ"></button></p>
+</section>
+
+<section id="s-q" hidden aria-labelledby="qtitle">
+ <div class="qhead"><span class="qno mincho" id="qno" aria-hidden="true">1</span><div class="qmeta"><span aria-hidden="true" id="qof"></span><h2 class="ttl" id="qtitle" tabindex="-1"><span class="sr" id="qprog"></span><span id="qtt"></span></h2></div></div>
+ <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+ <div class="scene" id="scene"></div>
+ <p class="question" id="qtext"></p>
+ <div class="choices" id="choices" role="group" aria-labelledby="qtext"></div>
+ <p class="warn" id="warn" role="status" aria-live="polite"></p>
+ <p class="noprint"><button type="button" class="btn primary" id="nextBtn"></button><button type="button" class="btn" id="backBtn" data-t="もどる"></button><button type="button" class="btn quiet" id="restBtn" data-t="休{やす}む"></button></p>
+ <div class="hint" id="hint" hidden><span class="hl" data-t="となりの 方{かた}へ"></span><span id="hinttext"></span></div>
+</section>
+
+<section id="s-rest" hidden aria-labelledby="h-rest">
+ <h1 class="big2 mincho" id="h-rest" tabindex="-1" data-t="休{やす}んで います"></h1>
+ <p data-t="つづきは、いつでも できます。"></p>
+ <p data-t="ここまでの 答{こた}えは、のこって います。"></p>
+ <p class="small" data-t="画面{がめん}を とじると、答{こた}えは 消{き}えます。"></p>
+ <p><button type="button" class="btn primary" id="resumeBtn" data-t="つづける"></button></p>
+</section>
+
+<section id="s-result" hidden aria-labelledby="h-result">
+ <h1 class="big2 mincho" id="h-result" tabindex="-1" data-t="おつかれさまでした"></h1>
+ <p id="rLead"></p>
+ <p id="rStrong"></p>
+ <p class="small" data-t="この けっかは、きょうの 答{こた}えの きろく です。人{ひと}と くらべる ものでは ありません。"></p>
+ <div class="areas" id="areas"></div>
+ <h2 class="mincho" style="font-size:1.5em;margin:0 0 .4em 0" data-t="ふりかえり"></h2>
+ <p class="small" data-t="1問{もん}ずつ、たしかめ方{かた}を 読{よ}めます。"></p>
+ <div class="review" id="review"></div>
+ <div class="hint" id="rHint" hidden><span class="hl" data-t="となりの 方{かた}へ"></span><span id="rHintText"></span></div>
+ <h2 class="mincho" style="font-size:1.5em;margin:2em 0 .4em 0" data-t="話{はな}した ことの メモ"></h2>
+ <p class="small noprint" data-t="ここに 書{か}いた ことは、どこにも 送{おく}りません。保存{ほぞん}も しません。いんさつ すると、紙{かみ}に のこせます。"></p>
+ <label class="sr" for="memo">メモ</label><textarea id="memo" rows="4"></textarea>
+ <div class="printmemo" id="printmemo"></div>
+ <p class="noprint" style="margin-top:1.4em"><button type="button" class="btn primary" id="printBtn" data-t="いんさつ する"></button><button type="button" class="btn" id="againBtn" data-t="はじめから"></button></p>
+</section>
+</main>
+
+<p class="foot" id="foot"></p>
+<noscript><p>この ページは JavaScript を つかいます。</p></noscript>
+</div>
+
+<script type="application/json" id="data">
+{
+"intro": [
+ "この テストでは、文{ぶん}を 読{よ}んで たしかめる 力{ちから}を ためします。",
+ "問題{もんだい}は 10こ です。1つの 画面{がめん}に 1問{もん} です。",
+ "時間{じかん}は はかりません。ゆっくりで だいじょうぶです。",
+ "いつでも 休{やす}めます。前{まえ}の 問題{もんだい}に もどる ことも できます。",
+ "「わからない」を えらんでも だいじょうぶです。"
+],
+"notes": [
+ "この テストは、頭{あたま}の よさを はかる ものでは ありません。",
+ "病院{びょういん}の 検査{けんさ}でも ありません。",
+ "からだや こころの ことは 聞{き}きません。",
+ "名前{なまえ}や 住所{じゅうしょ}は 書{か}きません。",
+ "答{こた}えは、この 画面{がめん}の 中{なか}だけで 使{つか}います。どこにも 送{おく}りません。",
+ "画面{がめん}を とじると、答{こた}えは 消{き}えます。"
+],
+"guide": [
+ "文{ぶん}を 読{よ}み上{あ}げる ことや、画面{がめん}を 動{うご}かす ことは、手伝{てつだ}って ください。",
+ "えらぶのは 本人{ほんにん}です。答{こた}えを 言{い}ったり、顔{かお}や 声{こえ}で 知{し}らせたり しないで ください。",
+ "「休{やす}みたい」と 言{い}われたら、すぐに 休{やす}みましょう。",
+ "答{こた}えた あとで「どうして それに したの？」と 聞{き}くと、話{はなし}が ひろがります。",
+ "正{ただ}しいか どうかは、その場{ば}で 言{い}わなくて だいじょうぶです。"
+],
+"dunno": "わからない",
+"areas": [
+ {"id":"read","name":"読{よ}んで えらぶ"},
+ {"id":"split","name":"分{わ}けて 考{かんが}える"},
+ {"id":"compare","name":"くらべて たしかめる"},
+ {"id":"ai","name":"AIの 答{こた}えを たしかめる"},
+ {"id":"guard","name":"自分{じぶん}を まもる"}
+],
+"qs": [
+ {"area":"read","t":"お知{し}らせを 読{よ}む",
+  "s":["プールの お知{し}らせです。"],
+  "n":[{"l":"お知{し}らせ","x":["プールに 入{はい}る 人{ひと}は、水着{みずぎ}と タオルを 持{も}って きて ください。","見{み}るだけの 人{ひと}は、何{なに}も いりません。"]}],
+  "q":"あなたは、見{み}るだけ です。何{なに}を 持{も}って いきますか。",
+  "c":["水着{みずぎ}と タオル","何{なに}も 持{も}って いかない","タオルだけ"],"a":1,
+  "k":"「見{み}るだけの 人{ひと}は、何{なに}も いりません」と 書{か}いて あります。自分{じぶん}に あてはまる 文{ぶん}を さがすと、えらべます。",
+  "h":"お知{し}らせを、声{こえ}に 出{だ}して 読{よ}んでも かまいません。どの 文{ぶん}が 大事{だいじ}かは、言{い}わないで ください。"},
+ {"area":"read","t":"雨{あめ}の 日{ひ}の 時間{じかん}",
+  "s":["きょう、集{あつ}まりが あります。"],
+  "n":[{"l":"お知{し}らせ","x":["集{あつ}まりは、午後{ごご} 2時{じ}から です。","雨{あめ}の 日{ひ}は、午後{ごご} 3時{じ}から です。","どちらの 日{ひ}も、午後{ごご} 4時{じ}に おわります。"]}],
+  "q":"きょうは、雨{あめ}が ふって います。何時{なんじ}に 行{い}きますか。",
+  "c":["午後{ごご} 2時{じ}","午後{ごご} 4時{じ}","午後{ごご} 3時{じ}"],"a":2,
+  "k":"雨{あめ}の 日{ひ}は、午後{ごご} 3時{じ}から です。いつもの 時間{じかん}と、雨{あめ}の 日{ひ}の 時間{じかん}を 分{わ}けて 読{よ}みます。",
+  "h":"何回{なんかい} 読{よ}み返{かえ}しても、そのまま 待{ま}って ください。時間{じかん}は、本人{ほんにん}が 見{み}つけます。"},
+ {"area":"split","t":"じゅんばん",
+  "s":["カップラーメンを 作{つく}ります。"],
+  "q":"正{ただ}しい じゅんばんは、どれですか。",
+  "c":["はじめに、お湯{ゆ}を 入{い}れる\nつぎに、ふたを あける\nさいごに、3分{ぷん} 待{ま}つ","はじめに、ふたを あける\nつぎに、お湯{ゆ}を 入{い}れる\nさいごに、3分{ぷん} 待{ま}つ","はじめに、3分{ぷん} 待{ま}つ\nつぎに、ふたを あける\nさいごに、お湯{ゆ}を 入{い}れる"],"a":1,
+  "k":"ふたを あけて、お湯{ゆ}を 入{い}れて、3分{ぷん} 待{ま}ちます。ふたが しまって いると、お湯{ゆ}は 入{はい}りません。",
+  "h":"手{て}を 動{うご}かす まねを しながら 考{かんが}えても よいです。どれに するかは、本人{ほんにん}が きめます。"},
+ {"area":"split","t":"たりない こと",
+  "s":["友{とも}だちと 会{あ}う やくそくを しました。メモを 書{か}きました。"],
+  "n":[{"l":"メモ","x":["会{あ}う 日{ひ}：12月{がつ} 18日{にち}","会{あ}う 場所{ばしょ}：駅{えき}の 北口{きたぐち}"]}],
+  "q":"まだ きめて いない ことは、何{なん}ですか。",
+  "c":["会{あ}う 日{ひ}","会{あ}う 場所{ばしょ}","会{あ}う 時間{じかん}"],"a":2,
+  "k":"人{ひと}と 会{あ}うには、日{ひ}と 時間{じかん}と 場所{ばしょ}が いります。メモには、会{あ}う 時間{じかん}が ありません。",
+  "h":"メモを、指{ゆび}で 1行{ぎょう}ずつ なぞると 読{よ}みやすく なります。何{なに}が たりないかは、言{い}わないで ください。"},
+ {"area":"compare","t":"書{か}き写{うつ}しを くらべる",
+  "s":["お知{し}らせを、ノートに 書{か}き写{うつ}しました。"],
+  "n":[{"l":"もとの お知{し}らせ","x":["12月{がつ} 15日{にち}　午後{ごご} 2時{じ}　公民館{こうみんかん}"]},{"l":"ノートに 書{か}いた こと","x":["12月{がつ} 15日{にち}　午後{ごご} 3時{じ}　公民館{こうみんかん}"]}],
+  "q":"ちがう ところは、どこですか。",
+  "c":["日{ひ}にち","時間{じかん}","場所{ばしょ}"],"a":1,
+  "k":"時間{じかん}が、午後{ごご} 2時{じ}と 3時{じ}で ちがいます。2つを 上{うえ}と 下{した}に ならべて、1つずつ くらべます。",
+  "h":"上{うえ}と 下{した}を 指{ゆび}で なぞって くらべる やり方{かた}を、見{み}せても よいです。ちがう 場所{ばしょ}は、言{い}わないで ください。"},
+ {"area":"ai","t":"AIの 答{こた}え",
+  "s":["AIは、スマホや パソコンで、質問{しつもん}に 答{こた}える 道具{どうぐ}です。","AIに「あしたの 天気{てんき}は？」と 聞{き}きました。","AIは「晴{は}れです」と 答{こた}えました。"],
+  "q":"この あと、どう すると よいですか。",
+  "c":["AIが 言{い}ったので、そのまま 信{しん}じる","AIに もう一度{いちど}、同{おな}じ ことを 聞{き}く","天気{てんき}予報{よほう}も 見{み}て、たしかめる"],"a":2,
+  "k":"AIは、まちがえる ことが あります。天気{てんき}予報{よほう}のような、もとの 知{し}らせで たしかめます。",
+  "h":"AIを 使{つか}った ことが なくても、答{こた}えられる 問題{もんだい}です。そう 伝{つた}えて ください。"},
+ {"area":"ai","t":"AIが 足{た}した 文{ぶん}",
+  "s":["AIに、文{ぶん}を 読{よ}みやすく して もらいました。"],
+  "n":[{"l":"もとの 文{ぶん}","x":["あしたは 9時{じ}に 集{あつ}まります。"]},{"l":"AIが 書{か}いた 文{ぶん}","x":["あしたは 9時{じ}に 集{あつ}まります。","お弁当{べんとう}を 持{も}って きて ください。"]}],
+  "q":"おかしい ところは、どこですか。",
+  "c":["お弁当{べんとう}の 文{ぶん}が ふえて いる","9時{じ}が ちがう","おかしい ところは ない"],"a":0,
+  "k":"AIは、もとの 文{ぶん}に ない ことを 足{た}す ことが あります。もとの 文{ぶん}と くらべて、たしかめます。",
+  "h":"2つの 文{ぶん}を、ゆっくり 読{よ}み上{あ}げても よいです。"},
+ {"area":"guard","t":"パスワード",
+  "s":["パスワードは、自分{じぶん}だけが 知{し}って いる、ひみつの ことば です。","知{し}らない 人{ひと}から、メッセージが 来{き}ました。"],
+  "n":[{"l":"メッセージ","x":["あなたの パスワードを 教{おし}えて ください。"]}],
+  "q":"どう しますか。",
+  "c":["すぐに 教{おし}える","教{おし}えない。信{しん}じられる 人{ひと}に 相談{そうだん}する","半分{はんぶん}だけ 教{おし}える"],"a":1,
+  "k":"パスワードは、だれにも 教{おし}えません。知{し}らない 人{ひと}からの おねがいは、まず 相談{そうだん}します。",
+  "h":"この メッセージが 本当{ほんとう}に 来{き}たら どう するか、あとで いっしょに きめましょう。"},
+ {"area":"guard","t":"AIに 書{か}かない こと",
+  "s":["AIに、お礼{れい}の 手紙{てがみ}の 書{か}き方{かた}を 聞{き}きます。"],
+  "q":"AIに 書{か}かない ほうが よい ことは、どれですか。",
+  "c":["手紙{てがみ}を 短{みじか}く したい こと","先生{せんせい}への お礼{れい}の 手紙{てがみ}だ という こと","自分{じぶん}の 住所{じゅうしょ}と 電話{でんわ}番号{ばんごう}"],"a":2,
+  "k":"書{か}き方{かた}を 聞{き}くだけなら、住所{じゅうしょ}や 電話{でんわ}番号{ばんごう}は いりません。いらない ことは、AIに 書{か}きません。",
+  "h":"「いらない ことは、書{か}かない」。この きまりを、ふだんから 話{はな}して おくと よいです。"},
+ {"area":"compare","t":"新{あたら}しい 時刻表{じこくひょう}",
+  "s":["バスの 時間{じかん}を しらべます。"],
+  "n":[{"l":"前{まえ}に 書{か}いた メモ","x":["バスは 10時{じ}に 出{で}る"]},{"l":"きょう、バス停{てい}で 見{み}た 時刻表{じこくひょう}","x":["バスは 10時{じ} 5分{ふん}に 出{で}る"]}],
+  "q":"どちらを 信{しん}じますか。",
+  "c":["きょう 見{み}た 時刻表{じこくひょう}","前{まえ}に 書{か}いた メモ","どちらでも 同{おな}じ"],"a":0,
+  "k":"時間{じかん}は、かわる ことが あります。きょう 見{み}た 時刻表{じこくひょう}を 信{しん}じます。",
+  "h":"「どうして そう 思{おも}ったの？」は、答{こた}えた あとに 聞{き}いて ください。"}
+],
+"ui": {
+ "next":"つぎへ","last":"けっかを 見{み}る",
+ "of":"10問{もん}の うち",
+ "warn":"答{こた}えを 1つ えらんで ください。「わからない」も えらべます。",
+ "yours":"あなたの 答{こた}え：",
+ "how":"たしかめ方{かた}：",
+ "st_ans":"答{こた}えを えらびました。",
+ "st_dk":"「わからない」を えらびました。つぎに ためせます。",
+ "lead_all":"さいごまで 取{と}り組{く}みました。",
+ "lead_dk":"きょうは、わからない ことを「わからない」と 言{い}えました。それも、大事{だいじ}な 力{ちから}です。",
+ "review_note":"下{した}の ふりかえりで、1問{もん}ずつ たしかめ方{かた}を 読{よ}めます。",
+ "rhint":"正{ただ}しかったか どうかより、「どうやって たしかめたか」を 話{はな}して みて ください。",
+ "foot":"地頭{じあたま}テスト　やさしい 日本語{にほんご}　v2.3（ためしの 版{はん}）。病院{びょういん}の 検査{けんさ}では ありません。答{こた}えは、どこにも 送{おく}りません。"
+}
+}
+</script>
+<script>
+(function(){
+ 'use strict';
+ var D = JSON.parse(document.getElementById('data').textContent);
+ var QS = D.qs, U = D.ui;
+ var st = {fur:'1', sp:'1', fs:'m', th:'washi', mode:'s', i:0, ans:[], back:'s-start'};
+
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ /* 「漢字{かんじ}」の形を <ruby> にする。ことばの あいだ（半角スペース）は設定で消せる。 */
+ function rb(s){
+  var h = esc(s);
+  if(st.sp==='0'){ h = h.replace(/ /g,''); }
+  h = h.replace(/([一-鿿々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+  return h.replace(/\n/g,'<br>');
+ }
+ function $(id){return document.getElementById(id);}
+ function plain(s){return String(s).replace(/\{[^}]*\}/g,'').replace(/ /g,'');}
+
+ function paintStatic(){
+  var els = document.querySelectorAll('[data-t]');
+  for(var k=0;k<els.length;k++){ els[k].innerHTML = rb(els[k].getAttribute('data-t')); }
+  var ul = $('introList'); ul.innerHTML='';
+  for(var a=0;a<D.intro.length;a++){ var li=document.createElement('li'); li.innerHTML=rb(D.intro[a]); ul.appendChild(li); }
+  var nt = $('introNotes'); nt.innerHTML='';
+  for(var b=0;b<D.notes.length;b++){ var p=document.createElement('p'); p.innerHTML=rb(D.notes[b]); nt.appendChild(p); }
+  var gl = $('guideList'); gl.innerHTML='';
+  for(var c=0;c<D.guide.length;c++){ var li2=document.createElement('li'); li2.innerHTML=rb(D.guide[c]); gl.appendChild(li2); }
+  $('foot').innerHTML = rb(U.foot);
+ }
+
+ function applySettings(){
+  var cls=[];
+  if(st.fur==='0') cls.push('nofuri');
+  if(st.fs==='l') cls.push('fs-l');
+  if(st.fs==='xl') cls.push('fs-xl');
+  if(st.th==='gray') cls.push('th-gray');
+  if(st.th==='bw') cls.push('th-bw');
+  document.body.className = cls.join(' ');
+  var segs=document.querySelectorAll('.seg');
+  for(var k=0;k<segs.length;k++){
+   var s=segs[k]; s.setAttribute('aria-pressed', st[s.getAttribute('data-k')]===s.getAttribute('data-v') ? 'true':'false');
+  }
+ }
+
+ var screens=['s-start','s-guide','s-q','s-rest','s-result'];
+ function show(id, focusId){
+  for(var k=0;k<screens.length;k++){ $(screens[k]).hidden = (screens[k]!==id); }
+  window.scrollTo(0,0);
+  var f=$(focusId); if(f){ try{ f.focus(); }catch(e){} }
+ }
+ function current(){
+  for(var k=0;k<screens.length;k++){ if(!$(screens[k]).hidden) return screens[k]; }
+  return 's-start';
+ }
+
+ function renderQ(){
+  var q=QS[st.i], n=st.i+1;
+  $('qno').textContent = String(n);
+  $('qof').innerHTML = rb(U.of)+' '+n;
+  $('qprog').textContent = plain(U.of)+' '+n+'問目。';
+  $('qtt').innerHTML = rb(q.t);
+  $('progbar').style.width = (n*10)+'%';
+  var sc=$('scene'); sc.innerHTML='';
+  for(var a=0;a<q.s.length;a++){ var p=document.createElement('p'); p.innerHTML=rb(q.s[a]); sc.appendChild(p); }
+  if(q.n){
+   for(var b=0;b<q.n.length;b++){
+    var box=document.createElement('div'); box.className='notice';
+    var h='<span class="nl">'+rb(q.n[b].l)+'</span>';
+    for(var c=0;c<q.n[b].x.length;c++){ h+='<p>「'+rb(q.n[b].x[c])+'」</p>'; }
+    box.innerHTML=h; sc.appendChild(box);
+   }
+  }
+  $('qtext').innerHTML = rb(q.q);
+  var ch=$('choices'); ch.innerHTML='';
+  var opts=q.c.concat([D.dunno]);
+  for(var d=0;d<opts.length;d++){
+   var bt=document.createElement('button'); bt.type='button';
+   bt.className='choice'+(d===opts.length-1?' dunno':'');
+   var val = (d===opts.length-1) ? 'dk' : d;
+   bt.setAttribute('data-v', String(val));
+   bt.setAttribute('aria-pressed', String(st.ans[st.i])===String(val) ? 'true':'false');
+   bt.innerHTML='<span class="box" aria-hidden="true"></span><span class="lines">'+rb(opts[d])+'</span>';
+   bt.onclick = pick;
+   ch.appendChild(bt);
+  }
+  $('warn').innerHTML='';
+  $('nextBtn').innerHTML = rb(n===QS.length ? U.last : U.next);
+  $('backBtn').disabled = false;
+  var hint=$('hint');
+  if(st.mode==='c'){ hint.hidden=false; $('hinttext').innerHTML=rb(q.h); } else { hint.hidden=true; }
+ }
+ function pick(){
+  var v=this.getAttribute('data-v');
+  st.ans[st.i] = (v==='dk') ? 'dk' : parseInt(v,10);
+  var bs=$('choices').getElementsByTagName('button');
+  for(var k=0;k<bs.length;k++){ bs[k].setAttribute('aria-pressed', bs[k]===this ? 'true':'false'); }
+  $('warn').innerHTML='';
+ }
+ function next(){
+  if(st.ans[st.i]===undefined){ $('warn').innerHTML=rb(U.warn); return; }
+  if(st.i<QS.length-1){ st.i++; renderQ(); show('s-q','qtitle'); }
+  else { renderResult(); show('s-result','h-result'); }
+ }
+ function back(){
+  if(st.i>0){ st.i--; renderQ(); show('s-q','qtitle'); }
+  else { show(st.mode==='c' ? 's-guide':'s-start', st.mode==='c' ? 'h-guide':'h-start'); }
+ }
+
+ function status(k){
+  var a=st.ans[k];
+  if(a==='dk') return 'dk';
+  return 'ans';
+ }
+ function renderResult(){
+  var dk=0;
+  for(var k=0;k<QS.length;k++){ if(status(k)==='dk')dk++; }
+  var ar=$('areas'); ar.innerHTML='';
+  for(var a=0;a<D.areas.length;a++){
+   var A=D.areas[a], lines=[];
+   for(var q=0;q<QS.length;q++){
+    if(QS[q].area!==A.id) continue;
+    var s2=status(q);
+    lines.push('<p>'+(q+1)+'　'+rb(QS[q].t)+'：'+rb(U['st_'+s2])+'</p>');
+   }
+   var div=document.createElement('div'); div.className='area';
+   div.innerHTML='<h3>'+rb(A.name)+'</h3>'+lines.join('');
+   ar.appendChild(div);
+  }
+  $('rLead').innerHTML = rb(dk===QS.length ? U.lead_dk : U.lead_all);
+  var sTxt = (dk===QS.length) ? '' : U.review_note;
+  $('rStrong').innerHTML = rb(sTxt);
+  $('rStrong').hidden = (sTxt==='');
+  var rv=$('review'); rv.innerHTML='';
+  for(var r=0;r<QS.length;r++){
+   var Q=QS[r], mine=st.ans[r];
+   var mineTxt = (mine==='dk') ? D.dunno : Q.c[mine];
+   var dv=document.createElement('div'); dv.className='rv';
+   dv.innerHTML='<h3>'+(r+1)+'　'+rb(Q.t)+'</h3>'
+    +'<p>'+rb(U.yours)+rb(String(mineTxt).replace(/\n/g,'　'))+'</p>'
+    +'<p class="k">'+rb(U.how)+rb(Q.k)+'</p>';
+   rv.appendChild(dv);
+  }
+  var rh=$('rHint');
+  if(st.mode==='c'){ rh.hidden=false; $('rHintText').innerHTML=rb(U.rhint); } else { rh.hidden=true; }
+ }
+
+ function repaint(){
+  var cur=current();
+  paintStatic(); applySettings();
+  if(cur==='s-q' || cur==='s-rest') renderQ();
+  if(cur==='s-result') renderResult();
+ }
+
+ /* 設定 */
+ $('setBtn').onclick=function(){
+  var p=$('panel'), open=p.hidden;
+  p.hidden=!open; this.setAttribute('aria-expanded', open?'true':'false');
+  if(open){ var f=p.querySelector('.seg'); if(f) f.focus(); }
+ };
+ $('closeSet').onclick=function(){ $('panel').hidden=true; $('setBtn').setAttribute('aria-expanded','false'); $('setBtn').focus(); };
+ var segs=document.querySelectorAll('.seg');
+ for(var k=0;k<segs.length;k++){
+  segs[k].onclick=function(){
+   var key=this.getAttribute('data-k'), val=this.getAttribute('data-v'), self=this;
+   st[key]=val;
+   if(key==='fur' || key==='sp' || key==='mode'){ repaint(); } else { applySettings(); }
+   var again=document.querySelector('.seg[data-k="'+key+'"][data-v="'+val+'"]'); if(again) again.focus(); else self.focus();
+  };
+ }
+
+ /* 画面の 移動 */
+ $('goSolo').onclick=function(){ st.mode='s'; st.i=0; st.ans=[]; applySettings(); renderQ(); show('s-q','qtitle'); };
+ $('goComp').onclick=function(){ st.mode='c'; st.i=0; st.ans=[]; applySettings(); show('s-guide','h-guide'); };
+ $('guideGo').onclick=function(){ renderQ(); show('s-q','qtitle'); };
+ $('nextBtn').onclick=next;
+ $('backBtn').onclick=back;
+ $('restBtn').onclick=function(){ show('s-rest','h-rest'); };
+ $('resumeBtn').onclick=function(){ show('s-q','qtitle'); };
+ $('againBtn').onclick=function(){ st.i=0; st.ans=[]; $('memo').value=''; show('s-start','h-start'); };
+ $('printBtn').onclick=function(){ $('printmemo').textContent=$('memo').value; window.print(); };
+ window.onbeforeprint=function(){ $('printmemo').textContent=$('memo').value; };
+
+ /* 検品・画面撮影用（外部送信なし） */
+ window.__jiatama = {st:st, QS:QS, renderQ:renderQ, renderResult:renderResult, show:show, applySettings:applySettings, repaint:repaint};
+
+ paintStatic(); applySettings();
+})();
+</script>
+</body>
+</html>

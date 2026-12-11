@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>だれでも、できる。｜ノーマライゼーション 無料ツール（試作）</title>
+<style>
+  :root{
+    --ground:#F3EDE2;
+    --ink:#1F1B16;
+    --ink-soft:#4A433A;
+    --line:rgba(31,27,22,.7);
+    --accent:#2E4A62;
+    --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","BIZ UDPMincho",serif;
+    --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","BIZ UDPGothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--gothic);
+    font-size:1.0625rem;
+    line-height:1.9;
+    letter-spacing:.02em;
+  }
+  a{color:inherit}
+  :focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:6px;
+    border-radius:2px;
+  }
+  .skip{
+    position:absolute;left:1rem;top:-4rem;
+    background:var(--ground);color:var(--ink);
+    padding:.6rem 1rem;border:1px solid var(--line);
+  }
+  .skip:focus{top:1rem}
+
+  /* 左に細い余白の柱、右に本文。左右非対称。 */
+  .page{
+    max-width:76rem;
+    margin:0 auto;
+    padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,4vw,3rem) 4rem;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+  }
+  @media (min-width:56rem){
+    .page{grid-template-columns:minmax(0,3fr) minmax(0,7fr);column-gap:3rem}
+    .col-main{grid-column:2}
+    .col-side{grid-column:1}
+  }
+
+  .masthead{
+    font-size:.8125rem;
+    color:var(--ink-soft);
+    letter-spacing:.12em;
+    border-bottom:1px solid var(--line);
+    padding-bottom:.75rem;
+    margin:0 0 clamp(3rem,9vw,7rem);
+  }
+
+  h1{
+    font-family:var(--mincho);
+    font-weight:600;
+    font-size:clamp(3.25rem,10vw,6.25rem);
+    line-height:1.12;
+    letter-spacing:.04em;
+    margin:0 0 2.25rem;
+  }
+  h1 .dot{color:var(--accent)}
+  .lead{
+    max-width:34em;
+    margin:0 0 1rem;
+  }
+  .lead-sub{
+    max-width:34em;
+    color:var(--ink-soft);
+    font-size:.9375rem;
+    margin:0 0 clamp(4rem,10vw,8rem);
+  }
+
+  h2{
+    font-family:var(--gothic);
+    font-size:.8125rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--ink-soft);
+    margin:0 0 .5rem;
+  }
+  .group{margin:0 0 clamp(3rem,7vw,5rem)}
+  .group-note{
+    font-size:.9375rem;
+    color:var(--ink-soft);
+    margin:0 0 1rem;
+    max-width:30em;
+  }
+
+  ol.tools{
+    list-style:none;
+    margin:0;padding:0;
+    border-top:1px solid var(--line);
+  }
+  ol.tools li{
+    border-bottom:1px solid var(--line);
+    padding:1.5rem 0 1.6rem;
+    display:grid;
+    grid-template-columns:3.25rem minmax(0,1fr);
+    column-gap:1rem;
+  }
+  .num{
+    font-family:var(--mincho);
+    font-size:1.5rem;
+    line-height:1.4;
+    color:var(--accent);
+  }
+  .tool-title{
+    font-family:var(--mincho);
+    font-size:clamp(1.375rem,3vw,1.75rem);
+    font-weight:600;
+    line-height:1.45;
+    margin:0 0 .35rem;
+  }
+  .tool-title a{
+    text-decoration:none;
+    display:inline-block;
+    min-height:48px;
+    padding:.15rem 0;
+  }
+  .tool-title a:hover,.tool-title a:focus-visible{
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:.3em;
+  }
+  .tool-title .ver{
+    font-family:var(--gothic);
+    font-size:.8125rem;
+    font-weight:400;
+    color:var(--ink-soft);
+    margin-left:.5em;
+    letter-spacing:.06em;
+  }
+  .tool-desc{margin:0 0 .5rem;max-width:34em}
+  .tool-meta{
+    margin:0;
+    font-size:.8125rem;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+  }
+  .tool-meta span + span::before{content:"　／　"}
+
+  /* 約束：左の柱に、静かに置く */
+  .promise{
+    font-size:.9375rem;
+    padding-top:.25rem;
+  }
+  .promise ul{
+    list-style:none;margin:0;padding:0;
+  }
+  .promise li{
+    padding:.55rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .promise li:first-child{border-top:1px solid var(--line)}
+  @media (min-width:56rem){
+    .promise{position:sticky;top:2rem;align-self:start}
+  }
+  @media (max-width:55.99rem){
+    .promise{margin-top:1rem}
+  }
+
+  footer{
+    grid-column:1/-1;
+    margin-top:clamp(3rem,8vw,6rem);
+    border-top:1px solid var(--line);
+    padding-top:1rem;
+    font-size:.8125rem;
+    color:var(--ink-soft);
+  }
+  footer p{margin:.25rem 0}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media (forced-colors:active){
+    h1 .dot,.num{color:CanvasText}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .skip{display:none}
+    .page{display:block;padding:0}
+    .masthead{margin-bottom:2rem}
+    h1{font-size:30pt}
+    .lead-sub{margin-bottom:2rem}
+    .promise{position:static}
+    .tool-title a::after{content:"（" attr(href) "）";font-size:8pt;font-family:var(--gothic);font-weight:400}
+    li,.group{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">ツールの一覧へ</a>
+
+<div class="page">
+
+  <header class="col-main">
+    <p class="masthead">ノーマライゼーション　無料ツール</p>
+    <h1>だれでも、<br>できる<span class="dot">。</span></h1>
+    <p class="lead">こどもでも、おとなでも。どんな特性があっても。<br>わかる力は、ある線をこえると、ふえていく。<br>そう考えて、ちいさな道具を用意しています。</p>
+    <p class="lead-sub">どれも無料で、登録はいりません。病名や診断はききません。つかれたら、とちゅうでやめてかまいません。</p>
+  </header>
+
+  <main id="tools" class="col-main">
+
+    <section class="group" aria-labelledby="g1">
+      <h2 id="g1">考えかたを、見てみる</h2>
+      <p class="group-note">点数や「タイプ」は出ません。どう確かめたかを、いっしょに話す材料です。</p>
+      <ol class="tools">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="tool-title"><a href="jiatama-easy-companion-v2.3.html">地頭テスト　同伴版<span class="ver">v2.3</span></a></h3>
+            <p class="tool-desc">おとなが、となりにいるだれかと一緒に。暮らしの場面から、考えかたを5つの面で見てみます。</p>
+            <p class="tool-meta"><span>おとな・付きそいの人と</span><span>やさしい日本語</span><span>この端末にも何も保存しません</span></p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="tool-title"><a href="jiatama-kids-v2.2.html">地頭テスト　こども版<span class="ver">v2.2</span></a></h3>
+            <p class="tool-desc">5〜9さいくらいの子と、家族で。10問、ひらがな中心。「わからない」も、いつでもえらべます。</p>
+            <p class="tool-meta"><span>こどもと家族で</span><span>入力なし・この端末にも何も保存しません</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="group" aria-labelledby="g2">
+      <h2 id="g2">はたらく場所を、ととのえる</h2>
+      <p class="group-note">こまっていることを、相手に伝わる形にします。書いたものは、出すかどうかを自分で決められます。</p>
+      <ol class="tools" start="3">
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="tool-title">作業環境の相談メモ<span class="ver">準備中</span></h3>
+            <p class="tool-desc">音・光・席・通知・休憩・指示の受けとり方。6つについて「つらいこと」と「楽になる工夫」をえらぶと、相談するときのメモになります。</p>
+            <p class="tool-meta"><span>はたらく人・学ぶ人</span><span>「この端末に保存する」をえらんだときだけ、書いた文字がこの端末に残ります。ページの「保存データをすべて消去」で、自分で消せます</span></p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3 class="tool-title">会議シート<span class="ver">準備中</span></h3>
+            <p class="tool-desc">会議や面談で「決まったこと」を1行に。次にやること・期限・確かめたいことを、確認の文にまとめます。</p>
+            <p class="tool-meta"><span>会議・面談のあとに</span><span>「この端末に保存する」をえらんだときだけ、書いた文字がこの端末に残ります。ページの「保存データをすべて消去」で、自分で消せます</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <aside class="col-side promise" aria-labelledby="p1">
+    <h2 id="p1">4つの約束</h2>
+    <ul>
+      <li>病名や診断は、ききません。</li>
+      <li>名前や年齢を入れなくても、つかえます。</li>
+      <li>人を点数でくらべません。</li>
+      <li>このページは何も記録せず、外とも通信しません。</li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>試作 v1.1（2026年12月11日）。準備中の2つは、確認がすんだら使えるようにします。</p>
+    <p>印刷しても読めます。文字が小さいときは、ブラウザの拡大をつかってください。</p>
+  </footer>
+
+</div>
+</body>
+</html>
