@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>One Thing Now · Step Untangler · Plain English v1.0 (trial)</title>
+<meta name="author" content="RINA TASHIRO">
+<link rel="canonical" href="https://neverstopthinking-human.com/portal/en/tools/one-thing-now-en-v1.0.html">
+<meta name="description" content="A free board for when a big task makes it hard to start. Empty your head, break it into small steps, and see only the one thing to do now, with a quiet timer. Nothing is sent anywhere.">
+<style>
+/* rina-signature-design: washi ground, ink, ONE accent (indigo #2E4A62), 40%+ asymmetric whitespace, serif titles x sans body, hairlines. No cards, shadows or gradients. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"Atkinson Hyperlegible","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:18px;line-height:1.7;letter-spacing:.005em}
+body.fs-l{font-size:21px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:normal}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:860px){.wrap{padding:26px 20px 72px 20px}}
+.top{font-size:.72em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3.2em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right}
+h1,h2,h3{font-weight:normal}
+.hero{font-size:4.2em;line-height:1.02;letter-spacing:-.01em;margin:0 0 .35em 0}
+.hero span{display:block}
+.lead{font-size:1.05em;margin:0 0 1.4em 0;max-width:34em}
+.small{font-size:.8em;color:#4A4640}
+.note{font-size:.8em;color:#3A3631;border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 3.2em 0;max-width:36em}
+.note p{margin:.15em 0}
+fieldset{border:0;border-top:1px solid rgba(38,35,31,.7);margin:0;padding:1.1em 0 1.4em 0;min-width:0}
+legend{padding:0;float:left;width:100%}
+.ax{display:block;font-size:1.9em;line-height:1.2;margin:0 0 .1em 0}
+.ex{display:block;font-size:.8em;color:#4A4640;margin:0 0 .7em 0}
+label.check{display:inline-block;margin:0 1.6em .5em 0;min-height:44px;cursor:pointer;clear:left}
+label.check input{width:1.1em;height:1.1em;margin:0 .45em 0 0;vertical-align:-.12em;accent-color:#2E4A62}
+label.field{display:block;font-size:.82em;color:#4A4640;margin:.4em 0 0 0;clear:left}
+select{font:inherit;font-size:1.05em;color:#26231F;background:transparent;border:1px solid rgba(38,35,31,.7);border-radius:0;padding:.45em .6em;margin:.3em 0 0 0;min-height:48px;max-width:100%}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.14em;color:#26231F;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);border-radius:0;padding:.35em 0;margin:.1em 0 0 0}
+textarea{resize:vertical;line-height:1.6}
+.row{border-top:1px solid rgba(38,35,31,.7);padding:1em 0 1.2em 0}
+.row .ax{font-size:1.5em}
+.acts{border-top:1px solid rgba(38,35,31,.7);padding-top:1.6em;margin-top:0}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.6em 1.4em;margin:0 .6em .8em 0;cursor:pointer;min-height:52px;text-align:left}
+.btn.primary{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640;font-size:.86em;min-height:46px}
+:focus{outline:3px solid #2E4A62;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+#status{min-height:1.4em;font-size:.86em;color:#4A4640;margin:.2em 0 0 0}
+h2.sec{font-size:1.6em;line-height:1.2;margin:3.4em 0 .6em 0}
+.output{white-space:pre-wrap;font-size:1.02em;border-top:1px solid rgba(38,35,31,.7);border-bottom:1px solid rgba(38,35,31,.7);padding:1.1em 0;margin:0 0 1.2em 0;min-height:3em}
+.output.empty{color:#4A4640;font-size:.9em}
+.store{border-top:1px solid rgba(38,35,31,.25);margin-top:3.4em;padding-top:1em;font-size:.86em}
+.store p{margin:.3em 0;max-width:36em}
+.foot{margin-top:5em;font-size:.68em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+.foot p{margin:.2em 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.hero{font-size:2.8em}.ax{font-size:1.6em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#FFFFFF;color:#000000;font-size:12pt}.wrap{padding:0}.noprint{display:none!important}.output{border-color:#000000}}
+.lst{border-top:1px solid rgba(38,35,31,.7);margin:.6em 0 1em 0}
+.it{border-bottom:1px solid rgba(38,35,31,.25);padding:.5em 0;overflow:hidden}
+.it .tx{display:block;margin:0 0 .3em 0}
+.it.done .tx{color:#6B665E;text-decoration:line-through}
+.it .btn{font-size:.8em;min-height:44px;padding:.35em .9em;margin:0 .4em .2em 0}
+.empty{color:#4A4640;font-size:.88em;padding:.5em 0;margin:0}
+.now{font-size:2.4em;line-height:1.25;margin:.2em 0 .4em 0;border-left:3px solid #2E4A62;padding:0 0 0 .5em}
+.lbl2{font-size:.8em;color:#4A4640}
+.bar{height:2px;background:rgba(38,35,31,.18);margin:.6em 0 1em 0}
+.bar i{display:block;height:2px;background:#2E4A62}
+.clock{font-size:3.4em;line-height:1;margin:.1em 0 .1em 0}
+input[type=number]{font:inherit;font-size:1.05em;width:5em;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);padding:.3em 0;margin:0 0 .8em 0;color:#26231F}
+.cols h3{font-size:1.3em;margin:1.6em 0 .2em 0}
+/* v1.1 (2026-12-11): phone check fixes */
+input[type=text],input[type=number]{min-height:44px;box-sizing:border-box}
+.choice,button{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name">One Thing Now · Plain English</span></div>
+<main>
+<h1 class="hero serif"><span>Just one</span><span>thing now</span></h1>
+<p class="lead">For when a big task makes it hard to move. Empty your head, break it into small steps of about five minutes, and look at only the one thing to do now.</p>
+<div class="note" role="note"><p>Stopping halfway is fine. If it does not get finished, there is no need to blame yourself.</p><p>This page sends nothing anywhere. Saving is optional and stays on this device.</p></div>
+<h2 class="sec serif" style="margin-top:0">1. Empty your head</h2>
+<label class="field" for="dump">Write whatever comes to mind. Each new line can become a step.</label>
+<textarea id="dump" rows="4" placeholder="e.g. open the file&#10;write one heading"></textarea>
+<p class="noprint" style="margin-top:.8em"><button type="button" class="btn" id="splitBtn">Add each line as a step</button></p>
+<h2 class="sec serif">2. Steps</h2>
+<p class="lbl2">Tick a step to mark it done, quietly. Choose the one you want to see under "Just one thing now".</p>
+<div class="lst" id="steps"></div>
+<label class="field" for="manual">Add one step</label><input type="text" id="manual" placeholder="e.g. send one email">
+<p class="noprint" style="margin-top:.8em"><button type="button" class="btn quiet" id="addBtn">Add</button></p>
+<h2 class="sec serif">3. Just one thing now</h2>
+<p class="lbl2">This is the only thing to do now:</p>
+<p class="now serif" id="nowText" aria-live="polite">Nothing chosen yet</p>
+<p class="lbl2">Choose with "Do this now" in the list. If you choose nothing, the first unfinished step shows here.</p>
+<h2 class="sec serif">4. A quiet timer</h2>
+<p class="lbl2">No sound unless you turn it on.</p>
+<p class="clock serif" id="timerDisplay">5:00</p>
+<div class="bar" id="timerBar" role="progressbar" aria-label="Time left" aria-valuemin="0" aria-valuemax="300" aria-valuenow="300"><i id="timerFill" style="width:100%"></i></div>
+<label class="field" for="minutes">Minutes</label><input type="number" id="minutes" min="1" max="60" value="5">
+<p class="noprint"><button type="button" class="btn primary" id="startBtn">Start</button><button type="button" class="btn" id="pauseBtn">Pause</button><button type="button" class="btn quiet" id="resetBtn">Reset</button></p>
+<label class="check"><input type="checkbox" id="soundToggle"> Play a short sound when time is up (off by default)</label>
+<p id="timerStatus" class="lbl2" role="status" aria-live="polite"></p>
+<div class="store noprint">
+<label class="check"><input type="checkbox" id="saveToggle"> Save on this device (optional, off by default)</label>
+<p>Turning saving off only stops new saving. To remove what was saved before, use the clear button. If something was saved, it appears again when you open this page.</p>
+<p><strong>Shared device?</strong> If other people use this device, please do not leave saved data on it.</p>
+<p><button type="button" class="btn quiet" id="clearBtn">Clear everything, including saved data</button></p>
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+</main>
+<div class="foot"><p>Made by RINA TASHIRO. One Thing Now, Plain English v1.0 (trial). The English edition of いま1つだけ・段取りほぐしボード (free four-tool pack).</p><p>Nothing is sent anywhere. Saving is optional, off by default, and stays on this device only.</p></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+<script>
+(function(){
+ 'use strict';
+ function $(id){return document.getElementById(id);}
+ function say(t){$('status').textContent=t;}
+ function mkBtn(label,aria,cls,fn){var b=document.createElement('button');b.type='button';b.className='btn '+(cls||'quiet');b.textContent=label;b.setAttribute('aria-label',aria);b.addEventListener('click',fn);return b;}
+ function lines(v){var out=[];v.split(/\n+/).forEach(function(l){l=l.trim().replace(/^[-*\u2022\u30fb\s]+/,'');if(l)out.push(l);});return out;}
+
+ var KEY='en-one-thing-now-v1';
+ var S={steps:[],now:null,seq:1};
+ var timer=null,total=300,remaining=300;
+ function save(){ if(!$('saveToggle').checked) return; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+ function find(id){ for(var i=0;i<S.steps.length;i++){ if(S.steps[i].id===id) return i; } return -1; }
+ function render(){
+  var box=$('steps'); box.innerHTML='';
+  if(!S.steps.length){ var p=document.createElement('p'); p.className='empty'; p.textContent='No steps yet. Write in the box above and press "Add each line as a step".'; box.appendChild(p); }
+  S.steps.forEach(function(st){
+   var row=document.createElement('div'); row.className='it'+(st.done?' done':'');
+   var lab=document.createElement('label'); lab.className='check tx';
+   var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=st.done; cb.setAttribute('aria-label','Mark as done: '+st.text);
+   cb.addEventListener('change',function(){ st.done=cb.checked; if(st.done && S.now===st.id) S.now=null; save(); render(); });
+   var sp=document.createElement('span'); sp.textContent=' '+st.text;
+   lab.appendChild(cb); lab.appendChild(sp); row.appendChild(lab);
+   if(!st.done) row.appendChild(mkBtn('Do this now','Make this the one thing now: '+st.text,'quiet',function(){ S.now=st.id; save(); render(); }));
+   row.appendChild(mkBtn('Remove','Remove: '+st.text,'quiet',function(){ var i=find(st.id); if(i>=0) S.steps.splice(i,1); if(S.now===st.id) S.now=null; save(); render(); }));
+   box.appendChild(row);
+  });
+  var cur=null, i=find(S.now);
+  if(i>=0 && !S.steps[i].done) cur=S.steps[i];
+  if(!cur){ for(var j=0;j<S.steps.length;j++){ if(!S.steps[j].done){ cur=S.steps[j]; break; } } }
+  $('nowText').textContent = cur ? cur.text : (S.steps.length ? 'All done. Well done.' : 'Nothing chosen yet');
+ }
+ function add(t){ t=(t||'').trim(); if(t) S.steps.push({id:S.seq++, text:t, done:false}); }
+ $('splitBtn').addEventListener('click',function(){ var ls=lines($('dump').value); ls.forEach(add); $('dump').value=''; save(); render(); say(ls.length ? 'Added '+ls.length+(ls.length===1?' step.':' steps.') : 'Nothing to add yet.'); });
+ $('addBtn').addEventListener('click',function(){ add($('manual').value); $('manual').value=''; save(); render(); $('manual').focus(); });
+ $('manual').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('addBtn').click(); } });
+ function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+ function draw(){ var r=Math.max(0,remaining); $('timerDisplay').textContent=fmt(r); $('timerFill').style.width=(total? r/total*100 : 0)+'%'; $('timerBar').setAttribute('aria-valuenow',String(r)); $('timerBar').setAttribute('aria-valuemax',String(total)); }
+ function beep(){ if(!$('soundToggle').checked) return; try{ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var ctx=new C(), o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=660; g.gain.value=0.08; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.3); }catch(e){} }
+ function tick(){ remaining--; draw(); if(remaining<=0){ clearInterval(timer); timer=null; $('timerStatus').textContent='Time is up. A good place to pause.'; beep(); } }
+ $('startBtn').addEventListener('click',function(){
+  if(timer){ return; }
+  if(remaining<=0 || remaining===total){ var m=parseInt($('minutes').value,10); if(isNaN(m)||m<1) m=5; if(m>60) m=60; total=m*60; remaining=total; }
+  draw(); timer=setInterval(tick,1000); $('timerStatus').textContent='The timer is running.';
+ });
+ $('pauseBtn').addEventListener('click',function(){ if(timer){ clearInterval(timer); timer=null; $('timerStatus').textContent='Paused. Press Start to go on.'; } });
+ $('resetBtn').addEventListener('click',function(){ if(timer){ clearInterval(timer); timer=null; } var m=parseInt($('minutes').value,10); if(isNaN(m)||m<1) m=5; if(m>60) m=60; total=m*60; remaining=total; draw(); $('timerStatus').textContent='Reset.'; });
+ $('saveToggle').addEventListener('change',function(){ if(this.checked){ save(); say('Saving is on. Your steps are kept on this device only.'); } else { say('Saving is off. Anything saved earlier stays until you clear it.'); } });
+ $('clearBtn').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); }catch(e){ say('Could not clear saved data. On a shared device, delete this site’s data in the browser settings and open the page again.'); return; } S={steps:[],now:null,seq:1}; $('dump').value=''; $('manual').value=''; $('saveToggle').checked=false; render(); say('Everything on this page, including saved data, has been cleared.'); });
+ try{ var s=localStorage.getItem(KEY); if(s){ var d=JSON.parse(s); if(d && d.steps){ S=d; $('saveToggle').checked=true; say('Opened with what you saved on this device. Saving is on.'); } } }catch(e){}
+ render(); draw();
+ window.__tool={S:function(){return S;},KEY:KEY,tick:tick};
+
+})();
+</script>
+</body>
+</html>

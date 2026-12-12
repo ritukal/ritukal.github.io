@@ -1,0 +1,29 @@
+# Normalization Tools (English edition)
+
+> Eight free, plain-English web tools for children and adults. They never ask for a diagnosis, never give scores or types, and send nothing anywhere. Trial v1.0, 2026-12-11. Made by RINA TASHIRO. Home: https://neverstopthinking-human.com/portal/en/
+
+## Tools
+- [Everyday Thinking Check, Companion Edition](https://neverstopthinking-human.com/portal/en/tools/everyday-thinking-check-companion-en-v1.0.html): Everyday Thinking Check, Companion Edition is a free, 10-question activity in plain English. Each question shows a short everyday scene, such as a note, a notice or an answer from an AI, and asks you to choose what to do. It gives no score and no type.
+- [Thinking Play, Kids Edition](https://neverstopthinking-human.com/portal/en/tools/thinking-play-kids-en-v1.0.html): Thinking Play, Kids Edition is a free, 10-question game in simple English for children of about 5 to 9 to play with a grown-up. Whatever a child picks, the next screen is the same "Let’s check together" screen, so the game never shows right or wrong.
+- [Work Environment Conversation Note](https://neverstopthinking-human.com/portal/en/tools/work-environment-note-en-v1.0.html): Work Environment Conversation Note is a free tool that helps you sort out what tends to wear you out at work and what would make it easier, across six areas: sound, light, seat, notifications, breaks and how you get instructions. It turns your choices into a short note you can bring to a conversation.
+- [One-Line Meeting Recap](https://neverstopthinking-human.com/portal/en/tools/one-line-meeting-recap-en-v1.0.html): One-Line Meeting Recap is a free sheet for writing down, in one line, what was decided in a meeting or one-to-one, along with your one next step and its deadline. It turns them into a short confirmation message you can send.
+- [Adjustment Request Note Builder](https://neverstopthinking-human.com/portal/en/tools/adjustment-request-note-en-v1.0.html): Adjustment Request Note Builder is a free tool for putting what is hard and what would help into a short note you can hand over, without writing any diagnosis. You choose situations that tend to be hard, things you already do, and adjustments you would like to talk about.
+- [Calm Message Maker](https://neverstopthinking-human.com/portal/en/tools/calm-message-maker-en-v1.0.html): Calm Message Maker is a free tool that makes short, polite messages you can send without explaining your health. Choose what you need to say, who it is for, and whether you want a short chat message or a polite email.
+- [One Thing Now](https://neverstopthinking-human.com/portal/en/tools/one-thing-now-en-v1.0.html): One Thing Now is a free board for when a big task makes it hard to start. You empty your head, turn each line into a small step, and see only the one thing to do now. A quiet visual timer has no sound unless you turn it on.
+- [3-Minute Reset Board](https://neverstopthinking-human.com/portal/en/tools/three-minute-reset-board-en-v1.0.html): The 3-Minute Reset Board is a free board for when an interruption or a change of plans makes you freeze. You write down what is in your head, sort it into the one thing now, two small things for today, and a tomorrow box, and then look at just the one thing.
+
+## About
+- [About these tools](https://neverstopthinking-human.com/portal/en/explain/index.html): overview and questions and answers
+- [About Everyday Thinking Check, Companion Edition](https://neverstopthinking-human.com/portal/en/explain/everyday-thinking-check-companion.html): key facts and questions and answers
+- [About Thinking Play, Kids Edition](https://neverstopthinking-human.com/portal/en/explain/thinking-play-kids.html): key facts and questions and answers
+- [About Work Environment Conversation Note](https://neverstopthinking-human.com/portal/en/explain/work-environment-note.html): key facts and questions and answers
+- [About One-Line Meeting Recap](https://neverstopthinking-human.com/portal/en/explain/one-line-meeting-recap.html): key facts and questions and answers
+- [About Adjustment Request Note Builder](https://neverstopthinking-human.com/portal/en/explain/adjustment-request-note.html): key facts and questions and answers
+- [About Calm Message Maker](https://neverstopthinking-human.com/portal/en/explain/calm-message-maker.html): key facts and questions and answers
+- [About One Thing Now](https://neverstopthinking-human.com/portal/en/explain/one-thing-now.html): key facts and questions and answers
+- [About 3-Minute Reset Board](https://neverstopthinking-human.com/portal/en/explain/three-minute-reset-board.html): key facts and questions and answers
+
+## Notes
+- None of these tools is a medical, psychological, educational or legal test or service.
+- The thinking activities give no score, rank, level or type.
+- The pages make no network requests. Six tools can save on the device only if the user turns saving on.

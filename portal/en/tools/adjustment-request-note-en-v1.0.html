@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Adjustment Request Note Builder · Plain English v1.0 (trial)</title>
+<meta name="author" content="RINA TASHIRO">
+<link rel="canonical" href="https://neverstopthinking-human.com/portal/en/tools/adjustment-request-note-en-v1.0.html">
+<meta name="description" content="A free tool for putting what is hard and what would help into a short note you can hand over, without writing any diagnosis. Choose situations, what you already do, and the adjustments you would like to talk about. Nothing is sent anywhere.">
+<style>
+/* rina-signature-design: washi ground, ink, ONE accent (indigo #2E4A62), 40%+ asymmetric whitespace, serif titles x sans body, hairlines. No cards, shadows or gradients. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"Atkinson Hyperlegible","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:18px;line-height:1.7;letter-spacing:.005em}
+body.fs-l{font-size:21px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:normal}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:860px){.wrap{padding:26px 20px 72px 20px}}
+.top{font-size:.72em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3.2em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right}
+h1,h2,h3{font-weight:normal}
+.hero{font-size:4.2em;line-height:1.02;letter-spacing:-.01em;margin:0 0 .35em 0}
+.hero span{display:block}
+.lead{font-size:1.05em;margin:0 0 1.4em 0;max-width:34em}
+.small{font-size:.8em;color:#4A4640}
+.note{font-size:.8em;color:#3A3631;border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 3.2em 0;max-width:36em}
+.note p{margin:.15em 0}
+fieldset{border:0;border-top:1px solid rgba(38,35,31,.7);margin:0;padding:1.1em 0 1.4em 0;min-width:0}
+legend{padding:0;float:left;width:100%}
+.ax{display:block;font-size:1.9em;line-height:1.2;margin:0 0 .1em 0}
+.ex{display:block;font-size:.8em;color:#4A4640;margin:0 0 .7em 0}
+label.check{display:inline-block;margin:0 1.6em .5em 0;min-height:44px;cursor:pointer;clear:left}
+label.check input{width:1.1em;height:1.1em;margin:0 .45em 0 0;vertical-align:-.12em;accent-color:#2E4A62}
+label.field{display:block;font-size:.82em;color:#4A4640;margin:.4em 0 0 0;clear:left}
+select{font:inherit;font-size:1.05em;color:#26231F;background:transparent;border:1px solid rgba(38,35,31,.7);border-radius:0;padding:.45em .6em;margin:.3em 0 0 0;min-height:48px;max-width:100%}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.14em;color:#26231F;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);border-radius:0;padding:.35em 0;margin:.1em 0 0 0}
+textarea{resize:vertical;line-height:1.6}
+.row{border-top:1px solid rgba(38,35,31,.7);padding:1em 0 1.2em 0}
+.row .ax{font-size:1.5em}
+.acts{border-top:1px solid rgba(38,35,31,.7);padding-top:1.6em;margin-top:0}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.6em 1.4em;margin:0 .6em .8em 0;cursor:pointer;min-height:52px;text-align:left}
+.btn.primary{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640;font-size:.86em;min-height:46px}
+:focus{outline:3px solid #2E4A62;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+#status{min-height:1.4em;font-size:.86em;color:#4A4640;margin:.2em 0 0 0}
+h2.sec{font-size:1.6em;line-height:1.2;margin:3.4em 0 .6em 0}
+.output{white-space:pre-wrap;font-size:1.02em;border-top:1px solid rgba(38,35,31,.7);border-bottom:1px solid rgba(38,35,31,.7);padding:1.1em 0;margin:0 0 1.2em 0;min-height:3em}
+.output.empty{color:#4A4640;font-size:.9em}
+.store{border-top:1px solid rgba(38,35,31,.25);margin-top:3.4em;padding-top:1em;font-size:.86em}
+.store p{margin:.3em 0;max-width:36em}
+.foot{margin-top:5em;font-size:.68em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+.foot p{margin:.2em 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.hero{font-size:2.8em}.ax{font-size:1.6em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#FFFFFF;color:#000000;font-size:12pt}.wrap{padding:0}.noprint{display:none!important}.output{border-color:#000000}}
+/* v1.1 (2026-12-11): phone check fixes */
+input[type=text],input[type=number]{min-height:44px;box-sizing:border-box}
+.choice,button{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name">Adjustment Request Note Builder · Plain English</span><span class="set noprint"><button type="button" class="btn quiet" id="fsBtn" aria-pressed="false" style="margin:0;min-height:44px;padding:.2em .9em;font-size:15px">Larger text</button></span></div>
+<main>
+<h1 class="hero serif"><span>Ask for</span><span>what helps</span></h1>
+<p class="lead">You do not need to write a diagnosis. Just choose the situations that tend to be hard and the adjustments that would help, and make a note you can hand over. The choices are written so that anyone can use them.</p>
+<div class="note" role="note"><p>This tool helps you organize information. It is not medical or legal advice.</p><p>If things keep being hard, you might also talk to a contact at work, a school counselor, or a public advice service near you.</p><p>Leave any part blank. Change any words you like before you share the note.</p></div>
+<form id="form" novalidate>
+<div class="row"><label for="place"><span class="ax serif">Where you will use it</span></label>
+<select id="place" data-save><option value="work">Work</option><option value="school">School</option><option value="advice">A support or advice office</option><option value="home">Home and daily life</option><option value="other">Somewhere else</option></select>
+<label class="field" for="name">Your name (optional, you can leave it blank)<input type="text" id="name" data-save autocomplete="off"></label></div>
+<fieldset><legend><span class="ax serif">1. Situations that tend to be hard</span><span class="ex">Choose any that fit.</span></legend><label class="check" style="display:block"><input type="checkbox" id="tr0" name="trouble" value="Spoken instructions slip away easily"> Spoken instructions slip away easily</label><label class="check" style="display:block"><input type="checkbox" id="tr1" name="trouble" value="Noise, light and similar input wear me out"> Noise, light and similar input wear me out</label><label class="check" style="display:block"><input type="checkbox" id="tr2" name="trouble" value="I get stuck when several tasks run at once"> I get stuck when several tasks run at once</label><label class="check" style="display:block"><input type="checkbox" id="tr3" name="trouble" value="Unclear deadlines or unspoken rules make me uneasy"> Unclear deadlines or unspoken rules make me uneasy</label><label class="check" style="display:block"><input type="checkbox" id="tr4" name="trouble" value="Sudden changes or last-minute requests throw me off"> Sudden changes or last-minute requests throw me off</label><label class="check" style="display:block"><input type="checkbox" id="tr5" name="trouble" value="My energy or health goes up and down"> My energy or health goes up and down</label><label class="check" style="display:block"><input type="checkbox" id="tr6" name="trouble" value="Family circumstances limit my time"> Family circumstances limit my time</label><label class="check" style="display:block"><input type="checkbox" id="tr7" name="trouble" value="Long texts or small print tire me"> Long texts or small print tire me</label><label class="check" style="display:block"><input type="checkbox" id="tr8" name="trouble" value="New situations take me longer to handle"> New situations take me longer to handle</label>
+<label class="field" for="troubleFree">In your own words (optional)<input type="text" id="troubleFree" data-save placeholder="e.g. I lose track when plans change on the day"></label></fieldset>
+<fieldset><legend><span class="ax serif">2. Things I already do</span><span class="ex">Choose any that fit.</span></legend><label class="check" style="display:block"><input type="checkbox" id="ef0" name="effort" value="I write things down in notes or apps"> I write things down in notes or apps</label><label class="check" style="display:block"><input type="checkbox" id="ef1" name="effort" value="I start early"> I start early</label><label class="check" style="display:block"><input type="checkbox" id="ef2" name="effort" value="I take short breaks often"> I take short breaks often</label><label class="check" style="display:block"><input type="checkbox" id="ef3" name="effort" value="I use things that reduce noise"> I use things that reduce noise</label><label class="check" style="display:block"><input type="checkbox" id="ef4" name="effort" value="I check in with others as I go"> I check in with others as I go</label>
+<label class="field" for="effortFree">In your own words (optional)<input type="text" id="effortFree" data-save placeholder="e.g. I keep a to-do list on paper"></label></fieldset>
+<fieldset><legend><span class="ax serif">3. Adjustments I would like to ask for</span><span class="ex">Choose any that fit.</span></legend><label class="check" style="display:block"><input type="checkbox" id="rq0" name="request" value="Leave instructions as one line in chat or a note"> Leave instructions as one line in chat or a note</label><label class="check" style="display:block"><input type="checkbox" id="rq1" name="request" value="Show priorities as 1, 2, 3"> Show priorities as 1, 2, 3</label><label class="check" style="display:block"><input type="checkbox" id="rq2" name="request" value="Give specific deadlines"> Give specific deadlines</label><label class="check" style="display:block"><input type="checkbox" id="rq3" name="request" value="Allow noise-cancelling headphones"> Allow noise-cancelling headphones</label><label class="check" style="display:block"><input type="checkbox" id="rq4" name="request" value="Share changes early, in writing"> Share changes early, in writing</label><label class="check" style="display:block"><input type="checkbox" id="rq5" name="request" value="Allow short breaks"> Allow short breaks</label><label class="check" style="display:block"><input type="checkbox" id="rq6" name="request" value="Materials in an easy-to-read format"> Materials in an easy-to-read format</label><label class="check" style="display:block"><input type="checkbox" id="rq7" name="request" value="Share the key points"> Share the key points</label><label class="check" style="display:block"><input type="checkbox" id="rq8" name="request" value="Options for where to work"> Options for where to work</label><label class="check" style="display:block"><input type="checkbox" id="rq9" name="request" value="A layout that is easy to move around"> A layout that is easy to move around</label>
+<label class="field" for="requestFree">In your own words (optional)<input type="text" id="requestFree" data-save placeholder="e.g. A short check-in at the start of the week"></label></fieldset>
+<div class="acts noprint"><button type="submit" class="btn primary">Make my note</button><button type="button" class="btn" id="copyBtn">Copy</button><button type="button" class="btn quiet" id="printBtn">Print</button>
+<p id="status" role="status" aria-live="polite"></p></div>
+</form>
+<h2 class="sec serif">Your note</h2>
+<section class="output empty" id="output" aria-label="Your note" tabindex="-1"></section>
+<div class="store noprint">
+<label class="check"><input type="checkbox" id="saveToggle"> Save on this device (optional, off by default)</label>
+<p>Turning saving off only stops new saving. To remove what was saved before, press the button below. If something was saved, it appears again when you open this page.</p>
+<p><strong>Shared device?</strong> If other people use this device, please do not leave saved data on it.</p>
+<p><button type="button" class="btn quiet" id="clearBtn">Clear saved data</button></p>
+</div>
+</main>
+<div class="foot"><p>Made by RINA TASHIRO. Adjustment Request Note Builder, Plain English v1.0 (trial). The English edition of 困りごと・環境調整の伝え方ビルダー (free four-tool pack).</p><p>Nothing is sent anywhere. Saving is optional, off by default, and stays on this device only.</p></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+<script>
+(function(){
+ 'use strict';
+ var KEY='en-adjustment-request-note-v1';
+ var EMPTY="Choose what fits, then press \"Make my note\". Your note will appear here.";
+ var DONE="Your note is ready below.";
+
+ var PLACE={work:'work',school:'school',advice:'a support or advice office',home:'home and daily life',other:'another setting'};
+ function vals(n){var a=[],e=document.getElementsByName(n);for(var i=0;i<e.length;i++)if(e[i].checked)a.push(e[i].value);return a;}
+ function g(id){return document.getElementById(id).value.trim();}
+ function list(a){return a.length?a.map(function(x){return '- '+x;}).join('\n'):'- Nothing in particular';}
+ function build(){
+  var t=vals('trouble'),e=vals('effort'),r=vals('request');
+  if(g('troubleFree'))t.push(g('troubleFree')); if(g('effortFree'))e.push(g('effortFree')); if(g('requestFree'))r.push(g('requestFree'));
+  var L=['Request for adjustments (note)',''];
+  L.push(g('name') ? ('Hello. My name is '+g('name')+', and I\u2019d like to talk about how I work.') : 'Hello. I\u2019d like to talk about how I work.');
+  L.push(''); L.push('Situations that tend to be hard'); L.push(list(t));
+  if(e.length){L.push(''); L.push('Things I already do'); L.push(list(e));}
+  L.push(''); L.push('Adjustments I would like to talk about'); L.push(list(r));
+  L.push(''); L.push('I\u2019m not asking for all of this at once. I\u2019d appreciate it if we could talk it through and decide together, within what works for the job. Thank you.');
+  L.push(''); L.push('(Note prepared for: '+PLACE[document.getElementById('place').value]+')');
+  return L.join('\n');
+ }
+
+ function $(id){return document.getElementById(id);}
+ var out=$('output'), statusEl=$('status'), tg=$('saveToggle');
+ function say(t){statusEl.textContent=t;}
+ function resetOut(){out.textContent=EMPTY; out.className='output empty';}
+ function setOut(t){out.textContent=t; out.className='output';}
+ function fields(){return document.querySelectorAll('[data-save]');}
+ function checks(){return document.querySelectorAll('#form input[type=checkbox]');}
+ function collect(){var o={v:1,f:{},c:{}};
+  var fs=fields(); for(var i=0;i<fs.length;i++){o.f[fs[i].id]=fs[i].value;}
+  var cs=checks(); for(var j=0;j<cs.length;j++){o.c[cs[j].id]=cs[j].checked;}
+  return o;}
+ function save(){if(!tg.checked)return; try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}}
+ function load(){var s=null; try{s=localStorage.getItem(KEY);}catch(e){return;}
+  if(!s)return; var d; try{d=JSON.parse(s);}catch(e){return;}
+  if(!d||!d.f)return;
+  var fs=fields(); for(var i=0;i<fs.length;i++){if(d.f[fs[i].id]!=null)fs[i].value=d.f[fs[i].id];}
+  var cs=checks(); for(var j=0;j<cs.length;j++){if(d.c&&d.c[cs[j].id]!=null)cs[j].checked=!!d.c[cs[j].id];}
+  tg.checked=true;
+  say('Opened with what you saved on this device. Saving is on.');}
+ $('form').addEventListener('submit',function(ev){ev.preventDefault(); setOut(build()); say(DONE); try{out.focus();}catch(e){}});
+ $('form').addEventListener('input',save);
+ $('form').addEventListener('change',save);
+ tg.addEventListener('change',function(){
+  if(tg.checked){save(); say('Saving is on. What you enter is kept on this device only.');}
+  else{say('Saving is off. Anything saved earlier stays until you press "Clear saved data".');}
+ });
+ $('copyBtn').addEventListener('click',function(){
+  if(out.className.indexOf('empty')>=0){say('Make the text first, then copy it.');return;}
+  var t=out.textContent;
+  function fallback(){try{var r=document.createRange();r.selectNodeContents(out);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);say('The text is selected. Copy it with your device’s copy command.');}catch(e){say('Could not copy. Please select the text and copy it.');}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('Copied.');},fallback);}else{fallback();}
+ });
+ $('printBtn').addEventListener('click',function(){window.print();});
+ $('clearBtn').addEventListener('click',function(){
+  try{localStorage.removeItem(KEY);}catch(e){say('Could not clear saved data. On a shared device, delete this site’s data in the browser settings and open the page again.');return;}
+  var fs=fields(); for(var i=0;i<fs.length;i++){ if(fs[i].tagName==='SELECT'){fs[i].selectedIndex=0;} else {fs[i].value='';} }
+  var cs=checks(); for(var j=0;j<cs.length;j++){cs[j].checked=false;}
+  tg.checked=false; resetOut();
+  say('All data saved on this device for this page has been cleared.');
+ });
+ var fsBtn=$('fsBtn');
+ fsBtn.addEventListener('click',function(){var on=document.body.className.indexOf('fs-l')<0; document.body.className=on?'fs-l':''; fsBtn.setAttribute('aria-pressed',on?'true':'false');});
+ resetOut(); load();
+ window.__tool={collect:collect,build:build,KEY:KEY};
+
+})();
+</script>
+</body>
+</html>

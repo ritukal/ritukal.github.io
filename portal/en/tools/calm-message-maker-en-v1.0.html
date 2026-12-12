@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Calm Message Maker · Plain English v1.0 (trial)</title>
+<meta name="author" content="RINA TASHIRO">
+<link rel="canonical" href="https://neverstopthinking-human.com/portal/en/tools/calm-message-maker-en-v1.0.html">
+<meta name="description" content="A free tool that makes short, polite messages you can send without explaining your health: taking a day off, running late, asking for a break, talking about priorities, asking for written contact, or apologizing for a missed time. Nothing is sent anywhere.">
+<style>
+/* rina-signature-design: washi ground, ink, ONE accent (indigo #2E4A62), 40%+ asymmetric whitespace, serif titles x sans body, hairlines. No cards, shadows or gradients. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"Atkinson Hyperlegible","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:18px;line-height:1.7;letter-spacing:.005em}
+body.fs-l{font-size:21px}
+.serif{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:normal}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:860px){.wrap{padding:26px 20px 72px 20px}}
+.top{font-size:.72em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3.2em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right}
+h1,h2,h3{font-weight:normal}
+.hero{font-size:4.2em;line-height:1.02;letter-spacing:-.01em;margin:0 0 .35em 0}
+.hero span{display:block}
+.lead{font-size:1.05em;margin:0 0 1.4em 0;max-width:34em}
+.small{font-size:.8em;color:#4A4640}
+.note{font-size:.8em;color:#3A3631;border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 3.2em 0;max-width:36em}
+.note p{margin:.15em 0}
+fieldset{border:0;border-top:1px solid rgba(38,35,31,.7);margin:0;padding:1.1em 0 1.4em 0;min-width:0}
+legend{padding:0;float:left;width:100%}
+.ax{display:block;font-size:1.9em;line-height:1.2;margin:0 0 .1em 0}
+.ex{display:block;font-size:.8em;color:#4A4640;margin:0 0 .7em 0}
+label.check{display:inline-block;margin:0 1.6em .5em 0;min-height:44px;cursor:pointer;clear:left}
+label.check input{width:1.1em;height:1.1em;margin:0 .45em 0 0;vertical-align:-.12em;accent-color:#2E4A62}
+label.field{display:block;font-size:.82em;color:#4A4640;margin:.4em 0 0 0;clear:left}
+select{font:inherit;font-size:1.05em;color:#26231F;background:transparent;border:1px solid rgba(38,35,31,.7);border-radius:0;padding:.45em .6em;margin:.3em 0 0 0;min-height:48px;max-width:100%}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.14em;color:#26231F;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);border-radius:0;padding:.35em 0;margin:.1em 0 0 0}
+textarea{resize:vertical;line-height:1.6}
+.row{border-top:1px solid rgba(38,35,31,.7);padding:1em 0 1.2em 0}
+.row .ax{font-size:1.5em}
+.acts{border-top:1px solid rgba(38,35,31,.7);padding-top:1.6em;margin-top:0}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.6em 1.4em;margin:0 .6em .8em 0;cursor:pointer;min-height:52px;text-align:left}
+.btn.primary{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640;font-size:.86em;min-height:46px}
+:focus{outline:3px solid #2E4A62;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+#status{min-height:1.4em;font-size:.86em;color:#4A4640;margin:.2em 0 0 0}
+h2.sec{font-size:1.6em;line-height:1.2;margin:3.4em 0 .6em 0}
+.output{white-space:pre-wrap;font-size:1.02em;border-top:1px solid rgba(38,35,31,.7);border-bottom:1px solid rgba(38,35,31,.7);padding:1.1em 0;margin:0 0 1.2em 0;min-height:3em}
+.output.empty{color:#4A4640;font-size:.9em}
+.store{border-top:1px solid rgba(38,35,31,.25);margin-top:3.4em;padding-top:1em;font-size:.86em}
+.store p{margin:.3em 0;max-width:36em}
+.foot{margin-top:5em;font-size:.68em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+.foot p{margin:.2em 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.hero{font-size:2.8em}.ax{font-size:1.6em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#FFFFFF;color:#000000;font-size:12pt}.wrap{padding:0}.noprint{display:none!important}.output{border-color:#000000}}
+/* v1.1 (2026-12-11): phone check fixes */
+input[type=text],input[type=number]{min-height:44px;box-sizing:border-box}
+.choice,button{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name">Calm Message Maker · Plain English</span><span class="set noprint"><button type="button" class="btn quiet" id="fsBtn" aria-pressed="false" style="margin:0;min-height:44px;padding:.2em .9em;font-size:15px">Larger text</button></span></div>
+<main>
+<h1 class="hero serif"><span>Words for</span><span>hard days</span></h1>
+<p class="lead">For days when you feel unwell, your mind goes blank, or the words will not come. Choose what you need to say and who it is for, and get a short, polite message. It does not mention health details or long excuses.</p>
+<div class="note" role="note"><p>This tool helps you draft a message. It is not medical or legal advice.</p><p>Please read the message before you send it. This page does not send anything by itself.</p></div>
+<form id="form" novalidate>
+<div class="row"><label for="scene"><span class="ax serif">What do you need to say?</span></label>
+<select id="scene" data-save><option value="rest">I am unwell and need the day off</option><option value="late">I will be a little late</option><option value="break">I would like a short break</option><option value="priority">I would like to talk about deadlines or priorities</option><option value="text">Please contact me in writing, not by phone</option><option value="apology">I cannot make the agreed time (apology)</option></select></div>
+<div class="row"><label for="who"><span class="ax serif">Who is it for?</span></label>
+<select id="who" data-save><option value="boss">My manager</option><option value="team">My team or coworkers</option><option value="client">A client</option><option value="school">A school or teacher</option></select>
+<label class="field" for="tone">Length</label><select id="tone" data-save><option value="chat">Short, for chat</option><option value="mail">Polite, for email</option></select></div>
+<div class="row"><span class="ax serif">Extra details (optional)</span>
+<label class="field" for="detail">Date, time or other details<input type="text" id="detail" data-save placeholder="e.g. today, until about 10:30"></label>
+<label class="field" for="name">Your name (optional)<input type="text" id="name" data-save autocomplete="off"></label></div>
+<div class="acts noprint"><button type="submit" class="btn primary">Make my message</button><button type="button" class="btn" id="copyBtn">Copy</button><button type="button" class="btn quiet" id="printBtn">Print</button>
+<p id="status" role="status" aria-live="polite"></p></div>
+</form>
+<h2 class="sec serif">Your message</h2>
+<section class="output empty" id="output" aria-label="Your message" tabindex="-1"></section>
+<div class="store noprint">
+<label class="check"><input type="checkbox" id="saveToggle"> Save on this device (optional, off by default)</label>
+<p>Turning saving off only stops new saving. To remove what was saved before, press the button below. If something was saved, it appears again when you open this page.</p>
+<p><strong>Shared device?</strong> If other people use this device, please do not leave saved data on it.</p>
+<p><button type="button" class="btn quiet" id="clearBtn">Clear saved data</button></p>
+</div>
+</main>
+<div class="foot"><p>Made by RINA TASHIRO. Calm Message Maker, Plain English v1.0 (trial). The English edition of 病名なしで送れる・やさしい連絡文ジェネレーター (free four-tool pack).</p><p>Nothing is sent anywhere. Saving is optional, off by default, and stays on this device only.</p></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+<script>
+(function(){
+ 'use strict';
+ var KEY='en-calm-message-maker-v1';
+ var EMPTY="Choose what fits, then press \"Make my message\". Your message will appear here.";
+ var DONE="Your message is ready below. Please read it before you send it.";
+
+ var GC={boss:'Hi.',team:'Hi all.',client:'Hello.',school:'Hello.'};
+ var GM={boss:'Hello,',team:'Hi everyone,',client:'Hello,',school:'Hello,'};
+ var SC={boss:'',team:'Thanks.',client:'Thank you.',school:'Thank you.'};
+ var SM={boss:'Thank you.',team:'Thanks,',client:'Kind regards,',school:'Thank you,'};
+ var BODY={
+  rest:'I\u2019m not feeling well, so I\u2019d like to take today off, if that\u2019s okay. I\u2019m sorry for any trouble this causes. I\u2019ll let you know how things are when I\u2019m back.',
+  late:'I\u2019m going to be a little late. I\u2019m sorry for the inconvenience. I\u2019ll get started as soon as I arrive.',
+  'break':'I\u2019d like to take a short break, if that\u2019s possible. I\u2019ll be back soon. Please let me know if that works.',
+  priority:'I have several tasks overlapping right now. Could we talk about priorities? Once you let me know, I\u2019ll work in that order.',
+  text:'Phone calls are hard for me right now, so it would help if you could contact me by chat or in writing. I\u2019ll check messages right away.',
+  apology:'I\u2019m sorry, but I don\u2019t think I can make the time we agreed. Could we talk about another time?'
+ };
+ function g(id){return document.getElementById(id).value.trim();}
+ function build(){
+  var s=document.getElementById('scene').value, w=document.getElementById('who').value, t=document.getElementById('tone').value, d=g('detail'), n=g('name');
+  if(t==='chat'){ return GC[w]+' '+BODY[s]+(d?(' ('+d+')'):'')+(SC[w]?(' '+SC[w]):'')+(n?(' '+n):''); }
+  return GM[w]+'\n\n'+BODY[s]+(d?('\n\nWhen: '+d):'')+'\n\n'+SM[w]+(n?('\n'+n):'');
+ }
+
+ function $(id){return document.getElementById(id);}
+ var out=$('output'), statusEl=$('status'), tg=$('saveToggle');
+ function say(t){statusEl.textContent=t;}
+ function resetOut(){out.textContent=EMPTY; out.className='output empty';}
+ function setOut(t){out.textContent=t; out.className='output';}
+ function fields(){return document.querySelectorAll('[data-save]');}
+ function checks(){return document.querySelectorAll('#form input[type=checkbox]');}
+ function collect(){var o={v:1,f:{},c:{}};
+  var fs=fields(); for(var i=0;i<fs.length;i++){o.f[fs[i].id]=fs[i].value;}
+  var cs=checks(); for(var j=0;j<cs.length;j++){o.c[cs[j].id]=cs[j].checked;}
+  return o;}
+ function save(){if(!tg.checked)return; try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}}
+ function load(){var s=null; try{s=localStorage.getItem(KEY);}catch(e){return;}
+  if(!s)return; var d; try{d=JSON.parse(s);}catch(e){return;}
+  if(!d||!d.f)return;
+  var fs=fields(); for(var i=0;i<fs.length;i++){if(d.f[fs[i].id]!=null)fs[i].value=d.f[fs[i].id];}
+  var cs=checks(); for(var j=0;j<cs.length;j++){if(d.c&&d.c[cs[j].id]!=null)cs[j].checked=!!d.c[cs[j].id];}
+  tg.checked=true;
+  say('Opened with what you saved on this device. Saving is on.');}
+ $('form').addEventListener('submit',function(ev){ev.preventDefault(); setOut(build()); say(DONE); try{out.focus();}catch(e){}});
+ $('form').addEventListener('input',save);
+ $('form').addEventListener('change',save);
+ tg.addEventListener('change',function(){
+  if(tg.checked){save(); say('Saving is on. What you enter is kept on this device only.');}
+  else{say('Saving is off. Anything saved earlier stays until you press "Clear saved data".');}
+ });
+ $('copyBtn').addEventListener('click',function(){
+  if(out.className.indexOf('empty')>=0){say('Make the text first, then copy it.');return;}
+  var t=out.textContent;
+  function fallback(){try{var r=document.createRange();r.selectNodeContents(out);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);say('The text is selected. Copy it with your device’s copy command.');}catch(e){say('Could not copy. Please select the text and copy it.');}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('Copied.');},fallback);}else{fallback();}
+ });
+ $('printBtn').addEventListener('click',function(){window.print();});
+ $('clearBtn').addEventListener('click',function(){
+  try{localStorage.removeItem(KEY);}catch(e){say('Could not clear saved data. On a shared device, delete this site’s data in the browser settings and open the page again.');return;}
+  var fs=fields(); for(var i=0;i<fs.length;i++){ if(fs[i].tagName==='SELECT'){fs[i].selectedIndex=0;} else {fs[i].value='';} }
+  var cs=checks(); for(var j=0;j<cs.length;j++){cs[j].checked=false;}
+  tg.checked=false; resetOut();
+  say('All data saved on this device for this page has been cleared.');
+ });
+ var fsBtn=$('fsBtn');
+ fsBtn.addEventListener('click',function(){var on=document.body.className.indexOf('fs-l')<0; document.body.className=on?'fs-l':''; fsBtn.setAttribute('aria-pressed',on?'true':'false');});
+ resetOut(); load();
+ window.__tool={collect:collect,build:build,KEY:KEY};
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Everyday Thinking Check · Plain English · Companion Edition v1.0 (trial)</title>
+<meta name="author" content="RINA TASHIRO">
+<link rel="canonical" href="https://neverstopthinking-human.com/portal/en/tools/everyday-thinking-check-companion-en-v1.0.html">
+<meta name="description" content="A free, 10-question reading-and-checking activity in plain English. Do it alone or with a companion. No scores, no types, no diagnosis, no data sent anywhere.">
+<style>
+/* rina-signature-design: washi ground, ink, ONE accent (indigo #2E4A62), 40%+ asymmetric whitespace, serif titles x sans body, hairlines.
+   English edition of Jiatama Test companion v2.3. No CSS variables / flex / grid so older devices keep the layout. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"Atkinson Hyperlegible","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:18px;line-height:1.7;letter-spacing:.005em}
+body.fs-l{font-size:21px}
+body.fs-xl{font-size:25px}
+.mincho{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:normal}
+body.wide{line-height:2.05;letter-spacing:.03em;word-spacing:.16em}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:760px){.wrap{padding:28px 22px 72px 22px}}
+.top{font-size:.78em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3.2em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right;font:inherit;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);color:inherit;padding:.2em 0;cursor:pointer;min-height:44px}
+.panel{border-bottom:1px solid rgba(38,35,31,.7);margin:-2.2em 0 3em 0;padding:.4em 0 1.2em 0}
+.panel h2{font-size:1em;margin:1em 0 .2em 0}
+.grp{margin:0 0 .4em 0}
+.grp .lbl{display:block;font-size:.82em;color:#4A4640;margin:.8em 0 .2em 0}
+.seg{font:inherit;font-size:.92em;background:transparent;color:inherit;border:1px solid rgba(38,35,31,.7);padding:.35em .9em;margin:0 .35em .4em 0;cursor:pointer;min-height:44px;border-radius:0}
+.seg[aria-pressed="true"]{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.hero{font-size:4.6em;line-height:1.0;letter-spacing:-.005em;margin:0 0 .3em 0}
+.hero span{display:block}
+.sub{font-size:1.05em;margin:0 0 2.6em 0;color:#4A4640}
+.lead{margin:0 0 .5em 0}
+ul.plain{list-style:none;margin:0 0 2.2em 0;padding:0}
+ul.plain li{padding:.35em 0;border-top:1px solid rgba(38,35,31,.25)}
+ul.plain li:first-child{border-top:0}
+.small{font-size:.84em;color:#4A4640}
+.notes{border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 2.6em 0}
+.notes p{margin:.2em 0}
+h1,h2,h3{font-weight:normal}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.55em 1.3em;margin:0 .6em .7em 0;cursor:pointer;min-height:48px;text-align:left}
+.btn.primary{background:#2E4A62;border-color:#2E4A62;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640}
+.btn[disabled]{opacity:.4;cursor:default}
+:focus{outline:3px solid #2E4A62;outline-offset:3px}
+.qhead{overflow:hidden;margin:0 0 1.6em 0}
+.qno{float:left;font-size:4.4em;line-height:1;margin:0 .22em 0 0}
+.qmeta{padding-top:.5em;font-size:.82em;color:#4A4640}
+.qmeta .ttl{display:block;font-size:1.22em;color:#26231F}
+.prog{height:2px;background:rgba(38,35,31,.18);margin:0 0 2.2em 0}
+.prog i{display:block;height:2px;background:#2E4A62}
+.scene p{margin:0 0 .6em 0}
+.notice{border-left:2px solid rgba(38,35,31,.7);padding:.2em 0 .2em 1em;margin:.8em 0 1.2em 0}
+.notice .nl{display:block;font-size:.78em;color:#4A4640}
+.notice p{margin:.1em 0}
+.question{font-size:1.18em;font-weight:bold;margin:1.6em 0 .9em 0;line-height:1.75}
+.choices{border-bottom:1px solid rgba(38,35,31,.7);margin:0 0 1.6em 0}
+.choice{display:block;width:100%;font:inherit;text-align:left;background:transparent;color:inherit;border:0;border-top:1px solid rgba(38,35,31,.7);border-left:6px solid transparent;padding:.85em .6em .85em .9em;cursor:pointer;min-height:58px;border-radius:0}
+.choice .box{display:inline-block;width:.72em;height:.72em;border:1.5px solid #26231F;margin:0 .7em 0 0;vertical-align:-.04em}
+.choice[aria-pressed="true"]{border-left-color:#2E4A62;font-weight:bold}
+.choice[aria-pressed="true"] .box{background:#2E4A62;border-color:#2E4A62}
+.choice.dunno{margin-top:.9em;border-top:1px dashed rgba(38,35,31,.55);color:#4A4640}
+.choice .lines{display:inline-block;vertical-align:top}
+.warn{margin:-.6em 0 1.2em 0;font-size:.9em}
+.hint{margin:2.4em 0 0 0;padding:.8em 0 0 0;border-top:1px solid rgba(38,35,31,.7);font-size:.88em;color:#3A3631}
+.hint .hl{display:block;font-size:.84em;color:#2E4A62;margin:0 0 .2em 0}
+.big2{font-size:3.2em;line-height:1.15;margin:0 0 .6em 0}
+ol.guide{margin:0 0 2em 0;padding:0 0 0 1.4em}
+ol.guide li{padding:.3em 0}
+.areas{margin:0 0 2.4em 0;border-bottom:1px solid rgba(38,35,31,.7)}
+.area{border-top:1px solid rgba(38,35,31,.7);padding:.7em 0}
+.area h3{font-size:1.06em;margin:0 0 .2em 0;font-weight:bold}
+.area p{margin:0;font-size:.92em}
+.review{margin:0 0 2.4em 0}
+.rv{border-top:1px solid rgba(38,35,31,.25);padding:.8em 0}
+.rv h3{font-size:1em;margin:0 0 .2em 0;font-weight:bold}
+.rv p{margin:.1em 0;font-size:.92em}
+.rv .k{color:#3A3631}
+textarea{width:100%;box-sizing:border-box;font:inherit;background:transparent;color:inherit;border:1px solid rgba(38,35,31,.7);border-radius:0;padding:.6em;min-height:6em}
+.printmemo{display:none;white-space:pre-wrap;border:1px solid #26231F;padding:.6em;min-height:4em}
+.foot{margin-top:5em;font-size:.74em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:760px){
+ .hero{font-size:3.1em}
+ body.fs-xl .hero{font-size:2.5em}
+ .qno{font-size:3.6em}
+ .big2{font-size:2.1em}
+}
+/* Grey theme (low stimulation) */
+body.th-gray{background:#E4E2DE;color:#2A2A2A}
+body.th-gray .seg[aria-pressed="true"],body.th-gray .btn.primary{background:#3F5566;border-color:#3F5566;color:#F1F0EE}
+body.th-gray .choice[aria-pressed="true"]{border-left-color:#3F5566}
+body.th-gray .choice[aria-pressed="true"] .box,body.th-gray .prog i{background:#3F5566;border-color:#3F5566}
+body.th-gray .hint .hl{color:#3F5566}
+body.th-gray :focus{outline-color:#3F5566}
+/* Black and white theme (high contrast) */
+body.th-bw{background:#FFFFFF;color:#000000}
+body.th-bw .top,body.th-bw .small,body.th-bw .sub,body.th-bw .qmeta,body.th-bw .notice .nl,body.th-bw .hint,body.th-bw .foot,body.th-bw .grp .lbl,body.th-bw .choice.dunno,body.th-bw .rv .k{color:#000000}
+body.th-bw .top,body.th-bw .panel,body.th-bw .choices,body.th-bw .notice,body.th-bw .notes,body.th-bw .hint,body.th-bw .area,body.th-bw .areas,body.th-bw .foot,body.th-bw .seg,body.th-bw .btn,body.th-bw textarea,body.th-bw .top .set{border-color:#000000}
+body.th-bw .seg[aria-pressed="true"],body.th-bw .btn.primary{background:#000000;border-color:#000000;color:#FFFFFF}
+body.th-bw .choice{border-top-color:#000000}
+body.th-bw .choice.dunno{border-top-color:#555555}
+body.th-bw .choice .box{border-color:#000000}
+body.th-bw .choice[aria-pressed="true"]{border-left-color:#000000}
+body.th-bw .choice[aria-pressed="true"] .box,body.th-bw .prog i{background:#000000}
+body.th-bw .prog{background:#BBBBBB}
+body.th-bw .hint .hl{color:#000000;font-weight:bold}
+body.th-bw :focus{outline:4px solid #000000}
+/* Headings receive focus for screen readers, but show no ring (it would overlap the big numerals). Buttons and choices keep their ring. */
+#h-start:focus,#h-guide:focus,#qtitle:focus,#h-rest:focus,#h-result:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ body,body.fs-l,body.fs-xl{background:#FFFFFF;color:#000000;font-size:12pt!important}
+ body.fs-xl .hero{font-size:2.2em}
+ .wrap{padding:0}
+ .noprint,.top .set,.panel{display:none!important}
+ textarea{display:none}
+ .printmemo{display:block}
+ .area,.rv{page-break-inside:avoid}
+}
+/* v1.1 (2026-12-11): phone check fixes */
+input[type=text],input[type=number]{min-height:44px;box-sizing:border-box}
+.choice,button{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name" data-t="Everyday Thinking Check · Plain English · With a companion"></span><button type="button" class="set noprint" id="setBtn" aria-expanded="false" aria-controls="panel" data-t="Easier to see"></button></div>
+
+<section class="panel noprint" id="panel" hidden aria-labelledby="panelTitle">
+ <h2 id="panelTitle" data-t="Easier to see"></h2>
+ <div class="grp" role="group" aria-labelledby="g3"><span class="lbl" id="g3" data-t="Text size"></span><button type="button" class="seg" data-k="fs" data-v="m" data-t="Normal"></button><button type="button" class="seg" data-k="fs" data-v="l" data-t="Large"></button><button type="button" class="seg" data-k="fs" data-v="xl" data-t="Extra large"></button></div>
+ <div class="grp" role="group" aria-labelledby="g2"><span class="lbl" id="g2" data-t="Spacing"></span><button type="button" class="seg" data-k="sp" data-v="0" data-t="Normal"></button><button type="button" class="seg" data-k="sp" data-v="1" data-t="Wider"></button></div>
+ <div class="grp" role="group" aria-labelledby="g4"><span class="lbl" id="g4" data-t="Colors"></span><button type="button" class="seg" data-k="th" data-v="washi" data-t="Paper"></button><button type="button" class="seg" data-k="th" data-v="gray" data-t="Grey"></button><button type="button" class="seg" data-k="th" data-v="bw" data-t="Black and white"></button></div>
+ <div class="grp" role="group" aria-labelledby="g5"><span class="lbl" id="g5" data-t="Notes for the companion"></span><button type="button" class="seg" data-k="mode" data-v="c" data-t="Show"></button><button type="button" class="seg" data-k="mode" data-v="s" data-t="Hide"></button></div>
+ <p><button type="button" class="btn quiet" id="closeSet" data-t="Close"></button></p>
+</section>
+
+<main id="main">
+<section id="s-start" aria-labelledby="h-start">
+ <h1 class="hero mincho" id="h-start" tabindex="-1"><span data-t="Everyday"></span><span data-t="Thinking"></span><span data-t="Check"></span></h1>
+ <p class="sub" data-t="Plain English. On your own, or with someone beside you."></p>
+ <ul class="plain" id="introList"></ul>
+ <div class="notes small" id="introNotes"></div>
+ <p><button type="button" class="btn primary" id="goSolo" data-t="Start on my own"></button><button type="button" class="btn" id="goComp" data-t="Start with a companion"></button></p>
+</section>
+
+<section id="s-guide" hidden aria-labelledby="h-guide">
+ <h1 class="big2 mincho" id="h-guide" tabindex="-1" data-t="For the person beside you"></h1>
+ <p class="small" data-t="Please read this screen together with the person taking the check."></p>
+ <ol class="guide" id="guideList"></ol>
+ <p><button type="button" class="btn primary" id="guideGo" data-t="Go to question 1"></button></p>
+</section>
+
+<section id="s-q" hidden aria-labelledby="qtitle">
+ <div class="qhead"><span class="qno mincho" id="qno" aria-hidden="true">1</span><div class="qmeta"><span aria-hidden="true" id="qof"></span><h2 class="ttl" id="qtitle" tabindex="-1"><span class="sr" id="qprog"></span><span id="qtt"></span></h2></div></div>
+ <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+ <div class="scene" id="scene"></div>
+ <p class="question" id="qtext"></p>
+ <div class="choices" id="choices" role="group" aria-labelledby="qtext"></div>
+ <p class="warn" id="warn" role="status" aria-live="polite"></p>
+ <p class="noprint"><button type="button" class="btn primary" id="nextBtn"></button><button type="button" class="btn" id="backBtn" data-t="Back"></button><button type="button" class="btn quiet" id="restBtn" data-t="Rest"></button></p>
+ <div class="hint" id="hint" hidden><span class="hl" data-t="For the person beside you"></span><span id="hinttext"></span></div>
+</section>
+
+<section id="s-rest" hidden aria-labelledby="h-rest">
+ <h1 class="big2 mincho" id="h-rest" tabindex="-1" data-t="Resting"></h1>
+ <p data-t="You can continue at any time."></p>
+ <p data-t="Your answers so far are kept."></p>
+ <p class="small" data-t="If you close this page, your answers are gone."></p>
+ <p><button type="button" class="btn primary" id="resumeBtn" data-t="Continue"></button></p>
+</section>
+
+<section id="s-result" hidden aria-labelledby="h-result">
+ <h1 class="big2 mincho" id="h-result" tabindex="-1" data-t="Well done"></h1>
+ <p id="rLead"></p>
+ <p id="rStrong"></p>
+ <p class="small" data-t="This is a record of today's answers. It is not for comparing with other people."></p>
+ <div class="areas" id="areas"></div>
+ <h2 class="mincho" style="font-size:1.5em;margin:0 0 .4em 0" data-t="Looking back"></h2>
+ <p class="small" data-t="You can read how to check each question."></p>
+ <div class="review" id="review"></div>
+ <div class="hint" id="rHint" hidden><span class="hl" data-t="For the person beside you"></span><span id="rHintText"></span></div>
+ <h2 class="mincho" style="font-size:1.5em;margin:2em 0 .4em 0" data-t="Notes from our talk"></h2>
+ <p class="small noprint" data-t="What you write here is not sent anywhere. It is not saved. If you print this page, you can keep it on paper."></p>
+ <label class="sr" for="memo">Notes</label><textarea id="memo" rows="4"></textarea>
+ <div class="printmemo" id="printmemo"></div>
+ <p class="noprint" style="margin-top:1.4em"><button type="button" class="btn primary" id="printBtn" data-t="Print"></button><button type="button" class="btn" id="againBtn" data-t="Start over"></button></p>
+</section>
+</main>
+
+<p class="foot" id="foot"></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+
+<script type="application/json" id="data">
+{
+ "intro": [
+  "In this check, you read short texts and choose an answer.",
+  "There are 10 questions. Each screen has one question.",
+  "There is no time limit. Take your time.",
+  "You can rest at any time. You can also go back to a question.",
+  "You can always choose “I don't know.”"
+ ],
+ "notes": [
+  "This check does not measure how smart you are.",
+  "It is not a medical test.",
+  "It does not ask about your health.",
+  "You do not write your name or address.",
+  "Your answers stay on this screen. They are not sent anywhere.",
+  "When you close this page, your answers are gone."
+ ],
+ "guide": [
+  "Please help by reading the text out loud, or by moving the screen.",
+  "The person chooses the answer. Please do not say the answer, or show it with your face or voice.",
+  "If they say “I want to rest,” please rest right away.",
+  "After they answer, you can ask, “Why did you choose that?” It can start a good talk.",
+  "You do not need to say if an answer is right or wrong."
+ ],
+ "dunno": "I don't know",
+ "areas": [
+  {
+   "id": "read",
+   "name": "Read and choose"
+  },
+  {
+   "id": "split",
+   "name": "Break it into steps"
+  },
+  {
+   "id": "compare",
+   "name": "Compare and check"
+  },
+  {
+   "id": "ai",
+   "name": "Check what AI says"
+  },
+  {
+   "id": "guard",
+   "name": "Keep yourself safe"
+  }
+ ],
+ "qs": [
+  {
+   "area": "read",
+   "t": "Reading a notice",
+   "s": [
+    "This is a notice about the swimming pool."
+   ],
+   "n": [
+    {
+     "l": "Notice",
+     "x": [
+      "If you will swim, please bring a swimsuit and a towel.",
+      "If you will only watch, you do not need to bring anything."
+     ]
+    }
+   ],
+   "q": "You will only watch. What do you bring?",
+   "c": [
+    "A swimsuit and a towel",
+    "Nothing",
+    "Only a towel"
+   ],
+   "a": 1,
+   "k": "The notice says, “If you will only watch, you do not need to bring anything.” Look for the sentence that is about you.",
+   "h": "You can read the notice out loud. Please do not say which sentence is important."
+  },
+  {
+   "area": "read",
+   "t": "Time on a rainy day",
+   "s": [
+    "There is a group meeting today."
+   ],
+   "n": [
+    {
+     "l": "Notice",
+     "x": [
+      "The meeting starts at 2 pm.",
+      "On rainy days, it starts at 3 pm.",
+      "On both days, it ends at 4 pm."
+     ]
+    }
+   ],
+   "q": "It is raining today. What time do you go?",
+   "c": [
+    "2 pm",
+    "4 pm",
+    "3 pm"
+   ],
+   "a": 2,
+   "k": "On rainy days, it starts at 3 pm. Read the usual time and the rainy-day time one at a time.",
+   "h": "If they read it again and again, please just wait. Let them find the time."
+  },
+  {
+   "area": "split",
+   "t": "Steps in order",
+   "s": [
+    "You are making a cup of instant noodles."
+   ],
+   "q": "Which order is right?",
+   "c": [
+    "First, pour in hot water.\nNext, open the lid.\nLast, wait 3 minutes.",
+    "First, open the lid.\nNext, pour in hot water.\nLast, wait 3 minutes.",
+    "First, wait 3 minutes.\nNext, open the lid.\nLast, pour in hot water."
+   ],
+   "a": 1,
+   "k": "Open the lid, pour in hot water, then wait 3 minutes. You cannot pour water in while the lid is closed.",
+   "h": "It is fine to act out the steps with their hands while thinking. They decide which one to choose."
+  },
+  {
+   "area": "split",
+   "t": "What is missing",
+   "s": [
+    "You made plans to meet a friend. You wrote a note."
+   ],
+   "n": [
+    {
+     "l": "Note",
+     "x": [
+      "Day: December 18",
+      "Place: North exit of the station"
+     ]
+    }
+   ],
+   "q": "What have you not decided yet?",
+   "c": [
+    "The day",
+    "The place",
+    "The time"
+   ],
+   "a": 2,
+   "k": "To meet someone, you need a day, a time, and a place. The note has no time.",
+   "h": "Tracing each line with a finger can make it easier to read. Please do not say what is missing."
+  },
+  {
+   "area": "compare",
+   "t": "Checking a copy",
+   "s": [
+    "You copied a notice into your notebook."
+   ],
+   "n": [
+    {
+     "l": "The notice",
+     "x": [
+      "December 15, 2 pm, Community Center"
+     ]
+    },
+    {
+     "l": "What you wrote",
+     "x": [
+      "December 15, 3 pm, Community Center"
+     ]
+    }
+   ],
+   "q": "What is different?",
+   "c": [
+    "The date",
+    "The time",
+    "The place"
+   ],
+   "a": 1,
+   "k": "The time is different: 2 pm and 3 pm. Put the two lines one above the other, and check one part at a time.",
+   "h": "You can show how to trace the top line and the bottom line to compare. Please do not say where the difference is."
+  },
+  {
+   "area": "ai",
+   "t": "An answer from AI",
+   "s": [
+    "AI is a tool on a phone or a computer. It answers questions.",
+    "You asked AI, “What will the weather be tomorrow?”",
+    "AI answered, “Sunny.”"
+   ],
+   "q": "What is a good thing to do next?",
+   "c": [
+    "Believe it, because AI said it",
+    "Ask AI the same question again",
+    "Check the weather forecast too"
+   ],
+   "a": 2,
+   "k": "AI can make mistakes. Check with the original source, such as the weather forecast.",
+   "h": "They can answer this even if they have never used AI. Please tell them that."
+  },
+  {
+   "area": "ai",
+   "t": "A sentence AI added",
+   "s": [
+    "You asked AI to make your sentence easier to read."
+   ],
+   "n": [
+    {
+     "l": "Your sentence",
+     "x": [
+      "We meet at 9 tomorrow."
+     ]
+    },
+    {
+     "l": "What AI wrote",
+     "x": [
+      "We meet at 9 tomorrow.",
+      "Please bring a packed lunch."
+     ]
+    }
+   ],
+   "q": "What is wrong?",
+   "c": [
+    "A sentence about lunch was added",
+    "The time 9 is wrong",
+    "Nothing is wrong"
+   ],
+   "a": 0,
+   "k": "AI sometimes adds things that were not in your sentence. Compare it with your own sentence to check.",
+   "h": "You can read both texts out loud, slowly."
+  },
+  {
+   "area": "guard",
+   "t": "Passwords",
+   "s": [
+    "A password is a secret word that only you know.",
+    "You got a message from someone you do not know."
+   ],
+   "n": [
+    {
+     "l": "Message",
+     "x": [
+      "Please tell me your password."
+     ]
+    }
+   ],
+   "q": "What do you do?",
+   "c": [
+    "Tell them right away",
+    "Do not tell them. Talk to someone you trust.",
+    "Tell them half of it"
+   ],
+   "a": 1,
+   "k": "Do not tell anyone your password. If someone you do not know asks for something, talk to someone first.",
+   "h": "Later, you can decide together what to do if a message like this really comes."
+  },
+  {
+   "area": "guard",
+   "t": "What not to tell AI",
+   "s": [
+    "You ask AI how to write a thank-you letter."
+   ],
+   "q": "What is better NOT to write to AI?",
+   "c": [
+    "That you want the letter to be short",
+    "That the letter thanks a teacher",
+    "Your home address and phone number"
+   ],
+   "a": 2,
+   "k": "To ask how to write a letter, AI does not need your address or phone number. Do not write things it does not need.",
+   "h": "“Do not write what is not needed.” It helps to talk about this rule in daily life."
+  },
+  {
+   "area": "compare",
+   "t": "A new timetable",
+   "s": [
+    "You check the time of the bus."
+   ],
+   "n": [
+    {
+     "l": "A note you wrote before",
+     "x": [
+      "The bus leaves at 10:00."
+     ]
+    },
+    {
+     "l": "The timetable you saw at the bus stop today",
+     "x": [
+      "The bus leaves at 10:05."
+     ]
+    }
+   ],
+   "q": "Which one do you trust?",
+   "c": [
+    "The timetable I saw today",
+    "The note I wrote before",
+    "They are the same"
+   ],
+   "a": 0,
+   "k": "Times can change. Trust the timetable you saw today.",
+   "h": "Please ask “Why did you think so?” after they answer, not before."
+  }
+ ],
+ "ui": {
+  "next": "Next",
+  "last": "See the summary",
+  "of": "Question",
+  "of2": "of 10",
+  "warn": "Please choose one answer. You can also choose “I don't know.”",
+  "yours": "Your answer: ",
+  "how": "How to check: ",
+  "st_ans": "You chose an answer.",
+  "st_dk": "You chose “I don't know.” You can try it another time.",
+  "lead_all": "You worked through to the end.",
+  "lead_dk": "Today, you said “I don't know” when you did not know. That is an important skill too.",
+  "review_note": "Below, you can read how to check each question.",
+  "rhint": "Instead of talking about whether an answer was right, try talking about how you checked it.",
+  "foot": "Made by RINA TASHIRO. Everyday Thinking Check · Plain English · Companion edition v1.0 (trial). English edition of the Japanese “Jiatama Test” (地頭テスト) easy-Japanese companion version v2.3. Not a medical test. Your answers are not sent anywhere."
+ }
+}
+</script>
+<script>
+(function(){
+ 'use strict';
+ var D = JSON.parse(document.getElementById('data').textContent);
+ var QS = D.qs, U = D.ui;
+ var st = {sp:'0', fs:'m', th:'washi', mode:'s', i:0, ans:[], back:'s-start'};
+
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ /* English edition: no ruby. Escape and keep line breaks. */
+ function rb(s){
+  return esc(s).replace(/\n/g,'<br>');
+ }
+ function $(id){return document.getElementById(id);}
+ function plain(s){return String(s);}
+
+ function paintStatic(){
+  var els = document.querySelectorAll('[data-t]');
+  for(var k=0;k<els.length;k++){ els[k].innerHTML = rb(els[k].getAttribute('data-t')); }
+  var ul = $('introList'); ul.innerHTML='';
+  for(var a=0;a<D.intro.length;a++){ var li=document.createElement('li'); li.innerHTML=rb(D.intro[a]); ul.appendChild(li); }
+  var nt = $('introNotes'); nt.innerHTML='';
+  for(var b=0;b<D.notes.length;b++){ var p=document.createElement('p'); p.innerHTML=rb(D.notes[b]); nt.appendChild(p); }
+  var gl = $('guideList'); gl.innerHTML='';
+  for(var c=0;c<D.guide.length;c++){ var li2=document.createElement('li'); li2.innerHTML=rb(D.guide[c]); gl.appendChild(li2); }
+  $('foot').innerHTML = rb(U.foot);
+ }
+
+ function applySettings(){
+  var cls=[];
+  if(st.sp==='1') cls.push('wide');
+  if(st.fs==='l') cls.push('fs-l');
+  if(st.fs==='xl') cls.push('fs-xl');
+  if(st.th==='gray') cls.push('th-gray');
+  if(st.th==='bw') cls.push('th-bw');
+  document.body.className = cls.join(' ');
+  var segs=document.querySelectorAll('.seg');
+  for(var k=0;k<segs.length;k++){
+   var s=segs[k]; s.setAttribute('aria-pressed', st[s.getAttribute('data-k')]===s.getAttribute('data-v') ? 'true':'false');
+  }
+ }
+
+ var screens=['s-start','s-guide','s-q','s-rest','s-result'];
+ function show(id, focusId){
+  for(var k=0;k<screens.length;k++){ $(screens[k]).hidden = (screens[k]!==id); }
+  window.scrollTo(0,0);
+  var f=$(focusId); if(f){ try{ f.focus(); }catch(e){} }
+ }
+ function current(){
+  for(var k=0;k<screens.length;k++){ if(!$(screens[k]).hidden) return screens[k]; }
+  return 's-start';
+ }
+
+ function renderQ(){
+  var q=QS[st.i], n=st.i+1;
+  $('qno').textContent = String(n);
+  $('qof').innerHTML = rb(U.of)+' '+n+' '+rb(U.of2);
+  $('qprog').textContent = U.of+' '+n+' '+U.of2+'. ';
+  $('qtt').innerHTML = rb(q.t);
+  $('progbar').style.width = (n*10)+'%';
+  var sc=$('scene'); sc.innerHTML='';
+  for(var a=0;a<q.s.length;a++){ var p=document.createElement('p'); p.innerHTML=rb(q.s[a]); sc.appendChild(p); }
+  if(q.n){
+   for(var b=0;b<q.n.length;b++){
+    var box=document.createElement('div'); box.className='notice';
+    var h='<span class="nl">'+rb(q.n[b].l)+'</span>';
+    for(var c=0;c<q.n[b].x.length;c++){ h+='<p>\u201C'+rb(q.n[b].x[c])+'\u201D</p>'; }
+    box.innerHTML=h; sc.appendChild(box);
+   }
+  }
+  $('qtext').innerHTML = rb(q.q);
+  var ch=$('choices'); ch.innerHTML='';
+  var opts=q.c.concat([D.dunno]);
+  for(var d=0;d<opts.length;d++){
+   var bt=document.createElement('button'); bt.type='button';
+   bt.className='choice'+(d===opts.length-1?' dunno':'');
+   var val = (d===opts.length-1) ? 'dk' : d;
+   bt.setAttribute('data-v', String(val));
+   bt.setAttribute('aria-pressed', String(st.ans[st.i])===String(val) ? 'true':'false');
+   bt.innerHTML='<span class="box" aria-hidden="true"></span><span class="lines">'+rb(opts[d])+'</span>';
+   bt.onclick = pick;
+   ch.appendChild(bt);
+  }
+  $('warn').innerHTML='';
+  $('nextBtn').innerHTML = rb(n===QS.length ? U.last : U.next);
+  $('backBtn').disabled = false;
+  var hint=$('hint');
+  if(st.mode==='c'){ hint.hidden=false; $('hinttext').innerHTML=rb(q.h); } else { hint.hidden=true; }
+ }
+ function pick(){
+  var v=this.getAttribute('data-v');
+  st.ans[st.i] = (v==='dk') ? 'dk' : parseInt(v,10);
+  var bs=$('choices').getElementsByTagName('button');
+  for(var k=0;k<bs.length;k++){ bs[k].setAttribute('aria-pressed', bs[k]===this ? 'true':'false'); }
+  $('warn').innerHTML='';
+ }
+ function next(){
+  if(st.ans[st.i]===undefined){ $('warn').innerHTML=rb(U.warn); return; }
+  if(st.i<QS.length-1){ st.i++; renderQ(); show('s-q','qtitle'); }
+  else { renderResult(); show('s-result','h-result'); }
+ }
+ function back(){
+  if(st.i>0){ st.i--; renderQ(); show('s-q','qtitle'); }
+  else { show(st.mode==='c' ? 's-guide':'s-start', st.mode==='c' ? 'h-guide':'h-start'); }
+ }
+
+ function status(k){
+  var a=st.ans[k];
+  if(a==='dk') return 'dk';
+  return 'ans';
+ }
+ function renderResult(){
+  var dk=0;
+  for(var k=0;k<QS.length;k++){ if(status(k)==='dk')dk++; }
+  var ar=$('areas'); ar.innerHTML='';
+  for(var a=0;a<D.areas.length;a++){
+   var A=D.areas[a], lines=[];
+   for(var q=0;q<QS.length;q++){
+    if(QS[q].area!==A.id) continue;
+    var s2=status(q);
+    lines.push('<p>'+(q+1)+'. '+rb(QS[q].t)+': '+rb(U['st_'+s2])+'</p>');
+   }
+   var div=document.createElement('div'); div.className='area';
+   div.innerHTML='<h3>'+rb(A.name)+'</h3>'+lines.join('');
+   ar.appendChild(div);
+  }
+  $('rLead').innerHTML = rb(dk===QS.length ? U.lead_dk : U.lead_all);
+  var sTxt = (dk===QS.length) ? '' : U.review_note;
+  $('rStrong').innerHTML = rb(sTxt);
+  $('rStrong').hidden = (sTxt==='');
+  var rv=$('review'); rv.innerHTML='';
+  for(var r=0;r<QS.length;r++){
+   var Q=QS[r], mine=st.ans[r];
+   var mineTxt = (mine==='dk') ? D.dunno : Q.c[mine];
+   var dv=document.createElement('div'); dv.className='rv';
+   dv.innerHTML='<h3>'+(r+1)+'. '+rb(Q.t)+'</h3>'
+    +'<p>'+rb(U.yours)+rb(String(mineTxt).replace(/\n/g,' '))+'</p>'
+    +'<p class="k">'+rb(U.how)+rb(Q.k)+'</p>';
+   rv.appendChild(dv);
+  }
+  var rh=$('rHint');
+  if(st.mode==='c'){ rh.hidden=false; $('rHintText').innerHTML=rb(U.rhint); } else { rh.hidden=true; }
+ }
+
+ function repaint(){
+  var cur=current();
+  paintStatic(); applySettings();
+  if(cur==='s-q' || cur==='s-rest') renderQ();
+  if(cur==='s-result') renderResult();
+ }
+
+ /* Settings */
+ $('setBtn').onclick=function(){
+  var p=$('panel'), open=p.hidden;
+  p.hidden=!open; this.setAttribute('aria-expanded', open?'true':'false');
+  if(open){ var f=p.querySelector('.seg'); if(f) f.focus(); }
+ };
+ $('closeSet').onclick=function(){ $('panel').hidden=true; $('setBtn').setAttribute('aria-expanded','false'); $('setBtn').focus(); };
+ var segs=document.querySelectorAll('.seg');
+ for(var k=0;k<segs.length;k++){
+  segs[k].onclick=function(){
+   var key=this.getAttribute('data-k'), val=this.getAttribute('data-v'), self=this;
+   st[key]=val;
+   if(key==='mode'){ repaint(); } else { applySettings(); }
+   var again=document.querySelector('.seg[data-k="'+key+'"][data-v="'+val+'"]'); if(again) again.focus(); else self.focus();
+  };
+ }
+
+ /* Moving between screens */
+ $('goSolo').onclick=function(){ st.mode='s'; st.i=0; st.ans=[]; applySettings(); renderQ(); show('s-q','qtitle'); };
+ $('goComp').onclick=function(){ st.mode='c'; st.i=0; st.ans=[]; applySettings(); show('s-guide','h-guide'); };
+ $('guideGo').onclick=function(){ renderQ(); show('s-q','qtitle'); };
+ $('nextBtn').onclick=next;
+ $('backBtn').onclick=back;
+ $('restBtn').onclick=function(){ show('s-rest','h-rest'); };
+ $('resumeBtn').onclick=function(){ show('s-q','qtitle'); };
+ $('againBtn').onclick=function(){ st.i=0; st.ans=[]; $('memo').value=''; show('s-start','h-start'); };
+ $('printBtn').onclick=function(){ $('printmemo').textContent=$('memo').value; window.print(); };
+ window.onbeforeprint=function(){ $('printmemo').textContent=$('memo').value; };
+
+ /* For QA and screenshots (nothing is sent anywhere) */
+ window.__jiatama = {st:st, QS:QS, renderQ:renderQ, renderResult:renderResult, show:show, applySettings:applySettings, repaint:repaint};
+
+ paintStatic(); applySettings();
+})();
+</script>
+</body>
+</html>

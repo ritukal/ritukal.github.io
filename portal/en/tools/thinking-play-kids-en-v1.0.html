@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Thinking Play · Kids Edition v1.0 (with a grown-up, trial)</title>
+<meta name="author" content="RINA TASHIRO">
+<link rel="canonical" href="https://neverstopthinking-human.com/portal/en/tools/thinking-play-kids-en-v1.0.html">
+<meta name="description" content="A free, 10-question thinking game for children to play with a grown-up. Every answer leads to the same &quot;Let&#39;s check together&quot; screen. No scores, no ranking, no diagnosis, no data sent anywhere.">
+<style>
+/* rina-signature-design: washi ground, ink, ONE accent (matcha #5A6B3F), 40%+ asymmetric whitespace, serif titles x sans body, hairlines.
+   English edition of Jiatama Test kids edition v2.2. No CSS variables / flex / grid, no motion. */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3EDE2;color:#26231F;font-family:"Atkinson Hyperlegible","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:20px;line-height:1.75;letter-spacing:.01em}
+body.fs-l{font-size:23px}
+body.fs-xl{font-size:27px}
+.mincho{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;font-weight:normal}
+.wrap{padding:9vh 32vw 14vh 8vw}
+@media (max-width:760px){.wrap{padding:26px 20px 72px 20px}}
+.top{font-size:.72em;color:#4A4640;border-bottom:1px solid rgba(38,35,31,.7);padding-bottom:.5em;margin-bottom:3em;overflow:hidden}
+.top .name{float:left}
+.top .set{float:right;font:inherit;background:transparent;border:0;border-bottom:1px solid rgba(38,35,31,.7);color:inherit;padding:.2em 0;cursor:pointer;min-height:44px}
+.panel{border-bottom:1px solid rgba(38,35,31,.7);margin:-2em 0 3em 0;padding:.4em 0 1.2em 0}
+.panel h2{font-size:1em;margin:1em 0 .2em 0}
+.grp{margin:0 0 .4em 0}
+.grp .lbl{display:block;font-size:.8em;color:#4A4640;margin:.8em 0 .2em 0}
+.seg{font:inherit;font-size:.88em;background:transparent;color:inherit;border:1px solid rgba(38,35,31,.7);padding:.35em .9em;margin:0 .35em .4em 0;cursor:pointer;min-height:48px;border-radius:0}
+.seg[aria-pressed="true"]{background:#5A6B3F;border-color:#5A6B3F;color:#F3EDE2}
+h1,h2,h3{font-weight:normal}
+.hero{font-size:4.6em;line-height:1.0;letter-spacing:-.005em;margin:0 0 .3em 0}
+.hero span{display:block}
+.sub{font-size:1em;margin:0 0 2.4em 0;color:#4A4640}
+ul.plain{list-style:none;margin:0 0 2.2em 0;padding:0}
+ul.plain li{padding:.4em 0;border-top:1px solid rgba(38,35,31,.25)}
+ul.plain li:first-child{border-top:0}
+.small{font-size:.8em;color:#4A4640}
+/* For grown-ups: adult text is set smaller than the child-facing text */
+.adult{font-size:.8em;line-height:1.9;color:#3A3631;letter-spacing:.01em}
+.pbox{border-left:1px solid rgba(38,35,31,.7);padding:.1em 0 .1em 1em;margin:0 0 2.4em 0}
+.pbox .pl{display:block;font-size:.9em;color:#5A6B3F;margin:0 0 .2em 0}
+.pbox p{margin:.15em 0}
+.btn{font:inherit;background:transparent;color:#26231F;border:1px solid #26231F;border-radius:0;padding:.6em 1.4em;margin:0 .6em .8em 0;cursor:pointer;min-height:56px;text-align:left}
+.btn.primary{background:#5A6B3F;border-color:#5A6B3F;color:#F3EDE2}
+.btn.quiet{border-color:rgba(38,35,31,.45);color:#4A4640;font-size:.86em;min-height:48px}
+.btn[disabled]{opacity:.4;cursor:default}
+:focus{outline:3px solid #5A6B3F;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.qhead{overflow:hidden;margin:0 0 1.4em 0}
+.qno{float:left;font-size:4.6em;line-height:1;margin:0 .22em 0 0}
+.qmeta{overflow:hidden;padding-top:.4em;font-size:.8em;color:#4A4640}
+.qmeta .ttl{display:block;font-size:1.3em;color:#26231F;margin:0}
+.prog{height:2px;background:rgba(38,35,31,.18);margin:0 0 2em 0}
+.prog i{display:block;height:2px;width:0;background:#5A6B3F}
+.scene p{margin:0 0 .5em 0}
+.notice{border-left:2px solid rgba(38,35,31,.7);padding:.2em 0 .2em 1em;margin:.8em 0 1em 0}
+.notice .nl{display:block;font-size:.76em;color:#4A4640}
+.notice p{margin:.1em 0;font-size:1.06em}
+.question{font-size:1.22em;font-weight:bold;margin:1.4em 0 .8em 0;line-height:1.75}
+.choices{border-bottom:1px solid rgba(38,35,31,.7);margin:0 0 1.4em 0}
+.choice{display:block;width:100%;font:inherit;font-size:1.08em;text-align:left;background:transparent;color:inherit;border:0;border-top:1px solid rgba(38,35,31,.7);border-left:8px solid transparent;padding:.85em .6em .85em .9em;cursor:pointer;min-height:68px;border-radius:0}
+.choice .box{float:left;width:.8em;height:.8em;border:1.5px solid #26231F;border-radius:50%;margin:.55em 0 0 0}
+.choice[aria-pressed="true"]{border-left-color:#5A6B3F;font-weight:bold}
+.choice[aria-pressed="true"] .box{background:#5A6B3F;border-color:#5A6B3F}
+.choice.dunno{margin-top:.9em;border-top:1px dashed rgba(38,35,31,.55);color:#4A4640}
+.choice .lines{display:block;margin-left:1.6em}
+.warn{margin:-.6em 0 1.2em 0;font-size:.9em;min-height:1em}
+.big2{font-size:3.4em;line-height:1.15;margin:0 0 .5em 0}
+.big2 span{display:block}
+/* Wider spacing option */
+body.sp1{line-height:2.1;letter-spacing:.03em;word-spacing:.18em}
+.picked{margin:0 0 1.2em 0;color:#4A4640}
+.check{font-size:1.12em;border-top:1px solid rgba(38,35,31,.7);border-bottom:1px solid rgba(38,35,31,.7);padding:1em 0;margin:0 0 2em 0}
+.check p{margin:.2em 0}
+ol.guide{margin:0 0 2em 0;padding:0 0 0 1.4em}
+ol.guide li{padding:.35em 0}
+.treasures{margin:0 0 2.4em 0;border-bottom:1px solid rgba(38,35,31,.7)}
+.tr{border-top:1px solid rgba(38,35,31,.7);padding:.8em 0}
+.tr h3{font-size:1.5em;margin:0 0 .1em 0;line-height:1.4}
+.tr p{margin:0}
+.foot{margin-top:5em;font-size:.68em;color:#4A4640;border-top:1px solid rgba(38,35,31,.7);padding-top:.6em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:760px){
+ .hero{font-size:3.2em}
+ body.fs-xl .hero{font-size:2.5em}
+ #h-result{font-size:2.9em}
+ body.fs-xl #h-result{font-size:2.2em}
+ .qno{font-size:3.6em}
+ .big2{font-size:2.3em}
+ body.fs-xl .big2{font-size:1.9em}
+}
+/* Grey theme (low stimulation) */
+body.th-gray{background:#E4E2DE;color:#2A2A2A}
+body.th-gray .seg[aria-pressed="true"],body.th-gray .btn.primary{background:#4C5546;border-color:#4C5546;color:#F1F0EE}
+body.th-gray .choice[aria-pressed="true"]{border-left-color:#4C5546}
+body.th-gray .choice[aria-pressed="true"] .box,body.th-gray .prog i{background:#4C5546;border-color:#4C5546}
+body.th-gray .pbox .pl{color:#4C5546}
+body.th-gray :focus{outline-color:#4C5546}
+/* Black and white theme (high contrast) */
+body.th-bw{background:#FFFFFF;color:#000000}
+body.th-bw .top,body.th-bw .small,body.th-bw .sub,body.th-bw .qmeta,body.th-bw .notice .nl,body.th-bw .adult,body.th-bw .foot,body.th-bw .grp .lbl,body.th-bw .choice.dunno,body.th-bw .picked,body.th-bw .pbox .pl{color:#000000}
+body.th-bw .top,body.th-bw .panel,body.th-bw .choices,body.th-bw .notice,body.th-bw .pbox,body.th-bw .check,body.th-bw .tr,body.th-bw .treasures,body.th-bw .foot,body.th-bw .seg,body.th-bw .btn,body.th-bw .top .set{border-color:#000000}
+body.th-bw .seg[aria-pressed="true"],body.th-bw .btn.primary{background:#000000;border-color:#000000;color:#FFFFFF}
+body.th-bw .choice{border-top-color:#000000}
+body.th-bw .choice.dunno{border-top-color:#555555}
+body.th-bw .choice .box{border-color:#000000}
+body.th-bw .choice[aria-pressed="true"]{border-left-color:#000000}
+body.th-bw .choice[aria-pressed="true"] .box,body.th-bw .prog i{background:#000000}
+body.th-bw .prog{background:#BBBBBB}
+body.th-bw .pbox .pl{font-weight:bold}
+body.th-bw :focus{outline:4px solid #000000}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ body{background:#FFFFFF;color:#000000;font-size:13pt}
+ .wrap{padding:0}
+ .noprint,.top .set,.panel{display:none!important}
+ .tr{page-break-inside:avoid}
+}
+/* v1.1 (2026-12-11): phone check fixes */
+input[type=text],input[type=number]{min-height:44px;box-sizing:border-box}
+.choice,button{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="name" data-t="Thinking Play · Kids Edition"></span><button type="button" class="set noprint" id="setBtn" aria-expanded="false" aria-controls="panel" data-t="Easier to see"></button></div>
+
+<section class="panel noprint" id="panel" hidden aria-labelledby="panelTitle">
+ <h2 id="panelTitle" data-t="Easier to see"></h2>
+ <div class="grp" role="group" aria-labelledby="g1"><span class="lbl" id="g1" data-t="Letter size"></span><button type="button" class="seg" data-k="fs" data-v="m" data-t="Normal"></button><button type="button" class="seg" data-k="fs" data-v="l" data-t="Big"></button><button type="button" class="seg" data-k="fs" data-v="xl" data-t="Very big"></button></div>
+ <div class="grp" role="group" aria-labelledby="g2"><span class="lbl" id="g2" data-t="Space between words"></span><button type="button" class="seg" data-k="sp" data-v="0" data-t="Normal"></button><button type="button" class="seg" data-k="sp" data-v="1" data-t="Wider"></button></div>
+ <div class="grp" role="group" aria-labelledby="g4"><span class="lbl" id="g4" data-t="Colors"></span><button type="button" class="seg" data-k="th" data-v="washi" data-t="Paper"></button><button type="button" class="seg" data-k="th" data-v="gray" data-t="Grey"></button><button type="button" class="seg" data-k="th" data-v="bw" data-t="Black and white"></button></div>
+ <div class="grp" role="group" aria-labelledby="g5"><span class="lbl" id="g5">Notes for grown-ups</span><button type="button" class="seg" data-k="mode" data-v="c" data-t="Show"></button><button type="button" class="seg" data-k="mode" data-v="s" data-t="Hide"></button></div>
+ <p><button type="button" class="btn quiet" id="closeSet" data-t="Close"></button></p>
+</section>
+
+<main id="main">
+<section id="s-start" aria-labelledby="h-start">
+ <h1 class="hero mincho" id="h-start" tabindex="-1"><span data-t="Thinking"></span><span data-t="Play"></span></h1>
+ <p class="sub" data-t="Kids Edition. Play it together with a grown-up."></p>
+ <ul class="plain" id="introList"></ul>
+ <div class="pbox adult" id="startNotes"><span class="pl">For grown-ups</span></div>
+ <p><button type="button" class="btn primary" id="goStart" data-t="Start"></button></p>
+</section>
+
+<section id="s-guide" hidden aria-labelledby="h-guide">
+ <h1 class="big2 mincho" id="h-guide" tabindex="-1">For grown-ups</h1>
+ <p class="adult">Five small requests before you begin. You can read them together with your child.</p>
+ <ol class="guide adult" id="guideList"></ol>
+ <p><button type="button" class="btn primary" id="guideGo" data-t="Go to question 1"></button><button type="button" class="btn quiet" id="guideBack" data-t="Back"></button></p>
+</section>
+
+<section id="s-q" hidden aria-labelledby="qtitle">
+ <div class="qhead"><span class="qno mincho" id="qno" aria-hidden="true">1</span><div class="qmeta"><span aria-hidden="true" id="qof"></span><h2 class="ttl" id="qtitle" tabindex="-1"><span class="sr" id="qprog"></span><span id="qttl"></span></h2></div></div>
+ <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+ <div class="scene" id="scene"></div>
+ <p class="question" id="qtext"></p>
+ <div class="choices" id="choices" role="group" aria-labelledby="qtext"></div>
+ <p class="warn" id="warn" role="status" aria-live="polite"></p>
+ <p class="noprint"><button type="button" class="btn primary" id="pickBtn" data-t="This one"></button></p>
+ <p class="noprint"><button type="button" class="btn quiet" id="backBtn" data-t="Back"></button><button type="button" class="btn quiet" id="restBtn" data-t="Take a break"></button></p>
+ <div class="pbox adult" id="hint" hidden><span class="pl">For grown-ups</span><p id="hinttext"></p></div>
+</section>
+
+<section id="s-check" hidden aria-labelledby="h-check">
+ <h1 class="big2 mincho" id="h-check" tabindex="-1"><span data-t="Let&#39;s check"></span><span data-t="together"></span></h1>
+ <p class="picked" id="picked"></p>
+ <div class="check" id="checkText"></div>
+ <p class="noprint"><button type="button" class="btn primary" id="nextBtn"></button></p>
+ <p class="noprint"><button type="button" class="btn quiet" id="cBackBtn" data-t="Back to the question"></button><button type="button" class="btn quiet" id="cRestBtn" data-t="Take a break"></button></p>
+ <div class="pbox adult" id="talk" hidden><span class="pl">For grown-ups</span><p id="talktext"></p></div>
+</section>
+
+<section id="s-rest" hidden aria-labelledby="h-rest">
+ <h1 class="big2 mincho" id="h-rest" tabindex="-1" data-t="Break time"></h1>
+ <p data-t="You can keep going any time."></p>
+ <p data-t="It is okay to stop here for today."></p>
+ <p class="noprint"><button type="button" class="btn primary" id="resumeBtn" data-t="Keep going"></button><button type="button" class="btn" id="endBtn" data-t="That&#39;s all for today"></button></p>
+</section>
+
+<section id="s-result" hidden aria-labelledby="h-result">
+ <h1 class="hero mincho" id="h-result" tabindex="-1"><span data-t="Treasures"></span></h1>
+ <p class="sub" id="rLead"></p>
+ <div class="treasures" id="treasures"></div>
+ <div class="pbox adult" id="rNotes"><span class="pl">For grown-ups</span></div>
+ <p class="noprint"><button type="button" class="btn primary" id="printBtn" data-t="Print on paper"></button><button type="button" class="btn" id="againBtn" data-t="Play again from the start"></button></p>
+</section>
+</main>
+
+<p class="foot" id="foot"></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+
+<script type="application/json" id="data">
+{
+ "intro": [
+  "In this game, you pick an answer.",
+  "There are 10 questions. One question on each screen.",
+  "Whatever you pick, we check it together next.",
+  "You can also pick “I don’t know.”",
+  "If you get tired, you can stop and rest any time."
+ ],
+ "startNotes": [
+  "This does not measure how smart your child is, or what they can or cannot do. It is not a medical test.",
+  "It does not ask for a name, age, school, or anything about body or feelings. There is no box to type into.",
+  "Answers are not recorded or sent anywhere. They disappear when you close the page.",
+  "There is no timer. Children who do not read yet can play if you read the screen aloud."
+ ],
+ "guide": [
+  "Please read the text slowly, in the same tone for every line, so your voice does not give away an answer.",
+  "Your child does the choosing. Please do not say the answer or hint at it with your face or a pointing finger.",
+  "Whatever your child picks, the next screen is the same “Let’s check together” screen. Read it together there.",
+  "If your child says “I want a break” or “I want to stop,” it is fine to stop right there. You can still see the last screen.",
+  "Instead of asking whether it was right, try asking “Where did you look to find out?”"
+ ],
+ "dunno": "I don’t know",
+ "areas": [
+  {
+   "id": "read",
+   "name": "Look closely",
+   "d": "Looking carefully at what is written."
+  },
+  {
+   "id": "split",
+   "name": "Sort",
+   "d": "Putting things into groups, or deciding what comes first."
+  },
+  {
+   "id": "compare",
+   "name": "Compare",
+   "d": "Putting two things side by side to find what is different."
+  },
+  {
+   "id": "ai",
+   "name": "Check",
+   "d": "Checking if what an AI says is really true."
+  },
+  {
+   "id": "guard",
+   "name": "Stay safe",
+   "d": "Showing a grown-up when something might not be safe."
+  }
+ ],
+ "qs": [
+  {
+   "area": "read",
+   "t": "The snack note",
+   "s": [
+    "There is a note on the fridge."
+   ],
+   "n": [
+    {
+     "l": "Note",
+     "x": [
+      "Today’s snack is pudding.",
+      "Cookies are for tomorrow’s snack."
+     ]
+    }
+   ],
+   "q": "What is the snack for today?",
+   "c": [
+    "Pudding",
+    "Cookies",
+    "Pudding and cookies"
+   ],
+   "a": 0,
+   "k": [
+    "The note says “Today’s snack is pudding.”",
+    "The cookies are for tomorrow."
+   ],
+   "h": "You can read the note as many times as you like. Do not say which line matters. Wait for your child to choose.",
+   "p": "Ask “Where did it say that?” and trace the note together with a finger."
+  },
+  {
+   "area": "split",
+   "t": "Tidy-up time",
+   "s": [
+    "Here are the tidy-up rules."
+   ],
+   "n": [
+    {
+     "l": "Tidy-up rules",
+     "x": [
+      "Blocks go in the blue box.",
+      "Picture books go on the bookshelf.",
+      "Crayons go in the yellow box."
+     ]
+    }
+   ],
+   "q": "Where does the animal picture book go?",
+   "c": [
+    "The blue box",
+    "The yellow box",
+    "The bookshelf"
+   ],
+   "a": 2,
+   "k": [
+    "An animal picture book is still a picture book.",
+    "So it goes on the bookshelf."
+   ],
+   "h": "It is fine if the word “animal” is confusing. You will check where it goes together on the next screen.",
+   "p": "Ask “What else is a picture book?” and try sorting things you have at home."
+  },
+  {
+   "area": "compare",
+   "t": "Shopping",
+   "s": [
+    "Let’s compare the shopping list with what is in the basket."
+   ],
+   "n": [
+    {
+     "l": "Shopping list",
+     "x": [
+      "eggs, milk, bread"
+     ]
+    },
+    {
+     "l": "In the basket",
+     "x": [
+      "eggs, juice, bread"
+     ]
+    }
+   ],
+   "q": "Something in the basket is not on the list. Which one?",
+   "c": [
+    "Juice",
+    "Eggs",
+    "Bread"
+   ],
+   "a": 0,
+   "k": [
+    "The list says “milk.”",
+    "The basket has “juice.”",
+    "That is the difference."
+   ],
+   "h": "You may show how to trace the two lists one item at a time with a finger. Please do not say which one is different.",
+   "p": "Ask “How did you find it?” If your child says they compared one by one, that is exactly the idea of this question."
+  },
+  {
+   "area": "ai",
+   "t": "Asking an AI",
+   "s": [
+    "An AI is a machine that answers your questions.",
+    "We asked an AI a question."
+   ],
+   "n": [
+    {
+     "l": "What we asked",
+     "x": [
+      "Is the library closed tomorrow?"
+     ]
+    },
+    {
+     "l": "What the AI said",
+     "x": [
+      "Yes, it is closed."
+     ]
+    }
+   ],
+   "q": "What should we do next?",
+   "c": [
+    "The AI said so, so it must be closed",
+    "Ask the AI the same thing again",
+    "Look at the library’s notice with a grown-up"
+   ],
+   "a": 2,
+   "k": [
+    "An AI can make mistakes.",
+    "For important things, check the notice or ask a grown-up."
+   ],
+   "h": "Your child can answer even without having used an AI. Just say “An AI is a machine that answers when you talk to it.”",
+   "p": "Ask “Do you think an AI can make mistakes?” and listen to what your child thinks."
+  },
+  {
+   "area": "guard",
+   "t": "A message from someone you don’t know",
+   "s": [
+    "You are playing a game on a tablet.",
+    "A message comes from someone you don’t know."
+   ],
+   "n": [
+    {
+     "l": "Message",
+     "x": [
+      "Tell me your name and where you live."
+     ]
+    }
+   ],
+   "q": "What do you do?",
+   "c": [
+    "Tell them right away",
+    "Don’t tell them, and show a grown-up",
+    "Tell them just your name"
+   ],
+   "a": 1,
+   "k": [
+    "We don’t tell people we don’t know our name or where we live.",
+    "Show a grown-up and think about it together."
+   ],
+   "h": "There is no need to make it scary. Read it lightly, like “What would you do here?”",
+   "p": "Tell your child “I’m happy when you show me.” Children come to show you more easily when they know they will not be scolded."
+  },
+  {
+   "area": "read",
+   "t": "A letter from a friend",
+   "s": [
+    "A friend sent you a letter."
+   ],
+   "n": [
+    {
+     "l": "Letter",
+     "x": [
+      "Let’s play at the park on Saturday morning."
+     ]
+    }
+   ],
+   "q": "When will you play?",
+   "c": [
+    "Saturday night",
+    "Saturday morning",
+    "Sunday morning"
+   ],
+   "a": 1,
+   "k": [
+    "The letter says “Saturday morning.”",
+    "It tells us two things: the day and the time."
+   ],
+   "h": "This question asks for two things: the day and the time of day. Please read every choice at the same speed.",
+   "p": "It can be fun to change the letter, like “What if it said Sunday night?”"
+  },
+  {
+   "area": "split",
+   "t": "Planting seeds",
+   "s": [
+    "We are planting morning glory seeds in a flowerpot."
+   ],
+   "q": "Which order is best?",
+   "c": [
+    "1 Put in soil\n2 Plant the seeds\n3 Water them",
+    "1 Plant the seeds\n2 Put in soil\n3 Water them",
+    "1 Water them\n2 Plant the seeds\n3 Put in soil"
+   ],
+   "a": 0,
+   "k": [
+    "Soil comes first. Without soil, we can’t plant the seeds.",
+    "After planting the seeds, we water them."
+   ],
+   "h": "Your child may act out scooping soil while thinking. Your child decides the order.",
+   "p": "Ask “What else has an order that matters?” and talk about getting dressed or brushing teeth."
+  },
+  {
+   "area": "compare",
+   "t": "Two notices",
+   "s": [
+    "There are two notices about story time at the kids’ center."
+   ],
+   "n": [
+    {
+     "l": "Old notice",
+     "x": [
+      "Story time starts at 10."
+     ]
+    },
+    {
+     "l": "Notice put up today",
+     "x": [
+      "Story time now starts at 11."
+     ]
+    }
+   ],
+   "q": "What time does story time start?",
+   "c": [
+    "At 10",
+    "Twice, at 10 and at 11",
+    "At 11"
+   ],
+   "a": 2,
+   "k": [
+    "The new notice says “now starts at 11.”",
+    "So it starts at 11."
+   ],
+   "h": "It is fine to point at the numbers. Let your child find which notice is the new one.",
+   "p": "Ask “If there are two notices, which one do you read?”"
+  },
+  {
+   "area": "ai",
+   "t": "A picture an AI made",
+   "s": [
+    "We asked an AI to draw a picture."
+   ],
+   "n": [
+    {
+     "l": "What we asked for",
+     "x": [
+      "Please draw a red apple."
+     ]
+    },
+    {
+     "l": "What the AI drew",
+     "x": [
+      "a picture of a blue apple"
+     ]
+    }
+   ],
+   "q": "Is it the same as what we asked for?",
+   "c": [
+    "The same",
+    "The color is different",
+    "It is not an apple"
+   ],
+   "a": 1,
+   "k": [
+    "We asked for a red apple.",
+    "The AI drew a blue apple. The color is different."
+   ],
+   "h": "This practices comparing what an AI made with what was asked. Please read it without saying “AI is amazing” or “AI can’t be trusted.”",
+   "p": "Ask “If we asked the AI again, what would you say?”"
+  },
+  {
+   "area": "guard",
+   "t": "A button on the screen",
+   "s": [
+    "While you watch a video on a tablet, a button pops up."
+   ],
+   "n": [
+    {
+     "l": "Button on the screen",
+     "x": [
+      "Press here to get a present!"
+     ]
+    }
+   ],
+   "q": "What do you do?",
+   "c": [
+    "Press it, because I want a present",
+    "Press it just once, then stop",
+    "Don’t press it, and show a grown-up"
+   ],
+   "a": 2,
+   "k": [
+    "Don’t press buttons you don’t know. Show someone first.",
+    "Even if it says “present,” it is the same."
+   ],
+   "h": "Saying “It makes you want to press it, right?” first helps your child choose what they really think.",
+   "p": "If your child has pressed one before, start with “Thank you for telling me.” Then they will come to show you next time too."
+  }
+ ],
+ "ui": {
+  "of": "Question",
+  "of2": "of 10",
+  "warn": "Pick one. You can also pick “I don’t know.”",
+  "picked": "You picked one.",
+  "picked_dk": "You said “I don’t know.” That is a fine answer.",
+  "next": "Next question",
+  "last": "Go to the last screen",
+  "lead": "These are the ways of thinking you played with today.\nThey are your treasures.",
+  "lead_none": "That’s all for today. Come and play again any time.",
+  "rnotes": [
+   "What is listed here are the kinds of questions played today. It is not a judgment of your child’s ability.",
+   "Which answers your child picked is not recorded.",
+   "Try talking about it: “Which one was fun?” “Where did you look to find out?”"
+  ],
+  "foot": "Made by RINA TASHIRO. Thinking Play, Kids Edition v1.0 (trial). The English edition of 地頭テスト (Jiatama Test) kids edition v2.2. Not a medical test. Answers are not recorded and are not sent anywhere."
+ }
+}
+</script>
+<script>
+(function(){
+ 'use strict';
+ var D = JSON.parse(document.getElementById('data').textContent);
+ var QS = D.qs, U = D.ui;
+ var st = {sp:'0', fs:'m', th:'washi', mode:'c', i:0, ans:[], done:[], restFrom:'s-q'};
+
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ /* Escape text and turn line breaks into <br>. */
+ function rb(s){ return esc(s).replace(/\n/g,'<br>'); }
+ function $(id){return document.getElementById(id);}
+ function plain(s){return String(s);}
+ function paras(el, arr, cls){
+  for(var k=0;k<arr.length;k++){ var p=document.createElement(cls||'p'); p.innerHTML=rb(arr[k]); el.appendChild(p); }
+ }
+ function keepLabel(el){ /* keep the 'For grown-ups' label, replace the rest */
+  var lab = el.querySelector('.pl'); el.innerHTML=''; if(lab) el.appendChild(lab);
+ }
+
+ function paintStatic(){
+  var els = document.querySelectorAll('[data-t]');
+  for(var k=0;k<els.length;k++){ els[k].innerHTML = rb(els[k].getAttribute('data-t')); }
+  var ul=$('introList'); ul.innerHTML=''; paras(ul, D.intro, 'li');
+  var sn=$('startNotes'); keepLabel(sn); paras(sn, D.startNotes);
+  var gl=$('guideList'); gl.innerHTML=''; paras(gl, D.guide, 'li');
+  $('foot').innerHTML = rb(U.foot);
+ }
+
+ function applySettings(){
+  var cls=[];
+  if(st.sp==='1') cls.push('sp1');
+  if(st.fs==='l') cls.push('fs-l');
+  if(st.fs==='xl') cls.push('fs-xl');
+  if(st.th==='gray') cls.push('th-gray');
+  if(st.th==='bw') cls.push('th-bw');
+  document.body.className = cls.join(' ');
+  var segs=document.querySelectorAll('.seg');
+  for(var k=0;k<segs.length;k++){
+   var s=segs[k]; s.setAttribute('aria-pressed', st[s.getAttribute('data-k')]===s.getAttribute('data-v') ? 'true':'false');
+  }
+  $('hint').hidden = (st.mode!=='c');
+  $('talk').hidden = (st.mode!=='c');
+ }
+
+ var screens=['s-start','s-guide','s-q','s-check','s-rest','s-result'];
+ function show(id, focusId){
+  for(var k=0;k<screens.length;k++){ $(screens[k]).hidden = (screens[k]!==id); }
+  window.scrollTo(0,0);
+  var f=$(focusId); if(f){ try{ f.focus(); }catch(e){} }
+ }
+ function current(){
+  for(var k=0;k<screens.length;k++){ if(!$(screens[k]).hidden) return screens[k]; }
+  return 's-start';
+ }
+
+ function renderQ(){
+  var q=QS[st.i], n=st.i+1;
+  $('qno').textContent = String(n);
+  $('qof').innerHTML = rb(U.of)+' '+n+' '+rb(U.of2);
+  $('qprog').textContent = U.of+' '+n+' '+U.of2+'. ';
+  $('qttl').innerHTML = rb(q.t);
+  $('progbar').style.width = (n*10)+'%';
+  var sc=$('scene'); sc.innerHTML='';
+  paras(sc, q.s);
+  if(q.n){
+   for(var b=0;b<q.n.length;b++){
+    var box=document.createElement('div'); box.className='notice';
+    var h='<span class="nl">'+rb(q.n[b].l)+'</span>';
+    for(var c=0;c<q.n[b].x.length;c++){ h+='<p>\u201c'+rb(q.n[b].x[c])+'\u201d</p>'; }
+    box.innerHTML=h; sc.appendChild(box);
+   }
+  }
+  $('qtext').innerHTML = rb(q.q);
+  var ch=$('choices'); ch.innerHTML='';
+  var opts=q.c.concat([D.dunno]);
+  for(var d=0;d<opts.length;d++){
+   var bt=document.createElement('button'); bt.type='button';
+   bt.className='choice'+(d===opts.length-1?' dunno':'');
+   var val = (d===opts.length-1) ? 'dk' : d;
+   bt.setAttribute('data-v', String(val));
+   bt.setAttribute('aria-pressed', String(st.ans[st.i])===String(val) ? 'true':'false');
+   bt.innerHTML='<span class="box" aria-hidden="true"></span><span class="lines">'+rb(opts[d])+'</span>';
+   bt.onclick = pick;
+   ch.appendChild(bt);
+  }
+  $('warn').innerHTML='';
+  $('hinttext').innerHTML = rb(q.h);
+ }
+ function pick(){
+  var v=this.getAttribute('data-v');
+  st.ans[st.i] = (v==='dk') ? 'dk' : parseInt(v,10);
+  var bs=$('choices').getElementsByTagName('button');
+  for(var k=0;k<bs.length;k++){ bs[k].setAttribute('aria-pressed', bs[k]===this ? 'true':'false'); }
+  $('warn').innerHTML='';
+ }
+ /* Check screen: the same text whatever was picked. It never shows whether the pick was right. */
+ function renderCheck(){
+  var q=QS[st.i], n=st.i+1;
+  $('picked').innerHTML = rb(st.ans[st.i]==='dk' ? U.picked_dk : U.picked);
+  var ct=$('checkText'); ct.innerHTML=''; paras(ct, q.k);
+  $('nextBtn').innerHTML = rb(n===QS.length ? U.last : U.next);
+  $('talktext').innerHTML = rb(q.p);
+ }
+ function decide(){
+  if(st.ans[st.i]===undefined){ $('warn').innerHTML=rb(U.warn); return; }
+  st.done[st.i]=true;
+  renderCheck(); show('s-check','h-check');
+ }
+ function next(){
+  if(st.i<QS.length-1){ st.i++; renderQ(); show('s-q','qtitle'); }
+  else { renderResult(); show('s-result','h-result'); }
+ }
+ function back(){
+  if(st.i>0){ st.i--; renderQ(); show('s-q','qtitle'); }
+  else { show('s-guide','h-guide'); }
+ }
+
+ /* Last screen: areas played, same size, fixed order. No counts, ranks or types. */
+ function renderResult(){
+  var played={}, any=false;
+  for(var k=0;k<QS.length;k++){ if(st.done[k]){ played[QS[k].area]=true; any=true; } }
+  var tr=$('treasures'); tr.innerHTML='';
+  for(var a=0;a<D.areas.length;a++){
+   var A=D.areas[a];
+   if(!played[A.id]) continue;
+   var div=document.createElement('div'); div.className='tr';
+   div.innerHTML='<h3 class="mincho">'+rb(A.name)+'</h3><p>'+rb(A.d)+'</p>';
+   tr.appendChild(div);
+  }
+  tr.hidden = !any;
+  $('rLead').innerHTML = rb(any ? U.lead : U.lead_none);
+  var rn=$('rNotes'); keepLabel(rn); paras(rn, U.rnotes);
+ }
+
+ function repaint(){
+  var cur=current();
+  paintStatic(); applySettings();
+  if(cur==='s-q' || cur==='s-rest') renderQ();
+  if(cur==='s-check') { renderQ(); renderCheck(); }
+  if(cur==='s-result') renderResult();
+ }
+
+ /* Settings */
+ $('setBtn').onclick=function(){
+  var p=$('panel'), open=p.hidden;
+  p.hidden=!open; this.setAttribute('aria-expanded', open?'true':'false');
+  if(open){ var f=p.querySelector('.seg'); if(f) f.focus(); }
+ };
+ $('closeSet').onclick=function(){ $('panel').hidden=true; $('setBtn').setAttribute('aria-expanded','false'); $('setBtn').focus(); };
+ var segs=document.querySelectorAll('.seg');
+ for(var k=0;k<segs.length;k++){
+  segs[k].onclick=function(){
+   var key=this.getAttribute('data-k'), val=this.getAttribute('data-v'), self=this;
+   st[key]=val;
+   applySettings();
+   var again=document.querySelector('.seg[data-k="'+key+'"][data-v="'+val+'"]'); if(again) again.focus(); else self.focus();
+  };
+ }
+
+ /* Moving between screens */
+ $('goStart').onclick=function(){ st.i=0; st.ans=[]; st.done=[]; show('s-guide','h-guide'); };
+ $('guideGo').onclick=function(){ renderQ(); show('s-q','qtitle'); };
+ $('guideBack').onclick=function(){ show('s-start','h-start'); };
+ $('pickBtn').onclick=decide;
+ $('backBtn').onclick=back;
+ $('nextBtn').onclick=next;
+ $('cBackBtn').onclick=function(){ renderQ(); show('s-q','qtitle'); };
+ $('restBtn').onclick=function(){ st.restFrom='s-q'; show('s-rest','h-rest'); };
+ $('cRestBtn').onclick=function(){ st.restFrom='s-check'; show('s-rest','h-rest'); };
+ $('resumeBtn').onclick=function(){ show(st.restFrom, st.restFrom==='s-check' ? 'h-check' : 'qtitle'); };
+ $('endBtn').onclick=function(){ renderResult(); show('s-result','h-result'); };
+ $('againBtn').onclick=function(){ st.i=0; st.ans=[]; st.done=[]; show('s-start','h-start'); };
+ $('printBtn').onclick=function(){ window.print(); };
+
+ /* For checking and screenshots (nothing is sent anywhere) */
+ window.__thinkingPlayKids = {st:st, QS:QS, renderQ:renderQ, renderCheck:renderCheck, renderResult:renderResult, show:show, applySettings:applySettings, repaint:repaint};
+
+ paintStatic(); applySettings();
+})();
+</script>
+</body>
+</html>
